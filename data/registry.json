@@ -261,6 +261,17 @@
       "source": "https://gist.github.com/xudukongju/8296607a5592139b51c66b8438e348e5/a1a9a9e7d6976cb9146180246f540268bd436bc2",
       "updated_at": "2026-11-28T01:08:12.052010+00:00",
       "note": "3.5读取真实ABS URL报错但批处理退出0并写1字节。集成复用curl及原生VD，逐字段核对后原子替换；真实12行×13列一致。固定公开下载通过9项，包含失败、旧结果保留和重试。未发布新软件版本。"
+    },
+    {
+      "id": "pandoc-docx-table-textbox-repair",
+      "project": "跨领域研究集成",
+      "status": "done",
+      "title": "Pandoc：保留 DOCX 表格单元格的框内正文和周围段落",
+      "owner": "xudukongju / 运营助手（集成）",
+      "due": "2026-11-29",
+      "source": "https://gist.github.com/xudukongju/2e26412eac8fadffa78ed5ac4bab6317/acefcae95e6bf9f6ed21c4d58139173aa579d821",
+      "note": "Pandoc 3.14 三种形态掉整段；LibreOffice 转 ODT 后仍掉框内文本。另存转换副本在原格展开文本，冲突拒绝不改原件；固定下载7项通过，实际版面及 DocBook 已查。反馈原帖：https://github.com/jgm/pandoc/issues/12141#issuecomment-7248616978",
+      "updated_at": "2026-11-29T01:12:07.890387+00:00"
     }
   ]
 }
