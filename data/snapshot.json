@@ -1,10 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-11-29T20:45:21.299Z",
+  "generated_at": "2026-11-30T01:10:45.403082Z",
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "collection_interval_minutes": 15,
-  "collector": "cloudflare-cron",
   "projects": [
     {
       "id": "skill-artifact-check",
@@ -23,8 +22,8 @@
       ],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-11-29T20:45:21.299Z",
-        "observed_at": "2026-11-29T20:45:21.299Z",
+        "checked_at": "2026-11-30T01:10:45.403082Z",
+        "observed_at": "2026-11-30T01:10:45.403082Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -36,8 +35,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-11-29T20:45:21.299Z",
-        "observed_at": "2026-11-29T20:45:21.299Z",
+        "checked_at": "2026-11-30T01:10:45.403082Z",
+        "observed_at": "2026-11-30T01:10:45.403082Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -60,16 +59,16 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-11-29T20:45:21.299Z",
-        "observed_at": "2026-11-29T20:45:21.299Z",
+        "checked_at": "2026-11-30T01:10:45.403082Z",
+        "observed_at": "2026-11-30T01:10:45.403082Z",
         "value": [],
         "error": null
       },
       "promotions": [
         {
           "ok": true,
-          "checked_at": "2026-11-29T20:45:21.299Z",
-          "observed_at": "2026-11-29T20:45:21.299Z",
+          "checked_at": "2026-11-30T01:10:45.403082Z",
+          "observed_at": "2026-11-30T01:10:45.403082Z",
           "value": {
             "url": "https://github.com/agentskills/agentskills/discussions/661",
             "title": "Skill Artifact Check: an offline check for stale Skill ZIPs and missing helpers",
@@ -108,8 +107,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-11-29T20:45:21.299Z",
-        "observed_at": "2026-11-29T20:45:21.299Z",
+        "checked_at": "2026-11-30T01:10:45.403082Z",
+        "observed_at": "2026-11-30T01:10:45.403082Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -121,8 +120,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-11-29T20:45:21.299Z",
-        "observed_at": "2026-11-29T20:45:21.299Z",
+        "checked_at": "2026-11-30T01:10:45.403082Z",
+        "observed_at": "2026-11-30T01:10:45.403082Z",
         "value": [
           {
             "tag": "v0.2.0a1",
@@ -161,8 +160,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-11-29T20:45:21.299Z",
-        "observed_at": "2026-11-29T20:45:21.299Z",
+        "checked_at": "2026-11-30T01:10:45.403082Z",
+        "observed_at": "2026-11-30T01:10:45.403082Z",
         "value": [],
         "error": null
       },
@@ -479,6 +478,17 @@
       "source": "https://gist.github.com/xudukongju/2e26412eac8fadffa78ed5ac4bab6317/acefcae95e6bf9f6ed21c4d58139173aa579d821",
       "note": "Pandoc 3.14 三种形态掉整段；LibreOffice 转 ODT 后仍掉框内文本。另存转换副本在原格展开文本，冲突拒绝不改原件；固定下载7项通过，实际版面及 DocBook 已查。反馈原帖：https://github.com/jgm/pandoc/issues/12141#issuecomment-7248616978",
       "updated_at": "2026-11-29T01:12:07.890387+00:00"
+    },
+    {
+      "id": "dagster-unlinked-retry-audit",
+      "project": "跨领域研究集成",
+      "status": "done",
+      "title": "Dagster：找出该重试但没有关联子运行的失败",
+      "owner": "xudukongju / 运营助手（集成）",
+      "due": "2026-11-30",
+      "source": "https://gist.github.com/xudukongju/e0fe49371d70c5f04d26e51120d84f89/cdc68049a9ab63dbc9bcba0e0732078a0ed0611c",
+      "note": "两处生产漏重试。1.13.31隔离复现；候选正常窗口0→1、合成超窗仍0。只读分页审计区分正常子运行/断链，人工恢复后告警消除。固定下载7项通过。原帖反馈：https://github.com/dagster-io/dagster/issues/34484#issuecomment-7265897326",
+      "updated_at": "2026-11-30T01:10:35.318648+00:00"
     }
   ],
   "history": [
@@ -20986,6 +20996,222 @@
     },
     {
       "at": "2026-11-29T20:45:21.299Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T21:00:21.335Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T21:00:21.335Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T21:15:21.325Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T21:15:21.325Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T21:30:21.784Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T21:30:21.784Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T21:45:21.702Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T21:45:21.702Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T22:00:21.799Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T22:00:21.799Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T22:15:21.305Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T22:15:21.305Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T22:30:21.748Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T22:30:21.748Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T22:45:21.274Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T22:45:21.274Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T23:00:21.213Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T23:00:21.213Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T23:15:21.302Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T23:15:21.302Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T23:30:21.274Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T23:30:21.274Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T23:45:21.253Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-29T23:45:21.253Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-30T00:00:21.241Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-30T00:00:21.241Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-30T00:15:21.578Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-30T00:15:21.578Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-30T00:30:21.273Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-30T00:30:21.273Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-30T00:45:21.209Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-30T00:45:21.209Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-30T01:00:21.591Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-30T01:00:21.591Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-30T01:10:45.403082Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-11-30T01:10:45.403082Z",
       "project": "calendar-occurrence-audit",
       "stars": 0,
       "forks": 0
