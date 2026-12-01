@@ -283,6 +283,17 @@
       "source": "https://gist.github.com/xudukongju/e0fe49371d70c5f04d26e51120d84f89/cdc68049a9ab63dbc9bcba0e0732078a0ed0611c",
       "note": "两处生产漏重试。1.13.31隔离复现；候选正常窗口0→1、合成超窗仍0。只读分页审计区分正常子运行/断链，人工恢复后告警消除。固定下载7项通过。原帖反馈：https://github.com/dagster-io/dagster/issues/34484#issuecomment-7265897326",
       "updated_at": "2026-11-30T01:10:35.318648+00:00"
+    },
+    {
+      "id": "sqlite-utils-json-truncate-scalar",
+      "project": "跨领域上游贡献",
+      "status": "watching",
+      "title": "sqlite-utils：快照刷新拒绝无效 JSON，同时允许有效空数组",
+      "owner": "sqlite-utils维护者（审查）／运营助手（响应）",
+      "due": "2026-12-04",
+      "source": "https://github.com/simonw/sqlite-utils/pull/979",
+      "note": "4.2.2 会把空字符串当空集合清除数据。原生输入边界修复后拒绝标量、保留旧行/索引，合法空数组仍可清空、修正后刷新成功。真实固定源码下载110项通过，待上游审核。",
+      "updated_at": "2026-12-01T01:05:50.704422+00:00"
     }
   ]
 }
