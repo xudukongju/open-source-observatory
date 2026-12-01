@@ -18,7 +18,7 @@ wrangler pages deploy dist --project-name xiaosong-observatory --branch main
 
 本机可复用 `../../简历/job-workbench/node_modules/.bin/wrangler`。部署目录为本仓库；`functions/api/snapshot.js` 会一起发布。读取正式域名首页和 `/api/snapshot` 确认实际响应与采集时间。不要发布到 portfolio、radar 或 worlddesk 项目。
 
-本地完整预览用 `wrangler pages dev dist`；纯静态服务器不会执行 `/api/snapshot`。
+本地完整预览用 `wrangler pages dev dist`；纯静态预览可用 `npm run preview`（会先同步 `data/snapshot.json` → `dist/snapshot.json` 再启动静态服务，但不执行 `/api/snapshot`）。
 
 ## 自定义域名的自动绑定路径
 
@@ -33,9 +33,9 @@ wrangler pages deploy dist --project-name xiaosong-observatory --branch main
 
 权威登记源：`data/registry.json`、`data/releases.json`；采集输出：`data/snapshot.json`。每日研发运营结束时，把上层 `operations/releases.json` 中已核验且可公开的记录同步到本仓库，并更新项目、推广讨论、跟进负责人/期限/状态/证据。先同步远端，保护自动采集历史与其他修改。
 
-Cloudflare Worker `xiaosong-observatory-collector` 已部署每15分钟 Cron（UTC */15）。专用 KV `OBSERVATORY` 保存快照与健康状态；只读 GitHub Secret 名为 `GITHUB_READ_TOKEN`。独立只读凭据已验证可读取四类 GitHub 来源。2026-11-12 07:00:21Z 与07:15:21Z两次真实 Cron 均成功，间隔15分钟；正式站已消费 KV 快照。
+Cloudflare Worker `xiaosong-observatory-collector` 已部署每15分钟 Cron（UTC */15），项目与子来源采用 `Promise.all` 并行采集；GitHub raw 配置拉取对瞬时网络/5xx/429 异常自动短暂重试 1 次，并显式识别 GitHub `429` / `X-RateLimit-Remaining` 限流状态（仍不泄露任意上游错误体）。专用 KV `OBSERVATORY` 保存快照与健康状态；若快照除时间戳外实质数据未变且距上次 KV 写入未满 30 分钟（保鲜期内），跳过重复写 `snapshot` 以节省 KV 写入配额，同时每次 Cron 均正常更新 `health` 时间戳与 `snapshot_unchanged` 标记。只读 GitHub Secret 名为 `GITHUB_READ_TOKEN`。独立只读凭据已验证可读取四类 GitHub 来源。2026-11-12 07:00:21Z 与07:15:21Z两次真实 Cron 均成功，间隔15分钟；正式站已消费 KV 快照。
 
-Pages 同源接口从 KV 和 GitHub 归档选择实际采集时间较新的有效快照，边缘缓存60秒；网页可见时每60秒检查。GitHub Actions 原计划保留，优先归档新鲜且匹配当前登记表的 Cloudflare 快照，否则运行原采集器。两条路径合并历史，保留90天；失败不伪造新成功时间。超过45分钟提示过期。普通登记更新无需重新部署，也不依赖本机。
+Pages 同源接口（`functions/api/snapshot.js`）从 KV 和 GitHub 归档选择实际采集时间较新的有效快照，边缘缓存 60 秒并通过 `X-Snapshot-Source` 响应头标明实际来源（`kv` / `github`）便于线上故障定位。网页可见时默认每 60 秒轮询，失败时按 `60s → 120s → 300s` 指数退避并在恢复后重置回 60 秒；写入 `localStorage` 的 `observatory-last-good` 剥离庞大的 `history` 数组避免高频大体积同步写入；页面 `#followups` 默认展示未完成跟进并将 `done` 折叠至 `<details>`，`#feedback-filter` 支持 `resolved`（`state_reason === 'completed'`）筛选，兜底模式显示快照实际时间差提示；`dist/index.html` 配置同源严格 `Content-Security-Policy` meta 安全头。GitHub Actions 原计划保留（含防自触发双保险条件），归档或备用采集完成后同步刷新 `dist/snapshot.json` 与 `data/snapshot.json` 保持同版；`scripts/collect.py` 与 `worker/collector.js` 对齐公开仓库/讨论 `isPrivate` 校验、GraphQL 游标防环与 `resolved` 反馈分类语义。两条路径合并历史，保留90天；失败不伪造新成功时间。超过45分钟提示过期。普通登记更新无需重新部署，也不依赖本机。
 
 每日09:00研发运营任务仍依赖本机，并负责需求判断、真实交付、回复反馈和人工跟进状态；指标自动采集不等于反馈已处理。下载含作者测试，外部采用无证据时保持未知。
 
@@ -43,11 +43,12 @@ Pages 同源接口从 KV 和 GitHub 归档选择实际采集时间较新的有�
 
 ## 迁移与恢复
 
-旧内置 Sites 只保留为迁移前历史，不再部署、不再作为正式入口。旧 Sites 检出在上层 observatory-site-source，禁止与本仓库 Git 历史混合。切换自定义域名之前先验证 Pages 原生地址。若 Pages 自定义域名尚未生效，使用原生地址访问；不要把 DNS 已更改等同迁移已完成。
+旧内置 Sites 只保留为迁移前历史，不再部署、不再作为正式入口。旧 Sites 检出已归档在上层 `archive/legacy-sites/observatory-site-source`，禁止与本仓库 Git 历史混合。切换自定义域名之前先验证 Pages 原生地址。若 Pages 自定义域名尚未生效，使用原生地址访问；不要把 DNS 已更改等同迁移已完成。
 
 ## Cloudflare 定时采集的维护入口
 
 - 配置：`worker/wrangler.toml`；部署：`wrangler deploy --config worker/wrangler.toml`。不会要求修改 DNS。
+- Secret 核查/清理脚本：`python3 scripts/cloudflare-collector-admin.py`（支持 `--remove-misnamed`，通过 `WRANGLER_BIN` / `CLOUDFLARE_ACCOUNT_ID` 环境变量或本机 Wrangler 自动解析，不打印凭据）。
 - 健康：https://xiaosong-observatory-collector.xudukongju.workers.dev/health
 - 实际公开快照：https://xiaosong-observatory-collector.xudukongju.workers.dev/snapshot
 - KV ID：`2627d4f1d95c4dd2b629740225d19d57`，只供本观察台使用，Pages 与 Worker 共享 binding。

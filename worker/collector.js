@@ -1,20 +1,37 @@
 // Public GitHub evidence only. Authentication stays in a Cloudflare Secret.
 export const ROOT = 'https://raw.githubusercontent.com/xudukongju/open-source-observatory/main/data/';
+export const SNAPSHOT_MAX_REUSE_MS = 30 * 60 * 1000;
 const LIMIT = 100;
 const repoName = name => {
   if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(name)) throw Error('Invalid repository');
   return name;
 };
+const delay = ms => ms > 0 ? new Promise(resolve => setTimeout(resolve, ms)) : Promise.resolve();
+
 export function githubClient(token, fetcher = (...args) => fetch(...args)) {
   return async (path, query) => {
     if (path !== 'graphql' && !/^repos\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(?:\/|\?|$)/.test(path)) throw Error('Invalid API path');
     const response = await fetcher('https://api.github.com/' + path, {
       method: query ? 'POST' : 'GET', redirect: 'manual',
-      headers: {Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json',
-        'User-Agent': 'xudukongju-observatory', ...(query ? {'Content-Type': 'application/json'} : {})},
+      headers: {
+        Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json',
+        'User-Agent': 'xudukongju-observatory', ...(query ? {'Content-Type': 'application/json'} : {})
+      },
       ...(query ? {body: JSON.stringify({query})} : {}), signal: AbortSignal.timeout(15000)
     });
-    if (!response.ok) throw Error('GitHub HTTP ' + response.status);
+    if (!response.ok) {
+      const remaining = response.headers?.get('x-ratelimit-remaining');
+      const reset = response.headers?.get('x-ratelimit-reset');
+      if (response.status === 429 || (response.status === 403 && remaining === '0')) {
+        const err = Error('GitHub rate limit exceeded (HTTP ' + response.status +
+          (remaining != null ? ', remaining=' + remaining : '') +
+          (reset ? ', reset=' + reset : '') + ')');
+        err.rateLimited = true;
+        err.httpStatus = response.status;
+        throw err;
+      }
+      throw Error('GitHub HTTP ' + response.status);
+    }
     const data = await response.json();
     if (data?.errors) throw Error('GitHub GraphQL failure');
     return data;
@@ -30,8 +47,8 @@ export async function pages(api, path) {
   }
   throw Error('Pagination limit reached');
 }
-export function feedbackState(author, comments, account, closed = false) {
-  if (closed) return 'closed';
+export function feedbackState(author, comments, account, closed = false, stateReason = null) {
+  if (closed) return stateReason === 'completed' ? 'resolved' : 'closed';
   const external = comments.filter(c => c.author && c.author !== account);
   const owner = comments.filter(c => c.author === account);
   if (author === account && !external.length) return 'watching';
@@ -40,8 +57,15 @@ export function feedbackState(author, comments, account, closed = false) {
 }
 export async function source(previous = {}, fn, checked) {
   try { return {ok: true, checked_at: checked, observed_at: checked, value: await fn(), error: null}; }
-  catch { return {ok: false, checked_at: checked, observed_at: previous.observed_at ?? null,
-    value: previous.value ?? null, error: '来源读取失败；保留最后成功值与原始时间'}; }
+  catch (err) {
+    return {
+      ok: false, checked_at: checked, observed_at: previous.observed_at ?? null,
+      value: previous.value ?? null,
+      error: err?.rateLimited
+        ? 'GitHub API 限流（429/RateLimit）；保留最后成功值与原始时间'
+        : '来源读取失败；保留最后成功值与原始时间'
+    };
+  }
 }
 export async function issues(api, repo, account) {
   const result = [];
@@ -50,11 +74,13 @@ export async function issues(api, repo, account) {
     const cs = issue.comments ? await pages(api, `repos/${repo}/issues/${issue.number}/comments`) : [];
     const comments = cs.map(c => ({author: c.user?.login, created_at: c.created_at}));
     const author = issue.user?.login;
-    result.push({id: issue.html_url, url: issue.html_url, title: issue.title, author,
+    result.push({
+      id: issue.html_url, url: issue.html_url, title: issue.title, author,
       created_at: issue.created_at, updated_at: issue.updated_at, kind: 'issue',
-      state: feedbackState(author, comments, account, issue.state === 'closed'),
+      state: feedbackState(author, comments, account, issue.state === 'closed', issue.state_reason ?? null),
       comments: cs.length, external_comments: comments.filter(c => c.author && c.author !== account).length,
-      state_reason: issue.state_reason ?? null});
+      state_reason: issue.state_reason ?? null
+    });
   }
   return result;
 }
@@ -88,27 +114,59 @@ export async function discussion(api, item, account) {
       if (next) throw Error('Reply pagination limit reached');
       const normalized = replies.map(r => ({author: r.author?.login, created_at: r.createdAt}));
       const author = c.author?.login;
-      comments.push({id: c.url, url: c.url, title: c.bodyText.slice(0,180) || '（空评论）', author,
+      comments.push({
+        id: c.url, url: c.url, title: c.bodyText.slice(0, 180) || '（空评论）', author,
         kind: 'discussion', created_at: c.createdAt,
         updated_at: [c.createdAt, ...replies.map(r => r.createdAt)].sort().at(-1),
         comments: replies.length, external_comments: normalized.filter(r => r.author && r.author !== account).length,
-        state: feedbackState(author, normalized, account)});
+        state: feedbackState(author, normalized, account)
+      });
     }
     cursor = advance(node.comments.pageInfo, seen);
-    if (!cursor) return {url: meta.url, title: meta.title, channel: item.channel, upvotes: meta.upvoteCount,
-      comments, comment_count: comments.reduce((n,c) => n + 1 + c.comments,0), updated_at: meta.updatedAt};
+    if (!cursor) return {
+      url: meta.url, title: meta.title, channel: item.channel, upvotes: meta.upvoteCount,
+      comments, comment_count: comments.reduce((n, c) => n + 1 + c.comments, 0), updated_at: meta.updatedAt
+    };
   }
   throw Error('Discussion pagination limit reached');
 }
 export function mergeHistory(...histories) {
   const result = new Map();
   for (const row of histories.flat()) result.set(JSON.stringify([row.project, row.at]), row);
-  return [...result.values()].sort((a,b) => a.at.localeCompare(b.at));
+  return [...result.values()].sort((a, b) => a.at.localeCompare(b.at));
+}
+function stripSourceTimestamps(s) {
+  if (!s || typeof s !== 'object') return null;
+  const {checked_at, observed_at, ...rest} = s;
+  return rest;
+}
+export function snapshotSubstance(snapshot) {
+  if (!snapshot || typeof snapshot !== 'object') return null;
+  return {
+    schema: snapshot.schema,
+    account: snapshot.account,
+    timezone: snapshot.timezone,
+    releases: snapshot.releases || [],
+    followups: snapshot.followups || [],
+    projects: (snapshot.projects || []).map(p => {
+      const {metrics, releases, issues, promotions, ...config} = p;
+      return {
+        ...config,
+        metrics: stripSourceTimestamps(metrics),
+        releases: stripSourceTimestamps(releases),
+        issues: stripSourceTimestamps(issues),
+        promotions: (promotions || []).map(stripSourceTimestamps)
+      };
+    })
+  };
+}
+export function hasSubstantiveChange(previous, next) {
+  if (!previous) return true;
+  return JSON.stringify(snapshotSubstance(previous)) !== JSON.stringify(snapshotSubstance(next));
 }
 export async function collect(registry, ledger, previous, api, checked = new Date().toISOString()) {
   if (registry.account !== 'xudukongju' || !Array.isArray(registry.projects) || !Array.isArray(ledger.entries)) throw Error('Invalid registry');
-  const projects = [];
-  for (const config of registry.projects) {
+  const projects = await Promise.all(registry.projects.map(async config => {
     const repo = repoName(config.repo), before = previous.projects?.find(p => p.id === config.id) || {};
     const p = {...config};
     let publicRepo = false;
@@ -116,84 +174,127 @@ export async function collect(registry, ledger, previous, api, checked = new Dat
       const r = await api(`repos/${repo}`);
       if (r.private !== false) throw Error('Public repository required');
       publicRepo = true;
-      return Object.fromEntries(['stargazers_count','forks_count','subscribers_count','pushed_at','archived'].map(k => [k,r[k]]));
+      return Object.fromEntries(['stargazers_count', 'forks_count', 'subscribers_count', 'pushed_at', 'archived'].map(k => [k, r[k]]));
     }, checked);
     const publicAPI = (...args) => { if (!publicRepo) throw Error('Public visibility not verified'); return api(...args); };
-    p.releases = await source(before.releases, async () => (await pages(publicAPI, `repos/${repo}/releases`)).filter(r => !r.draft).map(r => ({
-      tag:r.tag_name,url:r.html_url,published_at:r.published_at,prerelease:r.prerelease,
-      assets:r.assets.map(a => ({name:a.name,downloads:a.download_count}))})), checked);
-    p.issues = await source(before.issues, () => issues(publicAPI, repo, registry.account), checked);
-    p.promotions = [];
-    for (const d of config.discussions || []) {
-      const key = d.repo + '#' + d.number, prior = before.promotions?.find(s => s.key === key);
-      p.promotions.push({...await source(prior, () => discussion(api, d, registry.account), checked), key});
-    }
-    projects.push(p);
-  }
+    const [releasesResult, issuesResult, promotions] = await Promise.all([
+      source(before.releases, async () => (await pages(publicAPI, `repos/${repo}/releases`)).filter(r => !r.draft).map(r => ({
+        tag: r.tag_name, url: r.html_url, published_at: r.published_at, prerelease: r.prerelease,
+        assets: r.assets.map(a => ({name: a.name, downloads: a.download_count}))
+      })), checked),
+      source(before.issues, () => issues(publicAPI, repo, registry.account), checked),
+      Promise.all((config.discussions || []).map(async d => {
+        const key = d.repo + '#' + d.number, prior = before.promotions?.find(s => s.key === key);
+        return {...await source(prior, () => discussion(api, d, registry.account), checked), key};
+      }))
+    ]);
+    p.releases = releasesResult;
+    p.issues = issuesResult;
+    p.promotions = promotions;
+    return p;
+  }));
   const cutoff = new Date(Date.parse(checked) - 90 * 86400000).toISOString();
-  const added = projects.filter(p => p.metrics.ok).map(p => ({at:checked,project:p.id,
-    stars:p.metrics.value.stargazers_count,forks:p.metrics.value.forks_count}));
-  return {schema:1,generated_at:checked,account:registry.account,timezone:registry.timezone,
-    collection_interval_minutes:15,collector:'cloudflare-cron',projects,releases:ledger.entries,
-    followups:registry.followups || [],history:mergeHistory(previous.history || [],added).filter(h => h.at >= cutoff)};
+  const added = projects.filter(p => p.metrics.ok).map(p => ({
+    at: checked, project: p.id,
+    stars: p.metrics.value.stargazers_count, forks: p.metrics.value.forks_count
+  }));
+  return {
+    schema: 1, generated_at: checked, account: registry.account, timezone: registry.timezone,
+    collection_interval_minutes: 15, collector: 'cloudflare-cron', projects, releases: ledger.entries,
+    followups: registry.followups || [], history: mergeHistory(previous.history || [], added).filter(h => h.at >= cutoff)
+  };
 }
 export function failures(data) {
-  return data.projects.flatMap(p => [p.metrics,p.releases,p.issues,...p.promotions]).filter(s => !s.ok).length;
+  return data.projects.flatMap(p => [p.metrics, p.releases, p.issues, ...p.promotions]).filter(s => !s.ok).length;
 }
-async function publicJSON(name, fetcher) {
-  let r;
-  try {
-    r = await fetcher(ROOT + name, {signal:AbortSignal.timeout(15000),redirect:'manual',headers:{'Cache-Control':'no-cache'},cf:{cacheTtl:0}});
-  } catch (cause) {
-    const error = Error('Public configuration fetch failed');
-    error.publicCode = /illegal invocation|incorrect.*this/i.test(cause.message) ? 'config_fetch_context' : 'config_fetch_failed';
-    error.publicSource = name;
-    throw error;
+async function publicJSON(name, fetcher, retryDelayMs = 250) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let r;
+    try {
+      r = await fetcher(ROOT + name, {signal: AbortSignal.timeout(15000), redirect: 'manual', headers: {'Cache-Control': 'no-cache'}, cf: {cacheTtl: 0}});
+    } catch (cause) {
+      const error = Error('Public configuration fetch failed');
+      error.publicCode = /illegal invocation|incorrect.*this/i.test(cause.message) ? 'config_fetch_context' : 'config_fetch_failed';
+      error.publicSource = name;
+      if (attempt === 0 && error.publicCode !== 'config_fetch_context') {
+        await delay(retryDelayMs);
+        continue;
+      }
+      throw error;
+    }
+    if (!r.ok) {
+      if (attempt === 0 && (r.status === 429 || r.status >= 500)) {
+        await delay(retryDelayMs);
+        continue;
+      }
+      const error = Error('Public configuration unavailable');
+      error.publicCode = 'config_http_' + r.status;
+      error.publicSource = name;
+      throw error;
+    }
+    return r.json();
   }
-  if (!r.ok) {
-    const error = Error('Public configuration unavailable');
-    error.publicCode = 'config_http_' + r.status;
-    error.publicSource = name;
-    throw error;
-  }
-  return r.json();
 }
-export async function scheduledRun(event, env, fetcher = (...args) => fetch(...args)) {
-  const attempted = new Date().toISOString();
+export async function scheduledRun(event, env, fetcher = (...args) => fetch(...args), options = {}) {
+  const attempted = options.now ?? new Date().toISOString();
+  const retryDelayMs = options.retryDelayMs ?? 250;
+  const maxReuseMs = options.maxReuseMs ?? SNAPSHOT_MAX_REUSE_MS;
   let stage = 'authorization';
   try {
     if (!env.GITHUB_READ_TOKEN) throw Error('missing_read_token');
     stage = 'configuration';
     const [registry, ledger, archived, cached] = await Promise.all([
-      publicJSON('registry.json',fetcher),publicJSON('releases.json',fetcher),
-      publicJSON('snapshot.json',fetcher),env.OBSERVATORY.get('snapshot','json')]);
+      publicJSON('registry.json', fetcher, retryDelayMs),
+      publicJSON('releases.json', fetcher, retryDelayMs),
+      publicJSON('snapshot.json', fetcher, retryDelayMs),
+      env.OBSERVATORY.get('snapshot', 'json')
+    ]);
     const previous = cached && Date.parse(cached.generated_at) >= Date.parse(archived.generated_at) ? cached : archived;
-    previous.history = mergeHistory(archived.history || [],cached?.history || []);
+    previous.history = mergeHistory(archived.history || [], cached?.history || []);
     stage = 'collection';
-    const snapshot = await collect(registry,ledger,previous,githubClient(env.GITHUB_READ_TOKEN,fetcher),attempted);
+    const snapshot = await collect(registry, ledger, previous, githubClient(env.GITHUB_READ_TOKEN, fetcher), attempted);
     stage = 'persist_snapshot';
-    await env.OBSERVATORY.put('snapshot',JSON.stringify(snapshot));
+    const cachedAgeMs = cached ? Date.parse(attempted) - Date.parse(cached.generated_at) : Infinity;
+    const canSkipWrite = Boolean(
+      cached &&
+      cached.collector === snapshot.collector &&
+      Date.parse(cached.generated_at) >= Date.parse(archived.generated_at) &&
+      Number.isFinite(cachedAgeMs) && cachedAgeMs >= 0 && cachedAgeMs < maxReuseMs &&
+      !hasSubstantiveChange(cached, snapshot)
+    );
+    if (!canSkipWrite) {
+      await env.OBSERVATORY.put('snapshot', JSON.stringify(snapshot));
+    }
     const count = failures(snapshot);
-    await env.OBSERVATORY.put('health',JSON.stringify({attempted_at:attempted,scheduled_at:new Date(event.scheduledTime).toISOString(),
-      status:count?'partial_failure':'ok',source_failures:count,snapshot_at:snapshot.generated_at}));
+    await env.OBSERVATORY.put('health', JSON.stringify({
+      attempted_at: attempted, scheduled_at: new Date(event.scheduledTime).toISOString(),
+      status: count ? 'partial_failure' : 'ok', source_failures: count,
+      snapshot_at: canSkipWrite ? cached.generated_at : snapshot.generated_at,
+      snapshot_unchanged: canSkipWrite
+    }));
     if (count) throw Error('source_failure');
   } catch (err) {
-    if (err.message !== 'source_failure') await env.OBSERVATORY.put('health',JSON.stringify({attempted_at:attempted,
-      status:err.message==='missing_read_token'?'awaiting_authorization':'failed',snapshot_retained:true,stage,
-      ...(err.publicCode ? {code:err.publicCode,source:err.publicSource} : {})}));
+    if (err.message !== 'source_failure') await env.OBSERVATORY.put('health', JSON.stringify({
+      attempted_at: attempted,
+      status: err.message === 'missing_read_token' ? 'awaiting_authorization' : 'failed',
+      snapshot_retained: true, stage,
+      ...(err.publicCode ? {code: err.publicCode, source: err.publicSource} : {})
+    }));
     // Never log response bodies, request headers or arbitrary upstream errors.
     throw Error('Observatory scheduled collection failed; see public health status');
   }
 }
 export default {
   scheduled(controller, env) { return scheduledRun(controller, env); },
-  async fetch(request,env) {
-    if (request.method !== 'GET') return new Response('Method not allowed',{status:405});
+  async fetch(request, env) {
+    if (request.method !== 'GET') return new Response('Method not allowed', {status: 405});
     const path = new URL(request.url).pathname;
     const key = path === '/health' ? 'health' : path === '/snapshot' ? 'snapshot' : null;
-    if (!key) return new Response('Not found',{status:404});
-    const value = await env.OBSERVATORY.get(key,'json');
-    return Response.json(value || {status:'awaiting_first_collection'}, {status:value?200:503,
-      headers:{'Cache-Control':'public, max-age=30'}});
+    if (!key) return new Response('Not found', {status: 404});
+    const value = await env.OBSERVATORY.get(key, 'json');
+    return Response.json(value || {status: 'awaiting_first_collection'}, {
+      status: value ? 200 : 503,
+      headers: {'Cache-Control': 'public, max-age=30'}
+    });
   }
 };
