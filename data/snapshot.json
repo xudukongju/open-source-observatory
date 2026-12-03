@@ -1,10 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-02T08:15:21.280Z",
+  "generated_at": "2026-12-03T02:25:44.298975Z",
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "collection_interval_minutes": 15,
-  "collector": "cloudflare-cron",
   "projects": [
     {
       "id": "skill-artifact-check",
@@ -23,8 +22,8 @@
       ],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-02T08:15:21.280Z",
-        "observed_at": "2026-12-02T08:15:21.280Z",
+        "checked_at": "2026-12-03T02:25:44.298975Z",
+        "observed_at": "2026-12-03T02:25:44.298975Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -36,8 +35,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-02T08:15:21.280Z",
-        "observed_at": "2026-12-02T08:15:21.280Z",
+        "checked_at": "2026-12-03T02:25:44.298975Z",
+        "observed_at": "2026-12-03T02:25:44.298975Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -60,16 +59,16 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-02T08:15:21.280Z",
-        "observed_at": "2026-12-02T08:15:21.280Z",
+        "checked_at": "2026-12-03T02:25:44.298975Z",
+        "observed_at": "2026-12-03T02:25:44.298975Z",
         "value": [],
         "error": null
       },
       "promotions": [
         {
           "ok": true,
-          "checked_at": "2026-12-02T08:15:21.280Z",
-          "observed_at": "2026-12-02T08:15:21.280Z",
+          "checked_at": "2026-12-03T02:25:44.298975Z",
+          "observed_at": "2026-12-03T02:25:44.298975Z",
           "value": {
             "url": "https://github.com/agentskills/agentskills/discussions/661",
             "title": "Skill Artifact Check: an offline check for stale Skill ZIPs and missing helpers",
@@ -108,8 +107,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-02T08:15:21.280Z",
-        "observed_at": "2026-12-02T08:15:21.280Z",
+        "checked_at": "2026-12-03T02:25:44.298975Z",
+        "observed_at": "2026-12-03T02:25:44.298975Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -121,8 +120,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-02T08:15:21.280Z",
-        "observed_at": "2026-12-02T08:15:21.280Z",
+        "checked_at": "2026-12-03T02:25:44.298975Z",
+        "observed_at": "2026-12-03T02:25:44.298975Z",
         "value": [
           {
             "tag": "v0.2.0a1",
@@ -161,8 +160,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-02T08:15:21.280Z",
-        "observed_at": "2026-12-02T08:15:21.280Z",
+        "checked_at": "2026-12-03T02:25:44.298975Z",
+        "observed_at": "2026-12-03T02:25:44.298975Z",
         "value": [],
         "error": null
       },
@@ -512,6 +511,17 @@
       "source": "https://gist.github.com/xudukongju/d43c339b44beea9f2250dda3e19ae454/f33f1e3e4f55e360e5d7ce834b6a25c2b00e9792",
       "note": "dlt 1.32.0 + orjson 3.13.0 下，即使显式声明 wei（decimal256(76,0)）或 text，read_jsonl 仍退出0却写入舍入后的 float64 值（如 2^64 变为 18446744073709552000）。现有 DLT_USE_JSON=simplejson 在 import dlt 后失效，且 78 位 uint256 超出 wei 精度并在失败后残留卡死后续运行的 pending package。集成保留 orjson 激活，以标准库精确审计并按 reject/wei/text 策略无损落盘、写后 PyArrow 读回逐位核验、失败自动 abort_packages。遵守 dlt CONTRIBUTING 规则不自动发 PR；固定公开下载12项测试通过，无新软件发行或外部采用。",
       "updated_at": "2026-12-02T01:30:00+00:00"
+    },
+    {
+      "id": "pdfminer-lazy-xref-fallback",
+      "project": "跨领域上游贡献",
+      "status": "watching",
+      "title": "pdfminer.six：主 XRef 错位或缺失时按需懒加载回退表防止静默丢页",
+      "owner": "pdfminer.six 维护者（审查）/ 运营助手（响应）",
+      "due": "2026-12-06",
+      "source": "https://github.com/pdfminer/pdfminer.six/pull/1336",
+      "note": "修复 #1335（真实法律 PDF 因中间 /Pages 节点 XRef 指错偏移静默丢失前 90 页；最小复现仅出 2/4 页且 exit 0）。在 getobj() 查表失败时单次懒加载 PDFXRefFallback，保持完好 PDF 零回退开销，补齐加密 /ObjStm 解密保护与坏 /ObjStm 单对象隔离。上游 CI 47019248217 全部 12 项任务（Python 3.10–3.14、ruff、mypy、pre-commit、docs）一次通过，固定公开源码下载 261/261 通过；待上游审核，不计发行或采用。",
+      "updated_at": "2026-12-03T02:26:00+00:00"
     }
   ],
   "history": [
@@ -23299,6 +23309,330 @@
     },
     {
       "at": "2026-12-02T08:15:21.280Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T09:00:21.284Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T09:00:21.284Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T09:45:21.247Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T09:45:21.247Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T10:15:21.603Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T10:15:21.603Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T11:00:21.294Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T11:00:21.294Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T11:30:21.608Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T11:30:21.608Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T12:15:21.437Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T12:15:21.437Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T12:45:21.660Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T12:45:21.660Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T13:30:21.275Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T13:30:21.275Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T14:00:21.684Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T14:00:21.684Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T14:45:21.352Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T14:45:21.352Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T15:30:21.367Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T15:30:21.367Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T16:15:21.287Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T16:15:21.287Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T16:45:21.329Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T16:45:21.329Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T17:30:21.401Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T17:30:21.401Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T18:15:21.342Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T18:15:21.342Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T19:00:21.297Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T19:00:21.297Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T19:45:21.286Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T19:45:21.286Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T20:30:21.283Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T20:30:21.283Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T21:00:21.314Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T21:00:21.314Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T21:45:21.300Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T21:45:21.300Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T22:15:21.359Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T22:15:21.359Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T23:00:21.325Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T23:00:21.325Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T23:45:21.294Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-02T23:45:21.294Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-03T00:15:21.360Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-03T00:15:21.360Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-03T01:00:21.325Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-03T01:00:21.325Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-03T01:45:21.260Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-03T01:45:21.260Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-03T02:25:44.298975Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-03T02:25:44.298975Z",
       "project": "calendar-occurrence-audit",
       "stars": 0,
       "forks": 0
