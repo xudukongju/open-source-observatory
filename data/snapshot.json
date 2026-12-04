@@ -1,10 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T07:15:21.384Z",
+  "generated_at": "2026-12-04T09:24:00.758453Z",
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "collection_interval_minutes": 15,
-  "collector": "cloudflare-cron",
   "projects": [
     {
       "id": "skill-artifact-check",
@@ -23,8 +22,8 @@
       ],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-04T07:15:21.384Z",
-        "observed_at": "2026-12-04T07:15:21.384Z",
+        "checked_at": "2026-12-04T09:24:00.758453Z",
+        "observed_at": "2026-12-04T09:24:00.758453Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -36,8 +35,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-04T07:15:21.384Z",
-        "observed_at": "2026-12-04T07:15:21.384Z",
+        "checked_at": "2026-12-04T09:24:00.758453Z",
+        "observed_at": "2026-12-04T09:24:00.758453Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -60,16 +59,16 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-04T07:15:21.384Z",
-        "observed_at": "2026-12-04T07:15:21.384Z",
+        "checked_at": "2026-12-04T09:24:00.758453Z",
+        "observed_at": "2026-12-04T09:24:00.758453Z",
         "value": [],
         "error": null
       },
       "promotions": [
         {
           "ok": true,
-          "checked_at": "2026-12-04T07:15:21.384Z",
-          "observed_at": "2026-12-04T07:15:21.384Z",
+          "checked_at": "2026-12-04T09:24:00.758453Z",
+          "observed_at": "2026-12-04T09:24:00.758453Z",
           "value": {
             "url": "https://github.com/agentskills/agentskills/discussions/661",
             "title": "Skill Artifact Check: an offline check for stale Skill ZIPs and missing helpers",
@@ -108,8 +107,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-04T07:15:21.384Z",
-        "observed_at": "2026-12-04T07:15:21.384Z",
+        "checked_at": "2026-12-04T09:24:00.758453Z",
+        "observed_at": "2026-12-04T09:24:00.758453Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -121,8 +120,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-04T07:15:21.384Z",
-        "observed_at": "2026-12-04T07:15:21.384Z",
+        "checked_at": "2026-12-04T09:24:00.758453Z",
+        "observed_at": "2026-12-04T09:24:00.758453Z",
         "value": [
           {
             "tag": "v0.2.0a1",
@@ -161,8 +160,61 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-04T07:15:21.384Z",
-        "observed_at": "2026-12-04T07:15:21.384Z",
+        "checked_at": "2026-12-04T09:24:00.758453Z",
+        "observed_at": "2026-12-04T09:24:00.758453Z",
+        "value": [],
+        "error": null
+      },
+      "promotions": []
+    },
+    {
+      "id": "ctx-surgeon",
+      "repo": "xudukongju/ctx-surgeon",
+      "title": "ctx-surgeon",
+      "summary": "100% 本地 AI Coding Agent（Claude Code / Codex CLI / Kiki）会话上下文 X-Ray 诊断、外科级裁剪安全 Fork 与去敏交接包导出。",
+      "stage": "v0.1",
+      "adoption": null,
+      "adoption_note": "2026-12-04 首发 v0.1.1，6/6 跨平台 CI 全绿；外部社区分发与 npm 发布待用户确认后统计外部采用",
+      "discussions": [],
+      "metrics": {
+        "ok": true,
+        "checked_at": "2026-12-04T09:24:00.758453Z",
+        "observed_at": "2026-12-04T09:24:00.758453Z",
+        "value": {
+          "stargazers_count": 0,
+          "forks_count": 0,
+          "subscribers_count": 0,
+          "pushed_at": "2026-12-04T09:19:30Z",
+          "archived": false
+        },
+        "error": null
+      },
+      "releases": {
+        "ok": true,
+        "checked_at": "2026-12-04T09:24:00.758453Z",
+        "observed_at": "2026-12-04T09:24:00.758453Z",
+        "value": [
+          {
+            "tag": "v0.1.1",
+            "url": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.1.1",
+            "published_at": "2026-12-04T09:19:31Z",
+            "prerelease": false,
+            "assets": []
+          },
+          {
+            "tag": "v0.1.0",
+            "url": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.1.0",
+            "published_at": "2026-12-04T09:17:01Z",
+            "prerelease": false,
+            "assets": []
+          }
+        ],
+        "error": null
+      },
+      "issues": {
+        "ok": true,
+        "checked_at": "2026-12-04T09:24:00.758453Z",
+        "observed_at": "2026-12-04T09:24:00.758453Z",
         "value": [],
         "error": null
       },
@@ -235,6 +287,28 @@
       ],
       "external_adoption": null,
       "follow_up": "检查浮动时间假设的真实使用反馈，继续跟踪上游稳定版。"
+    },
+    {
+      "date": "2026-12-04",
+      "project": "ctx-surgeon",
+      "version": "0.1.1",
+      "status": "published",
+      "problem": "AI Coding Agent 长会话上下文被巨型工具输出和重复读文件挤爆，只能全量压缩（丢失精度）或重开新会话（失去状态），且跨 Claude Code / Codex CLI / Kiki 迁移缺乏安全去敏交接工具",
+      "new_explanation": "只做 token 监控看板或手工剪贴板无济于事：需要 100% 本地 127.0.0.1 的 Context X-Ray 诊断 + 保留原日志零改写的单条外科裁剪安全 Fork（Claude 重连 parentUuid、Codex 严格对齐 upstream ContentItem schema 并经真实 161.4MB rollout + codex exec resume 验证）+ 自动脱敏的结构化 Handoff Pack。",
+      "repo": "https://github.com/xudukongju/ctx-surgeon",
+      "release": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.1.1",
+      "ci": "https://github.com/xudukongju/ctx-surgeon/actions/runs/47305452068",
+      "evidence": "https://github.com/xudukongju/ctx-surgeon/blob/v0.1.1/README.md",
+      "acceptance": "17 tests × 6 OS/Node combinations (Linux/macOS/Windows × Node 20/22) green; independent security & Codex schema reviewer APPROVE (28 HTTP attack probes 403 + real 161.4MB Codex rollout fork verified via codex exec resume); 2880x1840 UI screenshot visually verified",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.1.1",
+          "channel": "GitHub Public Repo + Release v0.1.1 + Topics（外部社区分发物料已就绪于 operations/launch-kits/2026-12-04-ctx-surgeon.md，待用户确认发布或 npm login）",
+          "status": "published_verified"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "次日推进 npm 首次发布（待用户授权 npm login）、外部社区首发（Show HN / r/ClaudeCode / r/codex / V2EX）与 awesome-codex-plugins PR，并按真实用户反馈迭代 v0.2。"
     }
   ],
   "followups": [
@@ -534,6 +608,17 @@
       "source": "https://github.com/fastavro/fastavro/pull/930",
       "note": "修复 #924：union 中 double/float 先于 long/int 时未加标签整数被静默舍入（2^53+1 变 9007199254740992.0）。在 _write_py.py 与 _write.pyx 对称优先范围内纯 int/long（排除 bool 与 date/timestamp 等 logicalType），保留 float->double 升级与显式 tuple 标签，并如实披露容器 reader 既有读侧 promotion。Cython/纯 Python 逐字节一致，800 passed/11 skipped 与固定下载复验通过；上游 CI 处 action_required 待审批，不计发行或采用。",
       "updated_at": "2026-12-04T04:20:46.759125+00:00"
+    },
+    {
+      "id": "ctx-surgeon-v01-launch",
+      "project": "ctx-surgeon",
+      "status": "open",
+      "title": "ctx-surgeon v0.1.1：npm 首次发布与外部社区分发（HN / Reddit / V2EX / awesome 列表）",
+      "owner": "xudukongju（授权发布）/ 运营助手（物料与跟进）",
+      "due": "2026-12-06",
+      "source": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.1.1",
+      "note": "公开仓与 v0.1.1 已上线，6/6 跨平台 CI（Linux/macOS/Windows × Node 20/22）全绿，独立安全/Schema 审查 APPROVE（28 项 HTTP 攻击探针全 403 + 真实 161.4MB Codex rollout fork 经 codex exec resume 复验通过）。中英文发帖包已就绪于本地 operations/launch-kits/2026-12-04-ctx-surgeon.md；待用户执行 npm login 授权发包或发出社区首帖后跟进真实反馈与 v0.2 迭代。",
+      "updated_at": "2026-12-04T15:30:00+08:00"
     }
   ],
   "history": [
@@ -24210,6 +24295,60 @@
     {
       "at": "2026-12-04T07:15:21.384Z",
       "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T08:00:21.254Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T08:00:21.254Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T08:30:21.386Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T08:30:21.386Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T09:15:21.249Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T09:15:21.249Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T09:24:00.758453Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T09:24:00.758453Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T09:24:00.758453Z",
+      "project": "ctx-surgeon",
       "stars": 0,
       "forks": 0
     }
