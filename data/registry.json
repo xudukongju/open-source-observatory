@@ -28,6 +28,16 @@
       "adoption": null,
       "adoption_note": "未确认外部采用；作者发行包验证下载不计用户",
       "discussions": []
+    },
+    {
+      "id": "ctx-surgeon",
+      "repo": "xudukongju/ctx-surgeon",
+      "title": "ctx-surgeon",
+      "summary": "100% 本地 AI Coding Agent（Claude Code / Codex CLI / Kiki）会话上下文 X-Ray 诊断、外科级裁剪安全 Fork 与去敏交接包导出。",
+      "stage": "v0.1",
+      "adoption": null,
+      "adoption_note": "2026-12-04 首发 v0.1.1，6/6 跨平台 CI 全绿；外部社区分发与 npm 发布待用户确认后统计外部采用",
+      "discussions": []
     }
   ],
   "followups": [
@@ -327,6 +337,17 @@
       "source": "https://github.com/fastavro/fastavro/pull/930",
       "note": "修复 #924：union 中 double/float 先于 long/int 时未加标签整数被静默舍入（2^53+1 变 9007199254740992.0）。在 _write_py.py 与 _write.pyx 对称优先范围内纯 int/long（排除 bool 与 date/timestamp 等 logicalType），保留 float->double 升级与显式 tuple 标签，并如实披露容器 reader 既有读侧 promotion。Cython/纯 Python 逐字节一致，800 passed/11 skipped 与固定下载复验通过；上游 CI 处 action_required 待审批，不计发行或采用。",
       "updated_at": "2026-12-04T04:20:46.759125+00:00"
+    },
+    {
+      "id": "ctx-surgeon-v01-launch",
+      "project": "ctx-surgeon",
+      "status": "open",
+      "title": "ctx-surgeon v0.1.1：npm 首次发布与外部社区分发（HN / Reddit / V2EX / awesome 列表）",
+      "owner": "xudukongju（授权发布）/ 运营助手（物料与跟进）",
+      "due": "2026-12-06",
+      "source": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.1.1",
+      "note": "公开仓与 v0.1.1 已上线，6/6 跨平台 CI（Linux/macOS/Windows × Node 20/22）全绿，独立安全/Schema 审查 APPROVE（28 项 HTTP 攻击探针全 403 + 真实 161.4MB Codex rollout fork 经 codex exec resume 复验通过）。中英文发帖包已就绪于本地 operations/launch-kits/2026-12-04-ctx-surgeon.md；待用户执行 npm login 授权发包或发出社区首帖后跟进真实反馈与 v0.2 迭代。",
+      "updated_at": "2026-12-04T15:30:00+08:00"
     }
   ]
 }
