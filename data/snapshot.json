@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-04T09:24:00.758453Z",
+  "generated_at": "2026-12-04T10:49:00.460461Z",
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "collection_interval_minutes": 15,
@@ -22,8 +22,8 @@
       ],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-04T09:24:00.758453Z",
-        "observed_at": "2026-12-04T09:24:00.758453Z",
+        "checked_at": "2026-12-04T10:49:00.460461Z",
+        "observed_at": "2026-12-04T10:49:00.460461Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -35,8 +35,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-04T09:24:00.758453Z",
-        "observed_at": "2026-12-04T09:24:00.758453Z",
+        "checked_at": "2026-12-04T10:49:00.460461Z",
+        "observed_at": "2026-12-04T10:49:00.460461Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -59,16 +59,16 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-04T09:24:00.758453Z",
-        "observed_at": "2026-12-04T09:24:00.758453Z",
+        "checked_at": "2026-12-04T10:49:00.460461Z",
+        "observed_at": "2026-12-04T10:49:00.460461Z",
         "value": [],
         "error": null
       },
       "promotions": [
         {
           "ok": true,
-          "checked_at": "2026-12-04T09:24:00.758453Z",
-          "observed_at": "2026-12-04T09:24:00.758453Z",
+          "checked_at": "2026-12-04T10:49:00.460461Z",
+          "observed_at": "2026-12-04T10:49:00.460461Z",
           "value": {
             "url": "https://github.com/agentskills/agentskills/discussions/661",
             "title": "Skill Artifact Check: an offline check for stale Skill ZIPs and missing helpers",
@@ -107,8 +107,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-04T09:24:00.758453Z",
-        "observed_at": "2026-12-04T09:24:00.758453Z",
+        "checked_at": "2026-12-04T10:49:00.460461Z",
+        "observed_at": "2026-12-04T10:49:00.460461Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -120,8 +120,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-04T09:24:00.758453Z",
-        "observed_at": "2026-12-04T09:24:00.758453Z",
+        "checked_at": "2026-12-04T10:49:00.460461Z",
+        "observed_at": "2026-12-04T10:49:00.460461Z",
         "value": [
           {
             "tag": "v0.2.0a1",
@@ -160,8 +160,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-04T09:24:00.758453Z",
-        "observed_at": "2026-12-04T09:24:00.758453Z",
+        "checked_at": "2026-12-04T10:49:00.460461Z",
+        "observed_at": "2026-12-04T10:49:00.460461Z",
         "value": [],
         "error": null
       },
@@ -178,21 +178,21 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-04T09:24:00.758453Z",
-        "observed_at": "2026-12-04T09:24:00.758453Z",
+        "checked_at": "2026-12-04T10:49:00.460461Z",
+        "observed_at": "2026-12-04T10:49:00.460461Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
           "subscribers_count": 0,
-          "pushed_at": "2026-12-04T09:19:30Z",
+          "pushed_at": "2026-12-04T10:07:24Z",
           "archived": false
         },
         "error": null
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-04T09:24:00.758453Z",
-        "observed_at": "2026-12-04T09:24:00.758453Z",
+        "checked_at": "2026-12-04T10:49:00.460461Z",
+        "observed_at": "2026-12-04T10:49:00.460461Z",
         "value": [
           {
             "tag": "v0.1.1",
@@ -213,8 +213,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-04T09:24:00.758453Z",
-        "observed_at": "2026-12-04T09:24:00.758453Z",
+        "checked_at": "2026-12-04T10:49:00.460461Z",
+        "observed_at": "2026-12-04T10:49:00.460461Z",
         "value": [],
         "error": null
       },
@@ -303,12 +303,22 @@
       "promotion": [
         {
           "url": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.1.1",
-          "channel": "GitHub Public Repo + Release v0.1.1 + Topics（外部社区分发物料已就绪于 operations/launch-kits/2026-12-04-ctx-surgeon.md，待用户确认发布或 npm login）",
+          "channel": "GitHub Public Repo + Release v0.1.1 + Topics",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://www.npmjs.com/package/ctx-surgeon",
+          "channel": "npm registry (ctx-surgeon@0.1.1, npx ctx-surgeon)",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://www.reddit.com/r/ClaudeCode/comments/1yckqis/built_a_zerodependency_local_tool_to_xray_claude/",
+          "channel": "Reddit r/ClaudeCode (Built with Claude)",
           "status": "published_verified"
         }
       ],
       "external_adoption": null,
-      "follow_up": "次日推进 npm 首次发布（待用户授权 npm login）、外部社区首发（Show HN / r/ClaudeCode / r/codex / V2EX）与 awesome-codex-plugins PR，并按真实用户反馈迭代 v0.2。"
+      "follow_up": "跟进 r/ClaudeCode 真实反馈，补发 r/codex（首轮遇跨版冷却）与 awesome-codex-plugins PR，并按用户反馈推进 v0.2 迭代。"
     }
   ],
   "followups": [
@@ -613,12 +623,12 @@
       "id": "ctx-surgeon-v01-launch",
       "project": "ctx-surgeon",
       "status": "open",
-      "title": "ctx-surgeon v0.1.1：npm 首次发布与外部社区分发（HN / Reddit / V2EX / awesome 列表）",
-      "owner": "xudukongju（授权发布）/ 运营助手（物料与跟进）",
+      "title": "ctx-surgeon v0.1.1：跟进 r/ClaudeCode 反馈、补发 r/codex 与 awesome-codex-plugins PR 并迭代 v0.2",
+      "owner": "xudukongju / 运营助手（分发与迭代）",
       "due": "2026-12-06",
-      "source": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.1.1",
-      "note": "公开仓与 v0.1.1 已上线，6/6 跨平台 CI（Linux/macOS/Windows × Node 20/22）全绿，独立安全/Schema 审查 APPROVE（28 项 HTTP 攻击探针全 403 + 真实 161.4MB Codex rollout fork 经 codex exec resume 复验通过）。中英文发帖包已就绪于本地 operations/launch-kits/2026-12-04-ctx-surgeon.md；待用户执行 npm login 授权发包或发出社区首帖后跟进真实反馈与 v0.2 迭代。",
-      "updated_at": "2026-12-04T15:30:00+08:00"
+      "source": "https://www.npmjs.com/package/ctx-surgeon",
+      "note": "公开仓、Release v0.1.1、6/6 跨平台 CI、npm 正式包（ctx-surgeon@0.1.1，支持 npx ctx-surgeon）与 Reddit r/ClaudeCode 首发帖（https://www.reddit.com/r/ClaudeCode/comments/1yckqis/built_a_zerodependency_local_tool_to_xray_claude/）均已上线核验；r/codex 首轮遇 16 分钟跨版冷却留待补发，HN Show HN 遇新号限流待 karma 达标补投。下一步跟进社区真实反馈并提交 awesome-codex-plugins PR、规划 v0.2。",
+      "updated_at": "2026-12-04T18:35:00+08:00"
     }
   ],
   "history": [
@@ -24348,6 +24358,96 @@
     },
     {
       "at": "2026-12-04T09:24:00.758453Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T09:30:21.303Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T09:30:21.303Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T09:30:21.303Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T10:00:21.318Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T10:00:21.318Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T10:00:21.318Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T10:15:21.211Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T10:15:21.211Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T10:15:21.211Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T10:45:21.218Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T10:45:21.218Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T10:45:21.218Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T10:49:00.460461Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T10:49:00.460461Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-04T10:49:00.460461Z",
       "project": "ctx-surgeon",
       "stars": 0,
       "forks": 0
