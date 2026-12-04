@@ -82,12 +82,22 @@
       "promotion": [
         {
           "url": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.1.1",
-          "channel": "GitHub Public Repo + Release v0.1.1 + Topics（外部社区分发物料已就绪于 operations/launch-kits/2026-12-04-ctx-surgeon.md，待用户确认发布或 npm login）",
+          "channel": "GitHub Public Repo + Release v0.1.1 + Topics",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://www.npmjs.com/package/ctx-surgeon",
+          "channel": "npm registry (ctx-surgeon@0.1.1, npx ctx-surgeon)",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://www.reddit.com/r/ClaudeCode/comments/1yckqis/built_a_zerodependency_local_tool_to_xray_claude/",
+          "channel": "Reddit r/ClaudeCode (Built with Claude)",
           "status": "published_verified"
         }
       ],
       "external_adoption": null,
-      "follow_up": "次日推进 npm 首次发布（待用户授权 npm login）、外部社区首发（Show HN / r/ClaudeCode / r/codex / V2EX）与 awesome-codex-plugins PR，并按真实用户反馈迭代 v0.2。"
+      "follow_up": "跟进 r/ClaudeCode 真实反馈，补发 r/codex（首轮遇跨版冷却）与 awesome-codex-plugins PR，并按用户反馈推进 v0.2 迭代。"
     }
   ]
 }
