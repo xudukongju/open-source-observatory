@@ -1,10 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T02:30:21.349Z",
+  "generated_at": "2026-12-06T04:58:12.783926Z",
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "collection_interval_minutes": 15,
-  "collector": "cloudflare-cron",
   "projects": [
     {
       "id": "skill-artifact-check",
@@ -23,8 +22,8 @@
       ],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-06T02:30:21.349Z",
-        "observed_at": "2026-12-06T02:30:21.349Z",
+        "checked_at": "2026-12-06T04:58:12.783926Z",
+        "observed_at": "2026-12-06T04:58:12.783926Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -36,8 +35,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-06T02:30:21.349Z",
-        "observed_at": "2026-12-06T02:30:21.349Z",
+        "checked_at": "2026-12-06T04:58:12.783926Z",
+        "observed_at": "2026-12-06T04:58:12.783926Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -60,16 +59,16 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-06T02:30:21.349Z",
-        "observed_at": "2026-12-06T02:30:21.349Z",
+        "checked_at": "2026-12-06T04:58:12.783926Z",
+        "observed_at": "2026-12-06T04:58:12.783926Z",
         "value": [],
         "error": null
       },
       "promotions": [
         {
           "ok": true,
-          "checked_at": "2026-12-06T02:30:21.349Z",
-          "observed_at": "2026-12-06T02:30:21.349Z",
+          "checked_at": "2026-12-06T04:58:12.783926Z",
+          "observed_at": "2026-12-06T04:58:12.783926Z",
           "value": {
             "url": "https://github.com/agentskills/agentskills/discussions/661",
             "title": "Skill Artifact Check: an offline check for stale Skill ZIPs and missing helpers",
@@ -108,8 +107,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-06T02:30:21.349Z",
-        "observed_at": "2026-12-06T02:30:21.349Z",
+        "checked_at": "2026-12-06T04:58:12.783926Z",
+        "observed_at": "2026-12-06T04:58:12.783926Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -121,8 +120,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-06T02:30:21.349Z",
-        "observed_at": "2026-12-06T02:30:21.349Z",
+        "checked_at": "2026-12-06T04:58:12.783926Z",
+        "observed_at": "2026-12-06T04:58:12.783926Z",
         "value": [
           {
             "tag": "v0.2.0a1",
@@ -161,8 +160,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-06T02:30:21.349Z",
-        "observed_at": "2026-12-06T02:30:21.349Z",
+        "checked_at": "2026-12-06T04:58:12.783926Z",
+        "observed_at": "2026-12-06T04:58:12.783926Z",
         "value": [],
         "error": null
       },
@@ -175,12 +174,12 @@
       "summary": "100% 本地 AI Coding Agent（Claude Code / Codex CLI / Kiki）会话上下文 X-Ray 诊断、外科级裁剪安全 Fork 与去敏交接包导出。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-04 首发 v0.1.1，6/6 跨平台 CI 全绿；外部社区分发与 npm 发布待用户确认后统计外部采用",
+      "adoption_note": "2026-12-04 首发 v0.1.1，6/6 跨平台 CI 全绿，npm 已上线；2026-12-05 首批 4 条 awesome 列表 PR/Issue 落袋，GitHub stars=0，尚无经确认的外部采用证据",
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-06T02:30:21.349Z",
-        "observed_at": "2026-12-06T02:30:21.349Z",
+        "checked_at": "2026-12-06T04:58:12.783926Z",
+        "observed_at": "2026-12-06T04:58:12.783926Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -192,8 +191,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-06T02:30:21.349Z",
-        "observed_at": "2026-12-06T02:30:21.349Z",
+        "checked_at": "2026-12-06T04:58:12.783926Z",
+        "observed_at": "2026-12-06T04:58:12.783926Z",
         "value": [
           {
             "tag": "v0.1.1",
@@ -214,8 +213,54 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-06T02:30:21.349Z",
-        "observed_at": "2026-12-06T02:30:21.349Z",
+        "checked_at": "2026-12-06T04:58:12.783926Z",
+        "observed_at": "2026-12-06T04:58:12.783926Z",
+        "value": [],
+        "error": null
+      },
+      "promotions": []
+    },
+    {
+      "id": "wrangler-local-mcp",
+      "repo": "xudukongju/wrangler-local-mcp",
+      "title": "wrangler-local-mcp",
+      "summary": "只读双模 Cloudflare Wrangler/Miniflare v3 本地状态 MCP Server 与诊断 CLI：离线直读 .wrangler/state/v3（D1/KV/R2/Durable Objects/Observability traces）+ preflight + snapshot/diff，零原生编译。",
+      "stage": "v0.1",
+      "adoption": null,
+      "adoption_note": "2026-12-05 首发 v0.1.0（GitHub Release + CI 2/2 全绿，独立审查复审 GO）；npm 待发布，尚无经确认的外部采用证据",
+      "discussions": [],
+      "metrics": {
+        "ok": true,
+        "checked_at": "2026-12-06T04:58:12.783926Z",
+        "observed_at": "2026-12-06T04:58:12.783926Z",
+        "value": {
+          "stargazers_count": 0,
+          "forks_count": 0,
+          "subscribers_count": 0,
+          "pushed_at": "2026-12-05T02:15:44Z",
+          "archived": false
+        },
+        "error": null
+      },
+      "releases": {
+        "ok": true,
+        "checked_at": "2026-12-06T04:58:12.783926Z",
+        "observed_at": "2026-12-06T04:58:12.783926Z",
+        "value": [
+          {
+            "tag": "v0.1.0",
+            "url": "https://github.com/xudukongju/wrangler-local-mcp/releases/tag/v0.1.0",
+            "published_at": "2026-12-05T02:16:18Z",
+            "prerelease": false,
+            "assets": []
+          }
+        ],
+        "error": null
+      },
+      "issues": {
+        "ok": true,
+        "checked_at": "2026-12-06T04:58:12.783926Z",
+        "observed_at": "2026-12-06T04:58:12.783926Z",
         "value": [],
         "error": null
       },
@@ -319,7 +364,29 @@
         }
       ],
       "external_adoption": null,
-      "follow_up": "跟进 r/ClaudeCode 真实反馈，补发 r/codex（首轮遇跨版冷却）与 awesome-codex-plugins PR，并按用户反馈推进 v0.2 迭代。"
+      "follow_up": "2026-12-05 跟进：4 条 awesome 列表 PR/Issue 已落袋（ai-for-developers/awesome-ai-coding-tools#1537、Jenqyang/Awesome-AI-Agents#930、acvnace/awesome-vibe-coding-resources#411、jqueryscript/awesome-claude-code#1112），GitHub stars=0/views=0/issues=0；r/ClaudeCode 实态检查与 r/codex 补发因外置 Chrome 未开系统代理暂停；HN Show HN 遇新号 showlim 限流待 karma 达标补投，掘金待绑定手机号后发布（润色稿已存档 operations/launch-kits/2026-12-04-ctx-surgeon-juejin.md），V2EX 待邀请码激活；同步推进 v0.2 迭代。"
+    },
+    {
+      "date": "2026-12-05",
+      "project": "wrangler-local-mcp",
+      "version": "0.1.0",
+      "status": "published",
+      "problem": "Cloudflare 官方 MCP 只连云端 API、Wrangler Local Explorer 必须 wrangler dev 在线运行，dev 停止或崩溃后无任何编程方式检查本地 .wrangler/state/v3 中的 D1/KV/R2/Durable Objects/Observability 状态，只能重启并丢失待查现场",
+      "new_explanation": "本地状态文件是公开格式的 SQLite：用 Node >=22.13 原生 node:sqlite（零原生编译）以强制只读连接离线直读 .wrangler/state/v3（含活跃 WAL），dev 在线时自动升级为活态 Local Explorer 探测，再把 D1 护栏 SQL、KV 安全解码、DO 的 V8 _cf_KV/_cf_ALARM 反查、traces JSONB 解码、pre-deploy preflight 与 snapshot/diff 封装为 11 个 readOnlyHint MCP 工具 + 诊断 CLI，供 AI Coding Agent 与开发者直接在事发现场取证。",
+      "repo": "https://github.com/xudukongju/wrangler-local-mcp",
+      "release": "https://github.com/xudukongju/wrangler-local-mcp/releases/tag/v0.1.0",
+      "ci": "https://github.com/xudukongju/wrangler-local-mcp/actions/runs/47466463186",
+      "evidence": "https://github.com/xudukongju/wrangler-local-mcp/blob/v0.1.0/README.md",
+      "acceptance": "19/19 tests passed locally; independent adversarial reviewer first pass REQUEST_CHANGES (I1 snapshot path traversal / I2 redaction gaps / I3 engines version / I4 doc overclaim) all fixed then re-review GO; GitHub Actions CI 2/2 green (ubuntu × Node 22.13.0/22); 10 repo topics; release published 2026-12-05T02:16:18Z",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/wrangler-local-mcp/releases/tag/v0.1.0",
+          "channel": "GitHub Public Repo + Release v0.1.0 + 10 Topics",
+          "status": "published_verified"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "npm 包名 wrangler-local-mcp 已核实可用但尚未 publish（待用户授权 npm webauth 2FA）；npm 上线并实测 npx 后按 operations/launch-kits/2026-12-05-wrangler-local-mcp.md 执行 Show HN / r/CloudFlare / r/mcp / V2EX 首发与 awesome-mcp-servers 类目录收录。"
     }
   ],
   "followups": [
@@ -628,8 +695,19 @@
       "owner": "xudukongju / 运营助手（分发与迭代）",
       "due": "2026-12-06",
       "source": "https://www.npmjs.com/package/ctx-surgeon",
-      "note": "公开仓、Release v0.1.1、6/6 跨平台 CI、npm 正式包（ctx-surgeon@0.1.1，支持 npx ctx-surgeon）与 Reddit r/ClaudeCode 首发帖（https://www.reddit.com/r/ClaudeCode/comments/1yckqis/built_a_zerodependency_local_tool_to_xray_claude/）均已上线核验；r/codex 首轮遇 16 分钟跨版冷却留待补发，HN Show HN 遇新号限流待 karma 达标补投。下一步跟进社区真实反馈并提交 awesome-codex-plugins PR、规划 v0.2。",
-      "updated_at": "2026-12-04T18:35:00+08:00"
+      "note": "公开仓、Release v0.1.1、6/6 跨平台 CI、npm 正式包（ctx-surgeon@0.1.1，支持 npx ctx-surgeon）与 Reddit r/ClaudeCode 首发帖均已上线核验。2026-12-05 进展：4 条 awesome 列表 PR/Issue 落袋（ai-for-developers/awesome-ai-coding-tools#1537、Jenqyang/Awesome-AI-Agents#930、acvnace/awesome-vibe-coding-resources#411、jqueryscript/awesome-claude-code#1112）；GitHub stars=0/views=0/issues=0；r/ClaudeCode 实态检查与 r/codex 补发因外置 Chrome 未开系统代理/TUN 暂停，待用户开启系统代理后继续；HN Show HN 遇新号限流待 karma 达标补投。",
+      "updated_at": "2026-12-05T20:00:00+08:00"
+    },
+    {
+      "id": "wrangler-local-mcp-v010-launch",
+      "project": "wrangler-local-mcp",
+      "status": "open",
+      "title": "wrangler-local-mcp v0.1.0：npm 发布授权、社区首发与目录收录",
+      "owner": "xudukongju（npm 授权）/ 运营助手（发布与分发执行）",
+      "due": "2026-12-07",
+      "source": "https://github.com/xudukongju/wrangler-local-mcp/releases/tag/v0.1.0",
+      "note": "公开仓建成推送（commit 584585d，10 Topics），Release v0.1.0 于 2026-12-05T02:16:18Z 上线，CI 47466463186 2/2 全绿，19/19 本地测试通过；独立审查首审 I1–I4 全部根治复审 GO。npm 包名已核实可用但尚未 publish（需用户授权 npm webauth 2FA）；Show HN / r/CloudFlare / r/mcp / V2EX 物料已备（operations/launch-kits/2026-12-05-wrangler-local-mcp.md），npm 上线并实测 npx 后执行首发与 awesome-mcp-servers 类目录收录。",
+      "updated_at": "2026-12-05T20:00:00+08:00"
     }
   ],
   "history": [
@@ -25566,6 +25644,102 @@
     {
       "at": "2026-12-06T02:30:21.349Z",
       "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T03:15:21.207Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T03:15:21.207Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T03:15:21.207Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T03:45:21.260Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T03:45:21.260Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T03:45:21.260Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T04:15:21.261Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T04:15:21.261Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T04:15:21.261Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T04:45:21.269Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T04:45:21.269Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T04:45:21.269Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T04:58:12.783926Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T04:58:12.783926Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T04:58:12.783926Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T04:58:12.783926Z",
+      "project": "wrangler-local-mcp",
       "stars": 0,
       "forks": 0
     }
