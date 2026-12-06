@@ -97,7 +97,29 @@
         }
       ],
       "external_adoption": null,
-      "follow_up": "跟进 r/ClaudeCode 真实反馈，补发 r/codex（首轮遇跨版冷却）与 awesome-codex-plugins PR，并按用户反馈推进 v0.2 迭代。"
+      "follow_up": "2026-12-05 跟进：4 条 awesome 列表 PR/Issue 已落袋（ai-for-developers/awesome-ai-coding-tools#1537、Jenqyang/Awesome-AI-Agents#930、acvnace/awesome-vibe-coding-resources#411、jqueryscript/awesome-claude-code#1112），GitHub stars=0/views=0/issues=0；r/ClaudeCode 实态检查与 r/codex 补发因外置 Chrome 未开系统代理暂停；HN Show HN 遇新号 showlim 限流待 karma 达标补投，掘金待绑定手机号后发布（润色稿已存档 operations/launch-kits/2026-12-04-ctx-surgeon-juejin.md），V2EX 待邀请码激活；同步推进 v0.2 迭代。"
+    },
+    {
+      "date": "2026-12-05",
+      "project": "wrangler-local-mcp",
+      "version": "0.1.0",
+      "status": "published",
+      "problem": "Cloudflare 官方 MCP 只连云端 API、Wrangler Local Explorer 必须 wrangler dev 在线运行，dev 停止或崩溃后无任何编程方式检查本地 .wrangler/state/v3 中的 D1/KV/R2/Durable Objects/Observability 状态，只能重启并丢失待查现场",
+      "new_explanation": "本地状态文件是公开格式的 SQLite：用 Node >=22.13 原生 node:sqlite（零原生编译）以强制只读连接离线直读 .wrangler/state/v3（含活跃 WAL），dev 在线时自动升级为活态 Local Explorer 探测，再把 D1 护栏 SQL、KV 安全解码、DO 的 V8 _cf_KV/_cf_ALARM 反查、traces JSONB 解码、pre-deploy preflight 与 snapshot/diff 封装为 11 个 readOnlyHint MCP 工具 + 诊断 CLI，供 AI Coding Agent 与开发者直接在事发现场取证。",
+      "repo": "https://github.com/xudukongju/wrangler-local-mcp",
+      "release": "https://github.com/xudukongju/wrangler-local-mcp/releases/tag/v0.1.0",
+      "ci": "https://github.com/xudukongju/wrangler-local-mcp/actions/runs/47466463186",
+      "evidence": "https://github.com/xudukongju/wrangler-local-mcp/blob/v0.1.0/README.md",
+      "acceptance": "19/19 tests passed locally; independent adversarial reviewer first pass REQUEST_CHANGES (I1 snapshot path traversal / I2 redaction gaps / I3 engines version / I4 doc overclaim) all fixed then re-review GO; GitHub Actions CI 2/2 green (ubuntu × Node 22.13.0/22); 10 repo topics; release published 2026-12-05T02:16:18Z",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/wrangler-local-mcp/releases/tag/v0.1.0",
+          "channel": "GitHub Public Repo + Release v0.1.0 + 10 Topics",
+          "status": "published_verified"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "npm 包名 wrangler-local-mcp 已核实可用但尚未 publish（待用户授权 npm webauth 2FA）；npm 上线并实测 npx 后按 operations/launch-kits/2026-12-05-wrangler-local-mcp.md 执行 Show HN / r/CloudFlare / r/mcp / V2EX 首发与 awesome-mcp-servers 类目录收录。"
     }
   ]
 }
