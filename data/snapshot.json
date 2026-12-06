@@ -1,9 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-06T04:58:12.783926Z",
+  "generated_at": "2026-12-06T10:45:21.299Z",
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "collection_interval_minutes": 15,
+  "collector": "cloudflare-cron",
   "projects": [
     {
       "id": "skill-artifact-check",
@@ -22,8 +23,8 @@
       ],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-06T04:58:12.783926Z",
-        "observed_at": "2026-12-06T04:58:12.783926Z",
+        "checked_at": "2026-12-06T10:45:21.299Z",
+        "observed_at": "2026-12-06T10:45:21.299Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -35,8 +36,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-06T04:58:12.783926Z",
-        "observed_at": "2026-12-06T04:58:12.783926Z",
+        "checked_at": "2026-12-06T10:45:21.299Z",
+        "observed_at": "2026-12-06T10:45:21.299Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -59,16 +60,16 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-06T04:58:12.783926Z",
-        "observed_at": "2026-12-06T04:58:12.783926Z",
+        "checked_at": "2026-12-06T10:45:21.299Z",
+        "observed_at": "2026-12-06T10:45:21.299Z",
         "value": [],
         "error": null
       },
       "promotions": [
         {
           "ok": true,
-          "checked_at": "2026-12-06T04:58:12.783926Z",
-          "observed_at": "2026-12-06T04:58:12.783926Z",
+          "checked_at": "2026-12-06T10:45:21.299Z",
+          "observed_at": "2026-12-06T10:45:21.299Z",
           "value": {
             "url": "https://github.com/agentskills/agentskills/discussions/661",
             "title": "Skill Artifact Check: an offline check for stale Skill ZIPs and missing helpers",
@@ -107,8 +108,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-06T04:58:12.783926Z",
-        "observed_at": "2026-12-06T04:58:12.783926Z",
+        "checked_at": "2026-12-06T10:45:21.299Z",
+        "observed_at": "2026-12-06T10:45:21.299Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -120,8 +121,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-06T04:58:12.783926Z",
-        "observed_at": "2026-12-06T04:58:12.783926Z",
+        "checked_at": "2026-12-06T10:45:21.299Z",
+        "observed_at": "2026-12-06T10:45:21.299Z",
         "value": [
           {
             "tag": "v0.2.0a1",
@@ -160,8 +161,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-06T04:58:12.783926Z",
-        "observed_at": "2026-12-06T04:58:12.783926Z",
+        "checked_at": "2026-12-06T10:45:21.299Z",
+        "observed_at": "2026-12-06T10:45:21.299Z",
         "value": [],
         "error": null
       },
@@ -178,8 +179,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-06T04:58:12.783926Z",
-        "observed_at": "2026-12-06T04:58:12.783926Z",
+        "checked_at": "2026-12-06T10:45:21.299Z",
+        "observed_at": "2026-12-06T10:45:21.299Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -191,8 +192,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-06T04:58:12.783926Z",
-        "observed_at": "2026-12-06T04:58:12.783926Z",
+        "checked_at": "2026-12-06T10:45:21.299Z",
+        "observed_at": "2026-12-06T10:45:21.299Z",
         "value": [
           {
             "tag": "v0.1.1",
@@ -213,8 +214,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-06T04:58:12.783926Z",
-        "observed_at": "2026-12-06T04:58:12.783926Z",
+        "checked_at": "2026-12-06T10:45:21.299Z",
+        "observed_at": "2026-12-06T10:45:21.299Z",
         "value": [],
         "error": null
       },
@@ -231,8 +232,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-06T04:58:12.783926Z",
-        "observed_at": "2026-12-06T04:58:12.783926Z",
+        "checked_at": "2026-12-06T10:45:21.299Z",
+        "observed_at": "2026-12-06T10:45:21.299Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -244,8 +245,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-06T04:58:12.783926Z",
-        "observed_at": "2026-12-06T04:58:12.783926Z",
+        "checked_at": "2026-12-06T10:45:21.299Z",
+        "observed_at": "2026-12-06T10:45:21.299Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -259,8 +260,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-06T04:58:12.783926Z",
-        "observed_at": "2026-12-06T04:58:12.783926Z",
+        "checked_at": "2026-12-06T10:45:21.299Z",
+        "observed_at": "2026-12-06T10:45:21.299Z",
         "value": [],
         "error": null
       },
@@ -25739,6 +25740,246 @@
     },
     {
       "at": "2026-12-06T04:58:12.783926Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T05:00:21.298Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T05:00:21.298Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T05:00:21.298Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T05:00:21.298Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T05:45:21.196Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T05:45:21.196Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T05:45:21.196Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T05:45:21.196Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T06:15:21.238Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T06:15:21.238Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T06:15:21.238Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T06:15:21.238Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T07:00:21.322Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T07:00:21.322Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T07:00:21.322Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T07:00:21.322Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T07:45:21.221Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T07:45:21.221Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T07:45:21.221Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T07:45:21.221Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T08:15:21.262Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T08:15:21.262Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T08:15:21.262Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T08:15:21.262Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T08:45:21.293Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T08:45:21.293Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T08:45:21.293Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T08:45:21.293Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T09:30:21.238Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T09:30:21.238Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T09:30:21.238Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T09:30:21.238Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T10:00:21.274Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T10:00:21.274Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T10:00:21.274Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T10:00:21.274Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T10:45:21.299Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T10:45:21.299Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T10:45:21.299Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-06T10:45:21.299Z",
       "project": "wrangler-local-mcp",
       "stars": 0,
       "forks": 0
