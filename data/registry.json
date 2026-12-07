@@ -33,10 +33,10 @@
       "id": "ctx-surgeon",
       "repo": "xudukongju/ctx-surgeon",
       "title": "ctx-surgeon",
-      "summary": "100% 本地 AI Coding Agent（Claude Code / Codex CLI / Kiki）会话上下文 X-Ray 诊断、外科级裁剪安全 Fork 与去敏交接包导出。",
-      "stage": "v0.1",
+      "summary": "100% 本地 AI Coding Agent（Claude Code / Codex CLI / Kiki）会话上下文 X-Ray 诊断、Prompt-Cache 断崖取证、Turn-0 静态税预检、外科级裁剪安全 Fork、匿名化 HTML 报告与去敏交接包导出。",
+      "stage": "v0.2",
       "adoption": null,
-      "adoption_note": "2026-12-04 首发 v0.1.1，6/6 跨平台 CI 全绿，npm 已上线；2026-12-05 首批 4 条 awesome 列表 PR/Issue 落袋，GitHub stars=0，尚无经确认的外部采用证据",
+      "adoption_note": "2026-12-07 v0.2.0 发布（缓存断崖取证 + Turn-0 预检 + 匿名 HTML 报告，CI 6/6 全绿，独立审查复审 GO），rohitg00/awesome-claude-code-toolkit PR #1032 待审；npm 298 下载/7天、34 unique clones、GitHub 0⭐，npm v0.2.0 待 2FA 发布，尚无经确认的外部采用证据",
       "discussions": []
     },
     {
@@ -46,7 +46,7 @@
       "summary": "只读双模 Cloudflare Wrangler/Miniflare v3 本地状态 MCP Server 与诊断 CLI：离线直读 .wrangler/state/v3（D1/KV/R2/Durable Objects/Observability traces）+ preflight + snapshot/diff，零原生编译。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-05 首发 v0.1.0（GitHub Release + CI 2/2 全绿，独立审查复审 GO）；npm 待发布，尚无经确认的外部采用证据",
+      "adoption_note": "2026-12-05 首发 v0.1.0（GitHub Release + CI 2/2 全绿，独立审查复审 GO）；2026-12-07 补真实 CLI 演示图（commit 88bd873，CI 47731261810 全绿），24 unique clones、0⭐；npm 待 2FA 发布，尚无经确认的外部采用证据",
       "discussions": []
     }
   ],
@@ -349,15 +349,15 @@
       "updated_at": "2026-12-04T04:20:46.759125+00:00"
     },
     {
-      "id": "ctx-surgeon-v01-launch",
+      "id": "ctx-surgeon-v02-launch",
       "project": "ctx-surgeon",
       "status": "open",
-      "title": "ctx-surgeon v0.1.1：跟进 r/ClaudeCode 反馈、补发 r/codex 与 awesome-codex-plugins PR 并迭代 v0.2",
-      "owner": "xudukongju / 运营助手（分发与迭代）",
-      "due": "2026-12-06",
-      "source": "https://www.npmjs.com/package/ctx-surgeon",
-      "note": "公开仓、Release v0.1.1、6/6 跨平台 CI、npm 正式包（ctx-surgeon@0.1.1，支持 npx ctx-surgeon）与 Reddit r/ClaudeCode 首发帖均已上线核验。2026-12-05 进展：4 条 awesome 列表 PR/Issue 落袋（ai-for-developers/awesome-ai-coding-tools#1537、Jenqyang/Awesome-AI-Agents#930、acvnace/awesome-vibe-coding-resources#411、jqueryscript/awesome-claude-code#1112）；GitHub stars=0/views=0/issues=0；r/ClaudeCode 实态检查与 r/codex 补发因外置 Chrome 未开系统代理/TUN 暂停，待用户开启系统代理后继续；HN Show HN 遇新号限流待 karma 达标补投。",
-      "updated_at": "2026-12-05T20:00:00+08:00"
+      "title": "ctx-surgeon v0.2.0：npm 2FA 发布、Reddit 养号后合规重发实证帖、12-18 hesreallyhim 模板提交",
+      "owner": "xudukongju（npm 2FA）/ 运营助手（分发与迭代）",
+      "due": "2026-12-18",
+      "source": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.2.0",
+      "note": "2026-12-07 v0.2.0 已发 GitHub Release（commit c669701a，CI 47733495291 六矩阵全绿 28s，28/28 本地测试，独立审查复审 GO），npm tarball 89.1kB/26 文件已核验干净，待用户 npm webauth 2FA 一键 publish；rohitg00/awesome-claude-code-toolkit PR #1032 已提交待审。诚实实态：r/ClaudeCode 首发帖已被版主按 Rule 5 移除，r/codex 提交被 AutoMod 新号拦截（3天1Karma），HN 仍 1 Karma 限流，acvnace#411 已关闭；v0.2 实证帖草稿已备 operations/launch-kits/2026-12-07-ctx-surgeon-v02.md，待账号度过冷却期后按 Rule 5 合规重发；2026-12-18 仓库满 14 天后走官方 recommend-resource.yml 模板提交 hesreallyhim/awesome-claude-code（59.5k⭐），严禁提前手开 PR。",
+      "updated_at": "2026-12-07T20:00:00+08:00"
     },
     {
       "id": "wrangler-local-mcp-v010-launch",
@@ -365,10 +365,10 @@
       "status": "open",
       "title": "wrangler-local-mcp v0.1.0：npm 发布授权、社区首发与目录收录",
       "owner": "xudukongju（npm 授权）/ 运营助手（发布与分发执行）",
-      "due": "2026-12-07",
+      "due": "2026-12-09",
       "source": "https://github.com/xudukongju/wrangler-local-mcp/releases/tag/v0.1.0",
-      "note": "公开仓建成推送（commit 584585d，10 Topics），Release v0.1.0 于 2026-12-05T02:16:18Z 上线，CI 47466463186 2/2 全绿，19/19 本地测试通过；独立审查首审 I1–I4 全部根治复审 GO。npm 包名已核实可用但尚未 publish（需用户授权 npm webauth 2FA）；Show HN / r/CloudFlare / r/mcp / V2EX 物料已备（operations/launch-kits/2026-12-05-wrangler-local-mcp.md），npm 上线并实测 npx 后执行首发与 awesome-mcp-servers 类目录收录。",
-      "updated_at": "2026-12-05T20:00:00+08:00"
+      "note": "2026-12-07 已补拍真实 CLI 演示图 docs/preview-light.png（2880×1800，两轮亲眼核验）并以 commit 88bd873 推送，CI 47731261810 全绿（23s）；24 unique clones、0⭐。npm 包名已核实可用但尚未 publish（需用户授权 npm webauth 2FA）；Show HN / r/CloudFlare / r/mcp / V2EX 物料已备（operations/launch-kits/2026-12-05-wrangler-local-mcp.md），npm 上线并实测 npx 后执行首发与 awesome-mcp-servers 类目录收录（注意 punkpeye 列表需先在 README 加 glama.ai 反链徽章）。",
+      "updated_at": "2026-12-07T20:00:00+08:00"
     }
   ]
 }

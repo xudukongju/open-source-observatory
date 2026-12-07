@@ -93,11 +93,11 @@
         {
           "url": "https://www.reddit.com/r/ClaudeCode/comments/1yckqis/built_a_zerodependency_local_tool_to_xray_claude/",
           "channel": "Reddit r/ClaudeCode (Built with Claude)",
-          "status": "published_verified"
+          "status": "removed_by_mods"
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-05 跟进：4 条 awesome 列表 PR/Issue 已落袋（ai-for-developers/awesome-ai-coding-tools#1537、Jenqyang/Awesome-AI-Agents#930、acvnace/awesome-vibe-coding-resources#411、jqueryscript/awesome-claude-code#1112），GitHub stars=0/views=0/issues=0；r/ClaudeCode 实态检查与 r/codex 补发因外置 Chrome 未开系统代理暂停；HN Show HN 遇新号 showlim 限流待 karma 达标补投，掘金待绑定手机号后发布（润色稿已存档 operations/launch-kits/2026-12-04-ctx-surgeon-juejin.md），V2EX 待邀请码激活；同步推进 v0.2 迭代。"
+      "follow_up": "2026-12-07 实态：4 条 awesome 列表 PR/Issue 中 acvnace/awesome-vibe-coding-resources#411 已关闭，其余 3 条仍开放；r/ClaudeCode 首发帖已被版主按 Rule 5 移除，r/codex 提交被 AutoMod 新号拦截（3天1Karma），HN mkongyue 仍 1 Karma 限流；npm 298 下载/7天、34 unique clones、GitHub 0⭐；已被 v0.2.0 取代（见 2026-12-07 条目），v0.2 实证帖草稿与 hesreallyhim/awesome-claude-code 12-18 准入素材已备于 operations/launch-kits/2026-12-07-ctx-surgeon-v02.md。"
     },
     {
       "date": "2026-12-05",
@@ -119,7 +119,34 @@
         }
       ],
       "external_adoption": null,
-      "follow_up": "npm 包名 wrangler-local-mcp 已核实可用但尚未 publish（待用户授权 npm webauth 2FA）；npm 上线并实测 npx 后按 operations/launch-kits/2026-12-05-wrangler-local-mcp.md 执行 Show HN / r/CloudFlare / r/mcp / V2EX 首发与 awesome-mcp-servers 类目录收录。"
+      "follow_up": "2026-12-07 已补拍真实 CLI 演示图 docs/preview-light.png（2880×1800，两轮亲眼核验）并以 commit 88bd873 推送，CI https://github.com/xudukongju/wrangler-local-mcp/actions/runs/47731261810 全绿（23s）；npm 包名 wrangler-local-mcp 已核实可用但仍未 publish（待用户授权 npm webauth 2FA）；npm 上线并实测 npx 后按 operations/launch-kits/2026-12-05-wrangler-local-mcp.md 执行 Show HN / r/CloudFlare / r/mcp / V2EX 首发与 awesome-mcp-servers 类目录收录。"
+    },
+    {
+      "date": "2026-12-07",
+      "project": "ctx-surgeon",
+      "version": "0.2.0",
+      "status": "published",
+      "problem": "Claude Code / Codex CLI 长会话的静默 Prompt-Cache 断崖（同一工具循环隔几分钟 cache_read 归零、单步重算数十万 token）与 Turn-0 静态上下文税（CLAUDE.md/AGENTS.md/rules/skills/MCP schema 在首轮前已吃掉窗口 10%–25%）在现有账单汇总工具里完全隐形，且原始日志含私密代码无法直接贴到 Issue 自证",
+      "new_explanation": "缓存断崖的根因不是玄学而是日志内可观测证据：压缩边界重置、模型切换、5m/1h TTL 空闲间隔与前缀变异可确定性归因；Turn-0 静态税可用严格只读、不读取任何密钥的本地扫描量化。把逐轮缓存命中率时间线 + 证据归因、Turn-0 preflight、外科 Fork 裁剪与零脚本匿名化单文件 HTML 取证卡合进同一个零依赖本地工具，形成『发现漏钱 → 定位罪魁轮次 → 一键裁剪修复 → 导出脱敏取证图』闭环。",
+      "repo": "https://github.com/xudukongju/ctx-surgeon",
+      "release": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.2.0",
+      "ci": "https://github.com/xudukongju/ctx-surgeon/actions/runs/47733495291",
+      "evidence": "https://github.com/xudukongju/ctx-surgeon/blob/v0.2.0/README.md",
+      "acceptance": "28/28 tests passed locally; CI 47733495291 6/6 matrix green in 28s (Linux/macOS/Windows × Node 20/22); independent adversarial reviewer first pass REQUEST_CHANGES (Important-1/2 + M3/M4) all fixed then re-review GO; two 2x screenshots (docs/preview-light.png / docs/preview-report.png) visually verified; npm tarball 89.1 kB / 26 files clean; real 6.1MB Codex log on this machine parsed in ~50ms detecting T112 cliff with +326.4k reprocessed tokens",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.2.0",
+          "channel": "GitHub Release v0.2.0",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://github.com/rohitg00/awesome-claude-code-toolkit/pull/1032",
+          "channel": "rohitg00/awesome-claude-code-toolkit PR（Ecosystem 表格，含作者身份披露）",
+          "status": "submitted_pending_review"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "ctx-surgeon@0.2.0 npm tarball 已打包核验（89.1 kB / 26 文件），待用户 npm webauth 2FA 一键发布（命令见 operations/launch-kits/2026-12-07-ctx-surgeon-v02.md）；发布后实测 npx 再启动分发。r/ClaudeCode 与 r/codex v0.2 数据实证帖草稿已备，待 u/mkongyue 度过新号冷却期后按 Rule 5 合规发布；2026-12-18 仓库满 14 天后走官方 recommend-resource.yml 模板提交 hesreallyhim/awesome-claude-code（59.5k⭐）。"
     }
   ]
 }
