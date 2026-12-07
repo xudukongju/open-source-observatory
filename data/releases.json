@@ -110,16 +110,21 @@
       "release": "https://github.com/xudukongju/wrangler-local-mcp/releases/tag/v0.1.0",
       "ci": "https://github.com/xudukongju/wrangler-local-mcp/actions/runs/47466463186",
       "evidence": "https://github.com/xudukongju/wrangler-local-mcp/blob/v0.1.0/README.md",
-      "acceptance": "19/19 tests passed locally; independent adversarial reviewer first pass REQUEST_CHANGES (I1 snapshot path traversal / I2 redaction gaps / I3 engines version / I4 doc overclaim) all fixed then re-review GO; GitHub Actions CI 2/2 green (ubuntu × Node 22.13.0/22); 10 repo topics; release published 2026-12-05T02:16:18Z",
+      "acceptance": "19/19 tests passed locally; independent adversarial reviewer first pass REQUEST_CHANGES (I1 snapshot path traversal / I2 redaction gaps / I3 engines version / I4 doc overclaim) all fixed then re-review GO; GitHub Actions CI 2/2 green (ubuntu × Node 22.13.0/22); 10 repo topics; release published 2026-12-05T02:16:18Z; npm wrangler-local-mcp@0.1.0 published 2026-12-07 and cold npx --yes wrangler-local-mcp@0.1.0 --help verified (exit 0, serve/doctor/inspect/snapshot/diff)",
       "promotion": [
         {
           "url": "https://github.com/xudukongju/wrangler-local-mcp/releases/tag/v0.1.0",
           "channel": "GitHub Public Repo + Release v0.1.0 + 10 Topics",
           "status": "published_verified"
+        },
+        {
+          "url": "https://www.npmjs.com/package/wrangler-local-mcp",
+          "channel": "npm registry (wrangler-local-mcp@0.1.0, npx wrangler-local-mcp)",
+          "status": "published_verified"
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-07 已补拍真实 CLI 演示图 docs/preview-light.png（2880×1800，两轮亲眼核验）并以 commit 88bd873 推送，CI https://github.com/xudukongju/wrangler-local-mcp/actions/runs/47731261810 全绿（23s）；npm 包名 wrangler-local-mcp 已核实可用但仍未 publish（待用户授权 npm webauth 2FA）；npm 上线并实测 npx 后按 operations/launch-kits/2026-12-05-wrangler-local-mcp.md 执行 Show HN / r/CloudFlare / r/mcp / V2EX 首发与 awesome-mcp-servers 类目录收录。"
+      "follow_up": "2026-12-07 已补拍真实 CLI 演示图 docs/preview-light.png（2880×1800，两轮亲眼核验）并以 commit 88bd873 推送，CI https://github.com/xudukongju/wrangler-local-mcp/actions/runs/47731261810 全绿（23s）；同日 npm wrangler-local-mcp@0.1.0 已由用户发布并核实 registry.npmjs.org dist-tags.latest=0.1.0（bin dist/cli.js），冷缓存 npx --yes wrangler-local-mcp@0.1.0 --help 实测 exit 0；下一步按 operations/launch-kits/2026-12-05-wrangler-local-mcp.md 执行 Show HN / r/CloudFlare / r/mcp / V2EX 首发与 awesome-mcp-servers 类目录收录。"
     },
     {
       "date": "2026-12-07",
@@ -140,13 +145,18 @@
           "status": "published_verified"
         },
         {
+          "url": "https://www.npmjs.com/package/ctx-surgeon",
+          "channel": "npm registry (ctx-surgeon@0.2.0, npx ctx-surgeon)",
+          "status": "published_verified"
+        },
+        {
           "url": "https://github.com/rohitg00/awesome-claude-code-toolkit/pull/1032",
           "channel": "rohitg00/awesome-claude-code-toolkit PR（Ecosystem 表格，含作者身份披露）",
           "status": "submitted_pending_review"
         }
       ],
       "external_adoption": null,
-      "follow_up": "ctx-surgeon@0.2.0 npm tarball 已打包核验（89.1 kB / 26 文件），待用户 npm webauth 2FA 一键发布（命令见 operations/launch-kits/2026-12-07-ctx-surgeon-v02.md）；发布后实测 npx 再启动分发。r/ClaudeCode 与 r/codex v0.2 数据实证帖草稿已备，待 u/mkongyue 度过新号冷却期后按 Rule 5 合规发布；2026-12-18 仓库满 14 天后走官方 recommend-resource.yml 模板提交 hesreallyhim/awesome-claude-code（59.5k⭐）。"
+      "follow_up": "ctx-surgeon@0.2.0 已于 2026-12-07 由用户 npm 发布并核实 registry.npmjs.org dist-tags.latest=0.2.0（bin bin/ctx-surgeon.mjs），冷缓存 npx --yes ctx-surgeon@0.2.0 --version 输出 0.2.0、--help（cache/preflight/report/trim/handoff/ui/scan/inspect/archive）实测 exit 0；分发可正式启动。r/ClaudeCode 与 r/codex v0.2 数据实证帖草稿已备，待 u/mkongyue 度过新号冷却期后按 Rule 5 合规发布；2026-12-18 仓库满 14 天后走官方 recommend-resource.yml 模板提交 hesreallyhim/awesome-claude-code（59.5k⭐）。"
     }
   ]
 }
