@@ -36,7 +36,7 @@
       "summary": "100% 本地 AI Coding Agent（Claude Code / Codex CLI / Kiki）会话上下文 X-Ray 诊断、Prompt-Cache 断崖取证、Turn-0 静态税预检、外科级裁剪安全 Fork、匿名化 HTML 报告与去敏交接包导出。",
       "stage": "v0.2",
       "adoption": null,
-      "adoption_note": "2026-12-07 v0.2.0 发布（缓存断崖取证 + Turn-0 预检 + 匿名 HTML 报告，CI 6/6 全绿，独立审查复审 GO），npm ctx-surgeon@0.2.0 同日发布并冷缓存 npx --yes 冒烟实测通过（https://www.npmjs.com/package/ctx-surgeon ），rohitg00/awesome-claude-code-toolkit PR #1032 待审；34 unique clones、GitHub 0⭐，尚无经确认的外部采用证据",
+      "adoption_note": "2026-12-07 v0.2.0 发布（缓存断崖取证 + Turn-0 预检 + 匿名 HTML 报告，CI 6/6 全绿，独立审查复审 GO），npm ctx-surgeon@0.2.0 同日发布并冷缓存 npx --yes 冒烟实测通过（https://www.npmjs.com/package/ctx-surgeon ）。2026-12-08 遥测：0⭐/0 forks/0 open issues，14d clones 75（unique 35），npm 7d downloads 309（较昨日 298 +11）；rohitg00/awesome-claude-code-toolkit#1032、jqueryscript/awesome-claude-code#1112、ai-for-developers/awesome-ai-coding-tools#1537 仍 open，acvnace/awesome-vibe-coding-resources#411 closed，尚无经确认的外部采用证据",
       "discussions": []
     },
     {
@@ -46,7 +46,17 @@
       "summary": "只读双模 Cloudflare Wrangler/Miniflare v3 本地状态 MCP Server 与诊断 CLI：离线直读 .wrangler/state/v3（D1/KV/R2/Durable Objects/Observability traces）+ preflight + snapshot/diff，零原生编译。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-05 首发 v0.1.0（GitHub Release + CI 2/2 全绿，独立审查复审 GO）；2026-12-07 补真实 CLI 演示图（commit 88bd873，CI 47731261810 全绿），同日 npm wrangler-local-mcp@0.1.0 发布并冷缓存 npx --yes 冒烟实测通过（https://www.npmjs.com/package/wrangler-local-mcp ）；24 unique clones、0⭐，尚无经确认的外部采用证据",
+      "adoption_note": "2026-12-05 首发 v0.1.0；2026-12-07 npm wrangler-local-mcp@0.1.0 发布并冷缓存 npx --yes 冒烟实测通过（https://www.npmjs.com/package/wrangler-local-mcp ）。2026-12-08：Glama 自动收录确认（https://glama.ai/mcp/servers/xudukongju/wrangler-local-mcp ，11 工具、TDQS A、3.9/5.0，徽章 HTTP 200），README 补 Glama 徽章与回链（commit 3b8428b，npm test 19/19，CI 绿）；punkpeye/awesome-mcp-servers（98.9k⭐）合规 PR #22173 已提交（OPEN/MERGEABLE）；0⭐/0 forks/0 open issues，14d clones 33（unique 24），npm 7d downloads 端点索引延迟中，尚无经确认的外部采用证据",
+      "discussions": []
+    },
+    {
+      "id": "policywhy",
+      "repo": "xudukongju/policywhy",
+      "title": "policywhy",
+      "summary": "跨 Agent（Claude Code / Codex CLI / Cursor）权限优先级溯源（git check-ignore -v 式 why）+ 12 条已知静默失效陷阱静态审计 + Hooks 真实 stdin JSON 干跑仿真器；纯 Node.js >=20 ESM 零运行时依赖、只读本地。",
+      "stage": "v0.1",
+      "adoption": null,
+      "adoption_note": "2026-12-08 公开首发 v0.1.0（原储备名 permscope 因 GitHub 5 个同名冲突更名为全网 0 撞车的 policywhy；CI 47974098122 6/6 矩阵全绿，17/17 本地测试，独立二审两轮终审 GO，tarball 91,964 字节 / 25 文件 4 条 CLI 冒烟全过）；npm 尚未发布（待用户本机 2FA npm publish --access public），尚无经确认的外部采用证据",
       "discussions": []
     }
   ],
@@ -362,13 +372,24 @@
     {
       "id": "wrangler-local-mcp-v010-launch",
       "project": "wrangler-local-mcp",
+      "status": "watching",
+      "title": "wrangler-local-mcp v0.1.0：Glama 已收录，awesome-mcp-servers PR #22173 待审",
+      "owner": "运营助手（分发执行）/ punkpeye（审查）",
+      "due": "2026-12-15",
+      "source": "https://github.com/punkpeye/awesome-mcp-servers/pull/22173",
+      "note": "2026-12-08 进展：Glama 自动收录确认（https://glama.ai/mcp/servers/xudukongju/wrangler-local-mcp ，11 工具、TDQS A、3.9/5.0，徽章 HTTP 200）；README 已补 Glama 徽章与 Inspect on Glama 回链（commit 3b8428b，npm test 19/19，Actions CI 绿）；已提交 punkpeye/awesome-mcp-servers（98.9k⭐）合规 PR #22173（OPEN/MERGEABLE，Developer Tools 严格字母序，含作者披露与 Glama 回链），待维护者审查。遥测 0⭐/0 forks/0 open issues，14d clones 33（unique 24）、views 2（unique 2）；npm 7d downloads 端点暂返回 package not found（2026-12-07T06:09Z 刚发布，正常索引延迟）。后续：官方 MCP Registry 需在 package.json 加 mcpName: io.github.xudukongju/wrangler-local-mcp 发新版 npm 后经 mcp-publisher 提交；Show HN / r/CloudFlare / r/mcp / V2EX 首发物料仍在 operations/launch-kits/2026-12-05-wrangler-local-mcp.md。",
+      "updated_at": "2026-12-08T23:00:00+08:00"
+    },
+    {
+      "id": "policywhy-npm-and-launch",
+      "project": "policywhy",
       "status": "open",
-      "title": "wrangler-local-mcp v0.1.0：社区首发与目录收录",
-      "owner": "运营助手（分发执行）",
-      "due": "2026-12-09",
-      "source": "https://github.com/xudukongju/wrangler-local-mcp/releases/tag/v0.1.0",
-      "note": "2026-12-07 已补拍真实 CLI 演示图 docs/preview-light.png（2880×1800，两轮亲眼核验）并以 commit 88bd873 推送，CI 47731261810 全绿（23s）；24 unique clones、0⭐。同日 npm wrangler-local-mcp@0.1.0 发布完成并核实 registry dist-tags.latest=0.1.0，冷缓存 npx --yes wrangler-local-mcp@0.1.0 --help 冒烟 exit 0；Show HN / r/CloudFlare / r/mcp / V2EX 物料已备（operations/launch-kits/2026-12-05-wrangler-local-mcp.md），可执行首发与 awesome-mcp-servers 类目录收录（注意 punkpeye 列表需先在 README 加 glama.ai 反链徽章）。",
-      "updated_at": "2026-12-07T20:00:00+08:00"
+      "title": "policywhy v0.1.0：npm 发布（用户 2FA）后执行社区首发与目录收录",
+      "owner": "用户（本机 2FA npm publish）/ 运营助手（核验与分发）",
+      "due": "2026-12-11",
+      "source": "https://github.com/xudukongju/policywhy/releases/tag/v0.1.0",
+      "note": "2026-12-08 公开首发 v0.1.0：原储备名 permscope 因 GitHub 5 个同名冲突（含 USENIX Security 2026 论文 capy-zhiao/PERMSCOPE_）更名为全网 0 撞车、npm 404 可用的 policywhy；初始 commit 734e5a3 + Windows 测试夹具修复 911caf2、d70edcb，CI 47974098122 6/6 矩阵全绿（ubuntu/macos/windows × node 20/22），17/17 本地测试，独立二审两轮（C-1 Write(path) 死规则 vs Edit(path) 官方语义、C-2 hook timeout 秒单位、I-1 ReDoS 103.1s→0.3ms、I-2 流式 UTF-8 与 10k 截断、I-3 null-prototype 防原型污染、I-4 锚与 gitignore 深度不对称）终审 GO；tarball 91,964 字节 / 25 文件 4 条 CLI 冒烟全过。npm 尚未发布，待用户本机 2FA 执行 npm publish --access public；发布后冷缓存 npx --yes policywhy 冒烟核验，并按 operations/launch-kits/2026-12-08-policywhy.md 执行社区首发与 awesome 目录收录。",
+      "updated_at": "2026-12-08T23:00:00+08:00"
     }
   ]
 }
