@@ -124,7 +124,7 @@
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-07 已补拍真实 CLI 演示图 docs/preview-light.png 并以 commit 88bd873 推送；npm wrangler-local-mcp@0.1.0 已由用户发布并冷缓存 npx 实测 exit 0。2026-12-08 实态：Glama 自动收录确认（https://glama.ai/mcp/servers/xudukongju/wrangler-local-mcp ，11 工具、TDQS A、3.9/5.0），README 已补 Glama 徽章与 Inspect on Glama 回链（commit 3b8428b，npm test 19/19，CI 绿）；已提交 punkpeye/awesome-mcp-servers（98.9k⭐）合规 PR https://github.com/punkpeye/awesome-mcp-servers/pull/22173（OPEN/MERGEABLE，Developer Tools 严格字母序，含作者披露与 Glama 回链）待审；实时遥测 0⭐/0 forks/0 open issues，14d clones 33（unique 24）、views 2（unique 2），npm 7d downloads 端点因 12-07 刚发布仍返回索引延迟。待办：官方 MCP Registry 需在 package.json 加 mcpName 后发新版 npm 经 mcp-publisher 提交；Show HN / r/CloudFlare / r/mcp 首发物料仍在 launch kit 待用。"
+      "follow_up": "2026-12-09 实态：npm 7d downloads 首次出数 349；遥测 0⭐/0 forks/0 open issues，14d clones 54（unique 36）、views 2（unique 2）。已提交 ai-for-developers/awesome-ai-coding-tools 合规定向 PR https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1647（OPEN/MERGEABLE，新建干净分支 add-wrangler-local-mcp，commit 65e7b926，含作者披露、npm 与 Glama 链接）；punkpeye/awesome-mcp-servers#22173 仍 OPEN 待审。官方 MCP Registry 接入已就绪：根目录 server.json（按官方 2025-12-11/server.schema.json 校验）+ package.json mcpName io.github.xudukongju/wrangler-local-mcp + 动态版本读取 + test/server-json.test.ts，commit 5afaf20f7cb80b8c4bea382f2ca3042b6f34d086，CI run 48204639752 2/2 全绿（21/21 测试）；暂未发 npm / 未打 v0.1.1 Release，待用户本机 2FA 发布 wrangler-local-mcp@0.1.1 后跑 mcp-publisher publish。Show HN / r/CloudFlare / r/mcp 首发物料仍在 launch kit 待用。"
     },
     {
       "date": "2026-12-07",
@@ -156,7 +156,7 @@
         }
       ],
       "external_adoption": null,
-      "follow_up": "ctx-surgeon@0.2.0 npm 已发布并冷缓存 npx 实测 exit 0。2026-12-08 实时遥测：0⭐/0 forks/0 open issues，14d clones 75（unique 35）、views 2（unique 2），npm 7d downloads 309（较昨日 298 +11）。4 条生态目录 PR：rohitg00/awesome-claude-code-toolkit#1032 与 jqueryscript/awesome-claude-code#1112、ai-for-developers/awesome-ai-coding-tools#1537 仍 open，acvnace/awesome-vibe-coding-resources#411 已 closed。r/ClaudeCode 与 r/codex v0.2 数据实证帖草稿已备，待 u/mkongyue 度过新号冷却期后按 Rule 5 合规发布；2026-12-18 仓库满 14 天后走官方 recommend-resource.yml 模板提交 hesreallyhim/awesome-claude-code（59.5k⭐）。"
+      "follow_up": "ctx-surgeon@0.2.0 npm 已发布并冷缓存 npx 实测 exit 0。2026-12-09 实时遥测：0⭐/0 forks/0 open issues，14d clones 96（unique 43）、views 2（unique 2），npm 7d downloads 495（较 12-08 的 309 +186）。4 条生态目录 PR/Issue：rohitg00/awesome-claude-code-toolkit#1032（OPEN/MERGEABLE，2026-12-09 已在 fork 推送 commit 83db106 精准限定报告脱敏范围并发布事实回复 #issuecomment-7536760425 说明 npm latest 已为 0.2.0）与 jqueryscript/awesome-claude-code#1112、ai-for-developers/awesome-ai-coding-tools#1537 仍 open，acvnace/awesome-vibe-coding-resources#411 已 closed。r/ClaudeCode 与 r/codex v0.2 数据实证帖草稿已备，待 u/mkongyue 度过新号冷却期后按 Rule 5 合规发布；2026-12-18 仓库满 14 天后走官方 recommend-resource.yml 模板提交 hesreallyhim/awesome-claude-code（59.5k⭐）。"
     },
     {
       "date": "2026-12-08",
@@ -179,6 +179,28 @@
       ],
       "external_adoption": null,
       "follow_up": "原名 permscope 因 GitHub 存在 5 个同名冲突（含 USENIX Security 2026 论文 capy-zhiao/PERMSCOPE_）于发布当日更名为全网 0 撞车、npm 404 可用的 policywhy。初始 commit 734e5a3，随后两个 Windows 测试夹具修复 911caf2、d70edcb。npm 尚未发布：待用户本机 2FA 执行 npm publish --access public；分发物料 launch kit 已备 operations/launch-kits/2026-12-08-policywhy.md，npm 上线后再执行社区首发与 awesome 目录收录。"
+    },
+    {
+      "date": "2026-12-09",
+      "project": "difftruth",
+      "version": "0.1.0",
+      "status": "published",
+      "problem": "AI Coding Agent 生成的浏览器端代码审查与交互验证缺乏确定性证据：GitHub PR 页面上无法在不污染页面、不泄漏隐私的前提下，对 Agent 改动做可视化差异核证与交互回归，只能凭口头描述或手工截图逐点比对",
+      "new_explanation": "浏览器扩展不应只是又一个截图标注工具：需要的是在 PR 现场直接运行的确定性差异核证——Chrome MV3 与 Firefox 双端同码构建、真实 Chromium E2E 覆盖 6 项交互，产出亮/暗双主题 2880×1800 实证预览，且构建产物零网络外联、安装包确定性可复现。",
+      "repo": "https://github.com/xudukongju/difftruth",
+      "release": "https://github.com/xudukongju/difftruth/releases/tag/v0.1.0",
+      "ci": "https://github.com/xudukongju/difftruth/actions/runs/48213170871",
+      "evidence": "operations/research/2026-12-09-flagship4-scout.md",
+      "acceptance": "本地 50/50 单元测试全过；CI 48213170871 6/6 跨平台矩阵全绿（ubuntu/macos/windows × Node 20/22）；真实 Chromium MV3 E2E（6 项交互 + 2880×1800 亮/暗双图 docs/preview-pr-light.png / docs/preview-pr-dark.png）；非作者独立二审首审 REQUEST_CHANGES 全量根治后复审 GO（报告归档 operations/research/2026-12-09-difftruth-review.md 与 2026-12-09-difftruth-focused-recheck.md）；Release 附两个确定性浏览器安装包资产 difftruth-chrome-v0.1.0.zip（38,355 B）与 difftruth-firefox-v0.1.0.zip（38,453 B）；仓库 HEAD 1fff5dc0e32ced039213b53e50e1866479465f8d，10 个 Topics",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/difftruth/releases/tag/v0.1.0",
+          "channel": "GitHub Public Repo + Release v0.1.0（双浏览器确定性安装包资产）+ 10 Topics",
+          "status": "published_verified"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "四号旗舰公开首发完成但 npm 尚未发布（待用户本机 2FA）；Edge / Firefox $0 免费商店与 Chrome Web Store 上架字段、Show HN 与 awesome-browser-extensions-for-github 物料已备于 operations/launch-kits/2026-12-09-difftruth.md。选题依据 operations/research/2026-12-09-flagship4-scout.md：淘汰 mcp-preflight（17/25 NO-GO：npm 200 撞车 + 竞品 mcp-lint v1.4.0 8.5 个月仅 1★），skillprobe（19/25）列为 HOLD 储备，difftruth（24/25 GO #1，全网 0 撞车）立项四号旗舰。"
     }
   ]
 }
