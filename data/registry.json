@@ -90,6 +90,14 @@
         },
         {
           "kind": "community",
+          "channel": "稀土掘金",
+          "label": "掘金",
+          "status": "submitted_pending_review",
+          "url": "https://juejin.cn/spost/7716851918438989860",
+          "note": "ctx-surgeon v0.2.0 首发文，平台审核中"
+        },
+        {
+          "kind": "community",
           "channel": "Reddit r/ClaudeCode",
           "label": "r/ClaudeCode",
           "status": "planned",
