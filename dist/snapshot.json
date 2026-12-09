@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-09T04:49:55.798300Z",
+  "generated_at": "2026-12-09T05:27:58.504726Z",
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "collection_interval_minutes": 15,
@@ -22,8 +22,8 @@
       ],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -35,8 +35,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -59,16 +59,16 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": [],
         "error": null
       },
       "promotions": [
         {
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "value": {
             "url": "https://github.com/agentskills/agentskills/discussions/661",
             "title": "Skill Artifact Check: an offline check for stale Skill ZIPs and missing helpers",
@@ -109,8 +109,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -122,8 +122,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": [
           {
             "tag": "v0.2.0a1",
@@ -162,8 +162,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": [],
         "error": null
       },
@@ -250,21 +250,21 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
           "subscribers_count": 0,
-          "pushed_at": "2026-12-07T02:07:53Z",
+          "pushed_at": "2026-12-09T05:23:29Z",
           "archived": false
         },
         "error": null
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": [
           {
             "tag": "v0.2.0",
@@ -292,8 +292,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": [],
         "error": null
       },
@@ -301,8 +301,8 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "value": {
             "ecosystem": "npm",
             "name": "ctx-surgeon",
@@ -329,8 +329,8 @@
       "distribution_status": [
         {
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "value": {
             "state": "open",
             "title": "Add ctx-surgeon — local cache-cliff autopsy, Turn-0 tax preflight, and surgical session trimmer",
@@ -350,8 +350,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "value": {
             "state": "open",
             "title": "Add ctx-surgeon to CLI Tools",
@@ -370,8 +370,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "value": {
             "state": "open",
             "title": "[Submission] ctx-surgeon — local CLI + browser workbench for inspecting/forking Claude Code JSONL sessions (Tools & Utilities)",
@@ -394,7 +394,7 @@
           "number": 411,
           "frozen": true,
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
           "observed_at": "2026-12-05T22:53:29Z",
           "error": null,
           "value": {
@@ -415,8 +415,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "error": null,
           "value": {
             "state": "published",
@@ -430,8 +430,8 @@
           "label": "掘金",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "error": null,
           "value": {
             "state": "submitted_pending_review",
@@ -446,8 +446,8 @@
           "label": "r/ClaudeCode",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "error": null,
           "value": {
             "state": "planned",
@@ -464,7 +464,7 @@
       "summary": "只读双模 Cloudflare Wrangler/Miniflare v3 本地状态 MCP Server 与诊断 CLI：离线直读 .wrangler/state/v3（D1/KV/R2/Durable Objects/Observability traces）+ preflight + snapshot/diff，零原生编译。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-05 首发 v0.1.0；2026-12-07 npm wrangler-local-mcp@0.1.0 发布并冷缓存 npx --yes 冒烟实测通过（https://www.npmjs.com/package/wrangler-local-mcp ）。2026-12-09 遥测：0⭐/0 forks/0 open issues，14d clones 54（unique 36），npm 7d downloads 首次出数 349；Glama 自动收录（TDQS A、3.9/5.0）；punkpeye/awesome-mcp-servers#22173 与 ai-for-developers/awesome-ai-coding-tools#1647 均 OPEN/MERGEABLE 待审；官方 MCP Registry 接入已就绪（server.json + mcpName，commit 5afaf20，CI 48204639752 2/2 全绿 21/21 测试），待用户本机 2FA 发布 wrangler-local-mcp@0.1.1 后经 mcp-publisher 提交，尚无经确认的外部采用证据",
+      "adoption_note": "2026-12-09 实态：wrangler-local-mcp@0.1.1 已发布 npm 并冷缓存 npx --yes 冒烟 exit 0（npm 7d downloads 349）；同日经 GitHub Actions OIDC（run 48235645341）正式上架官方 MCP Registry（io.github.xudukongju/wrangler-local-mcp v0.1.1 active）；Glama 已收录（TDQS A、3.9/5.0）；punkpeye/awesome-mcp-servers#22173 与 ai-for-developers/awesome-ai-coding-tools#1647 均 OPEN/MERGEABLE 待审，尚无经确认的外部采用证据",
       "packages": [
         {
           "ecosystem": "npm",
@@ -498,9 +498,9 @@
           "kind": "registry",
           "channel": "MCP Registry",
           "label": "MCP Registry",
-          "status": "pending_publish",
-          "url": "https://registry.modelcontextprotocol.io/",
-          "note": "server.json 已就绪，待 v0.1.1 发布后提交"
+          "status": "published",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xudukongju%2Fwrangler-local-mcp/versions",
+          "note": "v0.1.1 active · GitHub OIDC 自动发布"
         },
         {
           "kind": "registry",
@@ -513,21 +513,21 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
           "subscribers_count": 0,
-          "pushed_at": "2026-12-09T01:24:56Z",
+          "pushed_at": "2026-12-09T05:23:26Z",
           "archived": false
         },
         "error": null
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -541,8 +541,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": [],
         "error": null
       },
@@ -550,13 +550,13 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "value": {
             "ecosystem": "npm",
             "name": "wrangler-local-mcp",
             "published": true,
-            "latest_version": "0.1.0",
+            "latest_version": "0.1.1",
             "downloads_7d": 349,
             "downloads_30d": 349,
             "period_7d": {
@@ -578,8 +578,8 @@
       "distribution_status": [
         {
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "value": {
             "state": "open",
             "title": "Add xudukongju/wrangler-local-mcp to Developer Tools",
@@ -598,8 +598,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "value": {
             "state": "open",
             "title": "Add wrangler-local-mcp to MCP Servers and Directories",
@@ -623,8 +623,8 @@
           "label": "Glama",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "error": null,
           "value": {
             "state": "listed",
@@ -639,13 +639,13 @@
           "label": "MCP Registry",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "error": null,
           "value": {
-            "state": "pending_publish",
-            "url": "https://registry.modelcontextprotocol.io/",
-            "note": "server.json 已就绪，待 v0.1.1 发布后提交"
+            "state": "published",
+            "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xudukongju%2Fwrangler-local-mcp/versions",
+            "note": "v0.1.1 active · GitHub OIDC 自动发布"
           }
         },
         {
@@ -655,8 +655,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "error": null,
           "value": {
             "state": "published",
@@ -672,7 +672,7 @@
       "summary": "跨 Agent（Claude Code / Codex CLI / Cursor）权限优先级溯源（git check-ignore -v 式 why）+ 12 条已知静默失效陷阱静态审计 + Hooks 真实 stdin JSON 干跑仿真器；纯 Node.js >=20 ESM 零运行时依赖、只读本地。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-08 公开首发 v0.1.0（原储备名 permscope 因 GitHub 5 个同名冲突更名为全网 0 撞车的 policywhy；CI 47974098122 6/6 矩阵全绿，17/17 本地测试，独立二审两轮终审 GO，tarball 91,964 字节 / 25 文件 4 条 CLI 冒烟全过）；npm 尚未发布（待用户本机 2FA npm publish --access public），2026-12-09 遥测 0⭐/0 forks/0 open issues、clones 0/0、npm 仍 HTTP 404，尚无经确认的外部采用证据",
+      "adoption_note": "2026-12-09 实态：policywhy@0.1.0 已正式发布 npm（https://www.npmjs.com/package/policywhy）并冷缓存 npx --yes 冒烟通过，CI 47974098122 6/6 全绿，独立二审终审 GO，已接入 .github/workflows/publish-npm.yml OIDC，尚无经确认的外部采用证据",
       "packages": [
         {
           "ecosystem": "npm",
@@ -684,29 +684,28 @@
           "kind": "registry",
           "channel": "npm",
           "label": "npm",
-          "status": "pending_publish",
-          "url": null,
-          "note": "待本机 2FA 发布"
+          "status": "published",
+          "url": "https://www.npmjs.com/package/policywhy"
         }
       ],
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
           "subscribers_count": 0,
-          "pushed_at": "2026-12-08T02:50:46Z",
+          "pushed_at": "2026-12-09T05:23:31Z",
           "archived": false
         },
         "error": null
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -720,8 +719,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": [],
         "error": null
       },
@@ -729,13 +728,13 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "value": {
             "ecosystem": "npm",
             "name": "policywhy",
-            "published": false,
-            "latest_version": null,
+            "published": true,
+            "latest_version": "0.1.0",
             "downloads_7d": 0,
             "downloads_30d": 0,
             "period_7d": null,
@@ -756,13 +755,12 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "error": null,
           "value": {
-            "state": "pending_publish",
-            "url": null,
-            "note": "待本机 2FA 发布"
+            "state": "published",
+            "url": "https://www.npmjs.com/package/policywhy"
           }
         }
       ]
@@ -774,7 +772,7 @@
       "summary": "AI Coding Agent 生成的浏览器端代码审查与交互验证确定性差异核证扩展：GitHub PR 现场可视化差异核证与交互回归，Chrome MV3 与 Firefox 双端同码构建。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-09 公开首发 v0.1.0（24/25 GO #1 立项四号旗舰，全网 0 撞车；Release 附 difftruth-chrome-v0.1.0.zip 38,355 B 与 difftruth-firefox-v0.1.0.zip 38,453 B 两个确定性安装包资产；本地 50/50 单元测试全过，CI 48213170871 6/6 矩阵全绿，真实 Chromium MV3 E2E 6 项交互 + 2880×1800 亮/暗双图，独立二审首审 REQUEST_CHANGES 全量根治后复审 GO）；npm 与浏览器商店尚未上架（待用户本机 2FA 与商店提交），尚无经确认的外部采用证据",
+      "adoption_note": "2026-12-09 实态：difftruth@0.1.0 已正式发布 npm（https://www.npmjs.com/package/difftruth）并冷缓存 npx --yes 冒烟通过，CI 48213170871 6/6 全绿，独立二审复审 GO，已接入 .github/workflows/publish-npm.yml OIDC；Firefox AMO 开发者资料已建，停在 Mozilla 强制 TOTP 2FA 绑定页待用户扫码；Microsoft 新号注册遇代理 IP 风控拦截，尚无经确认的外部采用证据",
       "packages": [
         {
           "ecosystem": "npm",
@@ -786,17 +784,8 @@
           "kind": "registry",
           "channel": "npm",
           "label": "npm",
-          "status": "pending_publish",
-          "url": null,
-          "note": "待本机 2FA 发布"
-        },
-        {
-          "kind": "store",
-          "channel": "Microsoft Edge Add-ons",
-          "label": "Edge Add-ons",
-          "status": "pending_submit",
-          "url": null,
-          "note": "待商店提交"
+          "status": "published",
+          "url": "https://www.npmjs.com/package/difftruth"
         },
         {
           "kind": "store",
@@ -804,27 +793,35 @@
           "label": "Firefox AMO",
           "status": "pending_submit",
           "url": null,
-          "note": "待商店提交"
+          "note": "资料已建，停在 Mozilla TOTP 2FA 门禁待扫码"
+        },
+        {
+          "kind": "store",
+          "channel": "Microsoft Edge Add-ons",
+          "label": "Edge Add-ons",
+          "status": "pending_submit",
+          "url": null,
+          "note": "新号注册遇代理风控，待直连或已有微软号再补"
         }
       ],
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
           "subscribers_count": 0,
-          "pushed_at": "2026-12-09T02:27:57Z",
+          "pushed_at": "2026-12-09T05:23:34Z",
           "archived": false
         },
         "error": null
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -847,8 +844,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-09T04:49:55.798300Z",
-        "observed_at": "2026-12-09T04:49:55.798300Z",
+        "checked_at": "2026-12-09T05:27:58.504726Z",
+        "observed_at": "2026-12-09T05:27:58.504726Z",
         "value": [],
         "error": null
       },
@@ -856,13 +853,13 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "value": {
             "ecosystem": "npm",
             "name": "difftruth",
-            "published": false,
-            "latest_version": null,
+            "published": true,
+            "latest_version": "0.1.0",
             "downloads_7d": 0,
             "downloads_30d": 0,
             "period_7d": null,
@@ -883,29 +880,12 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "error": null,
           "value": {
-            "state": "pending_publish",
-            "url": null,
-            "note": "待本机 2FA 发布"
-          }
-        },
-        {
-          "key": "store:Microsoft Edge Add-ons",
-          "kind": "store",
-          "channel": "Microsoft Edge Add-ons",
-          "label": "Edge Add-ons",
-          "static": true,
-          "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
-          "error": null,
-          "value": {
-            "state": "pending_submit",
-            "url": null,
-            "note": "待商店提交"
+            "state": "published",
+            "url": "https://www.npmjs.com/package/difftruth"
           }
         },
         {
@@ -915,13 +895,29 @@
           "label": "Firefox AMO",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-09T04:49:55.798300Z",
-          "observed_at": "2026-12-09T04:49:55.798300Z",
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
           "error": null,
           "value": {
             "state": "pending_submit",
             "url": null,
-            "note": "待商店提交"
+            "note": "资料已建，停在 Mozilla TOTP 2FA 门禁待扫码"
+          }
+        },
+        {
+          "key": "store:Microsoft Edge Add-ons",
+          "kind": "store",
+          "channel": "Microsoft Edge Add-ons",
+          "label": "Edge Add-ons",
+          "static": true,
+          "ok": true,
+          "checked_at": "2026-12-09T05:27:58.504726Z",
+          "observed_at": "2026-12-09T05:27:58.504726Z",
+          "error": null,
+          "value": {
+            "state": "pending_submit",
+            "url": null,
+            "note": "新号注册遇代理风控，待直连或已有微软号再补"
           }
         }
       ]
@@ -1046,12 +1042,17 @@
         },
         {
           "url": "https://www.npmjs.com/package/wrangler-local-mcp",
-          "channel": "npm registry (wrangler-local-mcp@0.1.0, npx wrangler-local-mcp)",
+          "channel": "npm registry (wrangler-local-mcp@0.1.1, npx wrangler-local-mcp)",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xudukongju%2Fwrangler-local-mcp/versions",
+          "channel": "Official MCP Registry (io.github.xudukongju/wrangler-local-mcp@0.1.1 via GitHub OIDC)",
           "status": "published_verified"
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-09 实态：npm 7d downloads 首次出数 349；遥测 0⭐/0 forks/0 open issues，14d clones 54（unique 36）、views 2（unique 2）。已提交 ai-for-developers/awesome-ai-coding-tools 合规定向 PR https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1647（OPEN/MERGEABLE，新建干净分支 add-wrangler-local-mcp，commit 65e7b926，含作者披露、npm 与 Glama 链接）；punkpeye/awesome-mcp-servers#22173 仍 OPEN 待审。官方 MCP Registry 接入已就绪：根目录 server.json（按官方 2025-12-11/server.schema.json 校验）+ package.json mcpName io.github.xudukongju/wrangler-local-mcp + 动态版本读取 + test/server-json.test.ts，commit 5afaf20f7cb80b8c4bea382f2ca3042b6f34d086，CI run 48204639752 2/2 全绿（21/21 测试）；暂未发 npm / 未打 v0.1.1 Release，待用户本机 2FA 发布 wrangler-local-mcp@0.1.1 后跑 mcp-publisher publish。Show HN / r/CloudFlare / r/mcp 首发物料仍在 launch kit 待用。"
+      "follow_up": "2026-12-09 实态：wrangler-local-mcp@0.1.1 已正式发布 npm 并冷缓存 npx --yes 冒烟 exit 0（npm 7d downloads 349）；同日新增 .github/workflows/publish-mcp.yml（v1.8.23 + github-oidc）与 publish-npm.yml（OIDC Trusted Publishing），推 tag v0.1.1 触发 Actions run 48235645341 一次全绿，官方 MCP Registry 已实测读回 active（io.github.xudukongju/wrangler-local-mcp v0.1.1，publishedAt 2026-12-09T05:23:33Z）。Glama 已收录（TDQS A、3.9/5.0）；punkpeye/awesome-mcp-servers#22173 与 ai-for-developers/awesome-ai-coding-tools#1647 均 OPEN/MERGEABLE 待审。HN/Reddit 已完成无广告技术评论养号，Show HN / r/CloudFlare / r/mcp 首发物料待 Karma 达标后发布。"
     },
     {
       "date": "2026-12-07",
@@ -1107,10 +1108,15 @@
           "url": "https://github.com/xudukongju/policywhy/releases/tag/v0.1.0",
           "channel": "GitHub Public Repo + Release v0.1.0 + 10 Topics",
           "status": "published_verified"
+        },
+        {
+          "url": "https://www.npmjs.com/package/policywhy",
+          "channel": "npm registry (policywhy@0.1.0, npx policywhy)",
+          "status": "published_verified"
         }
       ],
       "external_adoption": null,
-      "follow_up": "原名 permscope 因 GitHub 存在 5 个同名冲突（含 USENIX Security 2026 论文 capy-zhiao/PERMSCOPE_）于发布当日更名为全网 0 撞车、npm 404 可用的 policywhy。初始 commit 734e5a3，随后两个 Windows 测试夹具修复 911caf2、d70edcb。npm 尚未发布：待用户本机 2FA 执行 npm publish --access public；分发物料 launch kit 已备 operations/launch-kits/2026-12-08-policywhy.md，npm 上线后再执行社区首发与 awesome 目录收录。"
+      "follow_up": "2026-12-09 实态：policywhy@0.1.0 已正式发布 npm（https://www.npmjs.com/package/policywhy），冷缓存 npx --yes policywhy@0.1.0 --help 实测通过；已同步推送 .github/workflows/publish-npm.yml（commit 91f4390）备妥 npm OIDC Trusted Publishing。分发物料 launch kit 在 operations/launch-kits/2026-12-08-policywhy.md，待后续跟进社区首发与目录收录。"
     },
     {
       "date": "2026-12-09",
@@ -1129,10 +1135,15 @@
           "url": "https://github.com/xudukongju/difftruth/releases/tag/v0.1.0",
           "channel": "GitHub Public Repo + Release v0.1.0（双浏览器确定性安装包资产）+ 10 Topics",
           "status": "published_verified"
+        },
+        {
+          "url": "https://www.npmjs.com/package/difftruth",
+          "channel": "npm registry (difftruth@0.1.0, npx difftruth)",
+          "status": "published_verified"
         }
       ],
       "external_adoption": null,
-      "follow_up": "四号旗舰公开首发完成但 npm 尚未发布（待用户本机 2FA）；Edge / Firefox $0 免费商店与 Chrome Web Store 上架字段、Show HN 与 awesome-browser-extensions-for-github 物料已备于 operations/launch-kits/2026-12-09-difftruth.md。选题依据 operations/research/2026-12-09-flagship4-scout.md：淘汰 mcp-preflight（17/25 NO-GO：npm 200 撞车 + 竞品 mcp-lint v1.4.0 8.5 个月仅 1★），skillprobe（19/25）列为 HOLD 储备，difftruth（24/25 GO #1，全网 0 撞车）立项四号旗舰。"
+      "follow_up": "2026-12-09 实态：difftruth@0.1.0 已正式发布 npm（https://www.npmjs.com/package/difftruth），冷缓存 npx --yes difftruth@0.1.0 --help 实测通过；已同步推送 .github/workflows/publish-npm.yml（commit 3a82149）备妥 npm OIDC Trusted Publishing。Firefox AMO 已完成开发者资料（xudukongju）并进入提审入口，停在 Mozilla 强制 TOTP 两步验证绑定页待用户扫码后继续上传 difftruth-firefox-v0.1.0.zip 与源码包/双截图；Microsoft 新号注册因代理 IP 触发异常活动风控被阻，待后续关代理直连或使用已有微软账号再补 Edge Add-ons。"
     }
   ],
   "followups": [
@@ -29799,6 +29810,134 @@
     },
     {
       "at": "2026-12-09T04:49:55.798300Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-09T05:00:21.326Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-09T05:00:21.326Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-09T05:00:21.326Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-09T05:00:21.326Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-09T05:00:21.326Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-09T05:00:21.326Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-09T05:15:21.354Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-09T05:15:21.354Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-09T05:15:21.354Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 495,
+      "npm_30d": 495
+    },
+    {
+      "at": "2026-12-09T05:15:21.354Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 349,
+      "npm_30d": 349
+    },
+    {
+      "at": "2026-12-09T05:15:21.354Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-09T05:15:21.354Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-09T05:27:58.504726Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-09T05:27:58.504726Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-09T05:27:58.504726Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 495,
+      "npm_30d": 495
+    },
+    {
+      "at": "2026-12-09T05:27:58.504726Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 349,
+      "npm_30d": 349
+    },
+    {
+      "at": "2026-12-09T05:27:58.504726Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-09T05:27:58.504726Z",
       "project": "difftruth",
       "stars": 0,
       "forks": 0,
