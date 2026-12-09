@@ -194,7 +194,7 @@
       "summary": "AI Coding Agent 生成的浏览器端代码审查与交互验证确定性差异核证扩展：GitHub PR 现场可视化差异核证与交互回归，Chrome MV3 与 Firefox 双端同码构建。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-09 实态：difftruth@0.1.0 已正式发布 npm（https://www.npmjs.com/package/difftruth）并冷缓存冒烟通过，CI 48213170871 6/6 全绿，独立二审复审 GO，已接入 publish-npm.yml OIDC；Firefox AMO（https://addons.mozilla.org/en-US/firefox/addon/difftruth/）已完成提审（Awaiting Review，含源码包与亮/暗双截图）；Microsoft Edge Add-ons 已进入 Partner Center 免费注册表待用户填写真实地址/手机号，尚无经确认的外部采用证据",
+      "adoption_note": "2026-12-09 实态：difftruth@0.1.0 已三端同步起跑——npm（https://www.npmjs.com/package/difftruth）正式上线并冷缓存冒烟通过，CI 48213170871 6/6 全绿，独立二审复审 GO，已接入 publish-npm.yml OIDC；Firefox AMO（https://addons.mozilla.org/en-US/firefox/addon/difftruth/）已提审（Awaiting Review）；Microsoft Edge Add-ons（CRX ID djgnbjgjphfaidnahhekdkciipgckhek）已完成 $0 注册并提审（In review），尚无经确认的外部采用证据",
       "packages": [
         {
           "ecosystem": "npm",
@@ -221,9 +221,9 @@
           "kind": "store",
           "channel": "Microsoft Edge Add-ons",
           "label": "Edge Add-ons",
-          "status": "pending_submit",
+          "status": "submitted",
           "url": null,
-          "note": "Partner Center 免费注册表单待填真实个人地址与手机号"
+          "note": "v0.1.0 已提审（In review，Store ID 0RDCKFP3WN2X，CRX ID djgnbjgjphfaidnahhekdkciipgckhek，过审后公布公开链接）"
         }
       ],
       "discussions": []

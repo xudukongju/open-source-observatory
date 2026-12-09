@@ -222,10 +222,15 @@
           "url": "https://addons.mozilla.org/en-US/firefox/addon/difftruth/",
           "channel": "Firefox Add-ons (AMO, difftruth@xudukongju.dev, v0.1.0 + source archive + light/dark screenshots)",
           "status": "submitted_pending_review"
+        },
+        {
+          "url": null,
+          "channel": "Microsoft Edge Add-ons (Store ID 0RDCKFP3WN2X, CRX ID djgnbjgjphfaidnahhekdkciipgckhek, v0.1.0 — In review)",
+          "status": "submitted_pending_review"
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-09 实态：difftruth@0.1.0 已正式发布 npm（https://www.npmjs.com/package/difftruth）并冷缓存实测通过，已接入 publish-npm.yml OIDC。Firefox AMO 已完成完整提审（https://addons.mozilla.org/en-US/firefox/addon/difftruth/，状态 Awaiting Review，含扩展包、干净源码复现包、128px 图标与 1280×800 亮/暗双截图，0 errors）。Microsoft 账号已成功登录并进入 Partner Center Edge Add-ons 免费（$0）个人开发者注册表（https://partner.microsoft.com/en-us/dashboard/account/exp/enrollnow/msedgeaddons），停在真实个人地址/姓名/手机号表单待用户填写，通过后即可接管上传 difftruth-chrome-v0.1.0.zip 与 300×300 Logo。"
+      "follow_up": "2026-12-09 实态：difftruth@0.1.0 已三端同步起跑——(1) npm（https://www.npmjs.com/package/difftruth）上线并冷缓存实测通过，已接入 publish-npm.yml OIDC；(2) Firefox AMO（https://addons.mozilla.org/en-US/firefox/addon/difftruth/，状态 Awaiting Review，0 errors，含扩展包、干净源码包、128px 图标与 1280×800 亮/暗双截图）；(3) Microsoft Edge Add-ons 已完成 $0 免费个人开发者注册并提交审核（状态 In review，Product ID 6c156c36-259e-4fb3-9545-f0ec45fb7557，Store ID 0RDCKFP3WN2X，CRX ID djgnbjgjphfaidnahhekdkciipgckhek；需留意 xudukongju@gmail.com 是否有微软开发者账号核验邮件，另下次发 v0.1.1+ 时把 manifest.base.json description 收紧到 ≤132 字符以直出 Edge 合规包）。任一商店过审后立刻提 awesome-browser-extensions-for-github（3.3k⭐）与 Show HN。"
     }
   ]
 }
