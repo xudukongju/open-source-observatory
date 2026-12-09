@@ -119,12 +119,17 @@
         },
         {
           "url": "https://www.npmjs.com/package/wrangler-local-mcp",
-          "channel": "npm registry (wrangler-local-mcp@0.1.0, npx wrangler-local-mcp)",
+          "channel": "npm registry (wrangler-local-mcp@0.1.1, npx wrangler-local-mcp)",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xudukongju%2Fwrangler-local-mcp/versions",
+          "channel": "Official MCP Registry (io.github.xudukongju/wrangler-local-mcp@0.1.1 via GitHub OIDC)",
           "status": "published_verified"
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-09 实态：npm 7d downloads 首次出数 349；遥测 0⭐/0 forks/0 open issues，14d clones 54（unique 36）、views 2（unique 2）。已提交 ai-for-developers/awesome-ai-coding-tools 合规定向 PR https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1647（OPEN/MERGEABLE，新建干净分支 add-wrangler-local-mcp，commit 65e7b926，含作者披露、npm 与 Glama 链接）；punkpeye/awesome-mcp-servers#22173 仍 OPEN 待审。官方 MCP Registry 接入已就绪：根目录 server.json（按官方 2025-12-11/server.schema.json 校验）+ package.json mcpName io.github.xudukongju/wrangler-local-mcp + 动态版本读取 + test/server-json.test.ts，commit 5afaf20f7cb80b8c4bea382f2ca3042b6f34d086，CI run 48204639752 2/2 全绿（21/21 测试）；暂未发 npm / 未打 v0.1.1 Release，待用户本机 2FA 发布 wrangler-local-mcp@0.1.1 后跑 mcp-publisher publish。Show HN / r/CloudFlare / r/mcp 首发物料仍在 launch kit 待用。"
+      "follow_up": "2026-12-09 实态：wrangler-local-mcp@0.1.1 已正式发布 npm 并冷缓存 npx --yes 冒烟 exit 0（npm 7d downloads 349）；同日新增 .github/workflows/publish-mcp.yml（v1.8.23 + github-oidc）与 publish-npm.yml（OIDC Trusted Publishing），推 tag v0.1.1 触发 Actions run 48235645341 一次全绿，官方 MCP Registry 已实测读回 active（io.github.xudukongju/wrangler-local-mcp v0.1.1，publishedAt 2026-12-09T05:23:33Z）。Glama 已收录（TDQS A、3.9/5.0）；punkpeye/awesome-mcp-servers#22173 与 ai-for-developers/awesome-ai-coding-tools#1647 均 OPEN/MERGEABLE 待审。HN/Reddit 已完成无广告技术评论养号，Show HN / r/CloudFlare / r/mcp 首发物料待 Karma 达标后发布。"
     },
     {
       "date": "2026-12-07",
@@ -180,10 +185,15 @@
           "url": "https://github.com/xudukongju/policywhy/releases/tag/v0.1.0",
           "channel": "GitHub Public Repo + Release v0.1.0 + 10 Topics",
           "status": "published_verified"
+        },
+        {
+          "url": "https://www.npmjs.com/package/policywhy",
+          "channel": "npm registry (policywhy@0.1.0, npx policywhy)",
+          "status": "published_verified"
         }
       ],
       "external_adoption": null,
-      "follow_up": "原名 permscope 因 GitHub 存在 5 个同名冲突（含 USENIX Security 2026 论文 capy-zhiao/PERMSCOPE_）于发布当日更名为全网 0 撞车、npm 404 可用的 policywhy。初始 commit 734e5a3，随后两个 Windows 测试夹具修复 911caf2、d70edcb。npm 尚未发布：待用户本机 2FA 执行 npm publish --access public；分发物料 launch kit 已备 operations/launch-kits/2026-12-08-policywhy.md，npm 上线后再执行社区首发与 awesome 目录收录。"
+      "follow_up": "2026-12-09 实态：policywhy@0.1.0 已正式发布 npm（https://www.npmjs.com/package/policywhy），冷缓存 npx --yes policywhy@0.1.0 --help 实测通过；已同步推送 .github/workflows/publish-npm.yml（commit 91f4390）备妥 npm OIDC Trusted Publishing。分发物料 launch kit 在 operations/launch-kits/2026-12-08-policywhy.md，待后续跟进社区首发与目录收录。"
     },
     {
       "date": "2026-12-09",
@@ -202,10 +212,15 @@
           "url": "https://github.com/xudukongju/difftruth/releases/tag/v0.1.0",
           "channel": "GitHub Public Repo + Release v0.1.0（双浏览器确定性安装包资产）+ 10 Topics",
           "status": "published_verified"
+        },
+        {
+          "url": "https://www.npmjs.com/package/difftruth",
+          "channel": "npm registry (difftruth@0.1.0, npx difftruth)",
+          "status": "published_verified"
         }
       ],
       "external_adoption": null,
-      "follow_up": "四号旗舰公开首发完成但 npm 尚未发布（待用户本机 2FA）；Edge / Firefox $0 免费商店与 Chrome Web Store 上架字段、Show HN 与 awesome-browser-extensions-for-github 物料已备于 operations/launch-kits/2026-12-09-difftruth.md。选题依据 operations/research/2026-12-09-flagship4-scout.md：淘汰 mcp-preflight（17/25 NO-GO：npm 200 撞车 + 竞品 mcp-lint v1.4.0 8.5 个月仅 1★），skillprobe（19/25）列为 HOLD 储备，difftruth（24/25 GO #1，全网 0 撞车）立项四号旗舰。"
+      "follow_up": "2026-12-09 实态：difftruth@0.1.0 已正式发布 npm（https://www.npmjs.com/package/difftruth），冷缓存 npx --yes difftruth@0.1.0 --help 实测通过；已同步推送 .github/workflows/publish-npm.yml（commit 3a82149）备妥 npm OIDC Trusted Publishing。Firefox AMO 已完成开发者资料（xudukongju）并进入提审入口，停在 Mozilla 强制 TOTP 两步验证绑定页待用户扫码后继续上传 difftruth-firefox-v0.1.0.zip 与源码包/双截图；Microsoft 新号注册因代理 IP 触发异常活动风控被阻，待后续关代理直连或使用已有微软账号再补 Edge Add-ons。"
     }
   ]
 }

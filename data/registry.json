@@ -114,7 +114,7 @@
       "summary": "只读双模 Cloudflare Wrangler/Miniflare v3 本地状态 MCP Server 与诊断 CLI：离线直读 .wrangler/state/v3（D1/KV/R2/Durable Objects/Observability traces）+ preflight + snapshot/diff，零原生编译。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-05 首发 v0.1.0；2026-12-07 npm wrangler-local-mcp@0.1.0 发布并冷缓存 npx --yes 冒烟实测通过（https://www.npmjs.com/package/wrangler-local-mcp ）。2026-12-09 遥测：0⭐/0 forks/0 open issues，14d clones 54（unique 36），npm 7d downloads 首次出数 349；Glama 自动收录（TDQS A、3.9/5.0）；punkpeye/awesome-mcp-servers#22173 与 ai-for-developers/awesome-ai-coding-tools#1647 均 OPEN/MERGEABLE 待审；官方 MCP Registry 接入已就绪（server.json + mcpName，commit 5afaf20，CI 48204639752 2/2 全绿 21/21 测试），待用户本机 2FA 发布 wrangler-local-mcp@0.1.1 后经 mcp-publisher 提交，尚无经确认的外部采用证据",
+      "adoption_note": "2026-12-09 实态：wrangler-local-mcp@0.1.1 已发布 npm 并冷缓存 npx --yes 冒烟 exit 0（npm 7d downloads 349）；同日经 GitHub Actions OIDC（run 48235645341）正式上架官方 MCP Registry（io.github.xudukongju/wrangler-local-mcp v0.1.1 active）；Glama 已收录（TDQS A、3.9/5.0）；punkpeye/awesome-mcp-servers#22173 与 ai-for-developers/awesome-ai-coding-tools#1647 均 OPEN/MERGEABLE 待审，尚无经确认的外部采用证据",
       "packages": [
         {
           "ecosystem": "npm",
@@ -148,9 +148,9 @@
           "kind": "registry",
           "channel": "MCP Registry",
           "label": "MCP Registry",
-          "status": "pending_publish",
-          "url": "https://registry.modelcontextprotocol.io/",
-          "note": "server.json 已就绪，待 v0.1.1 发布后提交"
+          "status": "published",
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xudukongju%2Fwrangler-local-mcp/versions",
+          "note": "v0.1.1 active · GitHub OIDC 自动发布"
         },
         {
           "kind": "registry",
@@ -169,7 +169,7 @@
       "summary": "跨 Agent（Claude Code / Codex CLI / Cursor）权限优先级溯源（git check-ignore -v 式 why）+ 12 条已知静默失效陷阱静态审计 + Hooks 真实 stdin JSON 干跑仿真器；纯 Node.js >=20 ESM 零运行时依赖、只读本地。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-08 公开首发 v0.1.0（原储备名 permscope 因 GitHub 5 个同名冲突更名为全网 0 撞车的 policywhy；CI 47974098122 6/6 矩阵全绿，17/17 本地测试，独立二审两轮终审 GO，tarball 91,964 字节 / 25 文件 4 条 CLI 冒烟全过）；npm 尚未发布（待用户本机 2FA npm publish --access public），2026-12-09 遥测 0⭐/0 forks/0 open issues、clones 0/0、npm 仍 HTTP 404，尚无经确认的外部采用证据",
+      "adoption_note": "2026-12-09 实态：policywhy@0.1.0 已正式发布 npm（https://www.npmjs.com/package/policywhy）并冷缓存 npx --yes 冒烟通过，CI 47974098122 6/6 全绿，独立二审终审 GO，已接入 .github/workflows/publish-npm.yml OIDC，尚无经确认的外部采用证据",
       "packages": [
         {
           "ecosystem": "npm",
@@ -181,9 +181,8 @@
           "kind": "registry",
           "channel": "npm",
           "label": "npm",
-          "status": "pending_publish",
-          "url": null,
-          "note": "待本机 2FA 发布"
+          "status": "published",
+          "url": "https://www.npmjs.com/package/policywhy"
         }
       ],
       "discussions": []
@@ -195,7 +194,7 @@
       "summary": "AI Coding Agent 生成的浏览器端代码审查与交互验证确定性差异核证扩展：GitHub PR 现场可视化差异核证与交互回归，Chrome MV3 与 Firefox 双端同码构建。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-09 公开首发 v0.1.0（24/25 GO #1 立项四号旗舰，全网 0 撞车；Release 附 difftruth-chrome-v0.1.0.zip 38,355 B 与 difftruth-firefox-v0.1.0.zip 38,453 B 两个确定性安装包资产；本地 50/50 单元测试全过，CI 48213170871 6/6 矩阵全绿，真实 Chromium MV3 E2E 6 项交互 + 2880×1800 亮/暗双图，独立二审首审 REQUEST_CHANGES 全量根治后复审 GO）；npm 与浏览器商店尚未上架（待用户本机 2FA 与商店提交），尚无经确认的外部采用证据",
+      "adoption_note": "2026-12-09 实态：difftruth@0.1.0 已正式发布 npm（https://www.npmjs.com/package/difftruth）并冷缓存 npx --yes 冒烟通过，CI 48213170871 6/6 全绿，独立二审复审 GO，已接入 .github/workflows/publish-npm.yml OIDC；Firefox AMO 开发者资料已建，停在 Mozilla 强制 TOTP 2FA 绑定页待用户扫码；Microsoft 新号注册遇代理 IP 风控拦截，尚无经确认的外部采用证据",
       "packages": [
         {
           "ecosystem": "npm",
@@ -207,17 +206,8 @@
           "kind": "registry",
           "channel": "npm",
           "label": "npm",
-          "status": "pending_publish",
-          "url": null,
-          "note": "待本机 2FA 发布"
-        },
-        {
-          "kind": "store",
-          "channel": "Microsoft Edge Add-ons",
-          "label": "Edge Add-ons",
-          "status": "pending_submit",
-          "url": null,
-          "note": "待商店提交"
+          "status": "published",
+          "url": "https://www.npmjs.com/package/difftruth"
         },
         {
           "kind": "store",
@@ -225,7 +215,15 @@
           "label": "Firefox AMO",
           "status": "pending_submit",
           "url": null,
-          "note": "待商店提交"
+          "note": "资料已建，停在 Mozilla TOTP 2FA 门禁待扫码"
+        },
+        {
+          "kind": "store",
+          "channel": "Microsoft Edge Add-ons",
+          "label": "Edge Add-ons",
+          "status": "pending_submit",
+          "url": null,
+          "note": "新号注册遇代理风控，待直连或已有微软号再补"
         }
       ],
       "discussions": []
