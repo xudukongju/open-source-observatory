@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import handler, {collect, discussion, feedbackState, githubClient, hasSubstantiveChange, issues, pages, scheduledRun, source, ROOT} from '../worker/collector.js';
+import fs from 'node:fs';
+import handler, {collect, discussion, feedbackState, fetchDistribution, failures, githubClient, hasSubstantiveChange, issues, npmDownloadsPoint, npmRegistryLatest, pages, scheduledRun, source, ROOT} from '../worker/collector.js';
 const checked='2026-11-12T04:00:00.000Z';
 const registry={account:'xudukongju',timezone:'Asia/Shanghai',projects:[{id:'test',repo:'xudukongju/test',discussions:[{repo:'someone/public',number:1,channel:'test'}]}],followups:[]};
 const ledger={entries:[]};
@@ -146,4 +147,129 @@ test('real scheduled handler accepts Cloudflare ExecutionContext',async()=>{
 test('redirect responses are rejected without forwarding credentials',async()=>{
  let calls=0;const client=githubClient('test-secret',async(_url,opts)=>{calls++;assert.equal(opts.redirect,'manual');return new Response(null,{status:302,headers:{Location:'https://elsewhere.example'}})});
  await assert.rejects(()=>client('repos/a/b'),/HTTP 302/);assert.equal(calls,1);
+});
+
+test('npm bulk downloads + 404 unpublished handling never leaks auth or triggers source failure',async()=>{
+ const urls=[];
+ const reg={
+  account:'xudukongju',timezone:'Asia/Shanghai',
+  projects:[
+   {id:'ctx',repo:'xudukongju/ctx',packages:[{ecosystem:'npm',name:'ctx-surgeon'}],distributions:[
+    {kind:'github_pr',repo:'owner/awesome',number:10,label:'awesome#10',url:'https://github.com/owner/awesome/pull/10'},
+    {kind:'github_pr',repo:'owner/archived',number:11,label:'archived#11',url:'https://github.com/owner/archived/pull/11',freeze:true,state:'closed',comments:2,updated_at:'2026-12-05T00:00:00Z'},
+    {kind:'github_issue',repo:'owner/list',number:20,label:'list#20',url:'https://github.com/owner/list/issues/20'},
+    {kind:'directory',channel:'Glama',label:'Glama',status:'listed',url:'https://glama.ai/x',note:'TDQS A'}
+   ]},
+   {id:'pw',repo:'xudukongju/pw',packages:[{ecosystem:'npm',name:'policywhy'}]}
+  ],
+  followups:[]
+ };
+ const customFetch=async(url,opts={})=>{
+  urls.push(url);
+  assert.equal(opts.headers?.Authorization,undefined);
+  if(url==='https://api.npmjs.org/downloads/point/last-week/ctx-surgeon,policywhy')
+   return Response.json({'ctx-surgeon':{downloads:495,start:'2026-12-01',end:'2026-12-07'},policywhy:null});
+  if(url==='https://api.npmjs.org/downloads/point/last-month/ctx-surgeon,policywhy')
+   return Response.json({'ctx-surgeon':{downloads:820,start:'2026-11-08',end:'2026-12-07'},policywhy:null});
+  if(url==='https://registry.npmjs.org/ctx-surgeon/latest') return Response.json({version:'0.2.0'});
+  if(url==='https://registry.npmjs.org/policywhy/latest') return new Response('Not Found',{status:404});
+  throw Error('unexpected url '+url);
+ };
+ const customApi=async path=>{
+  if(path==='repos/xudukongju/ctx'||path==='repos/xudukongju/pw') return {private:false,stargazers_count:3,forks_count:1,subscribers_count:1,archived:false,pushed_at:checked};
+  if(path==='repos/owner/awesome/pulls/10') return {state:'closed',merged:true,merged_at:'2026-12-09T01:00:00Z',title:'Add ctx',comments:2,review_comments:1,updated_at:'2026-12-09T01:00:00Z',html_url:'https://github.com/owner/awesome/pull/10',base:{repo:{private:false}}};
+  if(path==='repos/owner/list/issues/20') return {state:'open',title:'Submit ctx',comments:1,updated_at:'2026-12-09T02:00:00Z',html_url:'https://github.com/owner/list/issues/20'};
+  if(path.includes('archived')) throw Error('frozen PR must not be fetched');
+  return [];
+ };
+ const snap=await collect(reg,ledger,empty,customApi,checked,customFetch);
+ assert.equal(failures(snap),0);
+ const ctxPkg=snap.projects[0].package_metrics[0];
+ assert.equal(ctxPkg.ok,true);
+ assert.equal(ctxPkg.value.published,true);
+ assert.equal(ctxPkg.value.latest_version,'0.2.0');
+ assert.equal(ctxPkg.value.downloads_7d,495);
+ assert.equal(ctxPkg.value.downloads_30d,820);
+ const pwPkg=snap.projects[1].package_metrics[0];
+ assert.equal(pwPkg.ok,true);
+ assert.equal(pwPkg.value.published,false);
+ assert.equal(pwPkg.value.latest_version,null);
+ assert.equal(pwPkg.value.downloads_7d,0);
+ assert.equal(urls.filter(u=>u.includes('api.npmjs.org')).length,2);
+ const dists=snap.projects[0].distribution_status;
+ assert.equal(dists[0].value.state,'merged');
+ assert.equal(dists[0].value.review_comments,1);
+ assert.equal(dists[1].frozen,true);
+ assert.equal(dists[1].value.state,'closed');
+ assert.equal(dists[2].value.state,'open');
+ assert.equal(dists[3].static,true);
+ assert.equal(dists[3].value.state,'listed');
+ const ctxHist=snap.history.find(h=>h.project==='ctx'&&h.at===checked);
+ assert.equal(ctxHist.npm_7d,495);
+ assert.equal(ctxHist.npm_30d,820);
+ // Substantive change detects npm downloads or PR state changes
+ const snap2=structuredClone(snap);
+ snap2.generated_at='2026-11-12T04:15:00.000Z';
+ assert.equal(hasSubstantiveChange(snap,snap2),false);
+ snap2.projects[0].package_metrics[0].value.downloads_7d=510;
+ assert.equal(hasSubstantiveChange(snap,snap2),true);
+});
+
+test('npm transient 500 retains previous published observation and surfaces failure',async()=>{
+ const reg={account:'xudukongju',timezone:'Asia/Shanghai',projects:[{id:'ctx',repo:'xudukongju/ctx',packages:[{ecosystem:'npm',name:'ctx-surgeon'}]}],followups:[]};
+ const priorSnap={...empty,projects:[{id:'ctx',package_metrics:[{key:'npm:ctx-surgeon',ecosystem:'npm',name:'ctx-surgeon',ok:true,observed_at:'2026-12-08T00:00:00Z',value:{ecosystem:'npm',name:'ctx-surgeon',published:true,latest_version:'0.2.0',downloads_7d:309,downloads_30d:309,url:'https://www.npmjs.com/package/ctx-surgeon'}}]}]};
+ const failFetch=async url=>{
+  if(url.includes('registry.npmjs.org')) return Response.json({version:'0.2.0'});
+  return new Response('rate limited',{status:429});
+ };
+ const snap=await collect(reg,ledger,priorSnap,async path=>path==='repos/xudukongju/ctx'?{private:false,stargazers_count:0,forks_count:0,subscribers_count:0,archived:false,pushed_at:checked}:[],checked,failFetch);
+ assert.equal(failures(snap),1);
+ const pkg=snap.projects[0].package_metrics[0];
+ assert.equal(pkg.ok,false);
+ assert.equal(pkg.observed_at,'2026-12-08T00:00:00Z');
+ assert.equal(pkg.value.downloads_7d,309);
+ assert.match(pkg.error,/npm API 限流/);
+});
+
+test('npmDownloadsPoint supports single and scoped packages cleanly',async()=>{
+ const calls=[];
+ const f=async url=>{
+  calls.push(url);
+  if(url.includes('%40scope%2Fpkg')) return new Response('Not Found',{status:404});
+  return Response.json({downloads:12,start:'2026-12-01',end:'2026-12-07',package:'solo'});
+ };
+ const res=await npmDownloadsPoint('last-week',['solo','@scope/pkg'],f);
+ assert.equal(res.get('solo').value.downloads,12);
+ assert.equal(res.get('@scope/pkg').value,null);
+ assert.equal(calls.length,2);
+});
+
+test('real data/registry.json fits well within Cloudflare Worker subrequest budget (<= 35 HTTP fetches)',async()=>{
+ const realRegistry=JSON.parse(fs.readFileSync(new URL('../data/registry.json',import.meta.url),'utf8'));
+ const realLedger=JSON.parse(fs.readFileSync(new URL('../data/releases.json',import.meta.url),'utf8'));
+ let httpCalls=0;
+ const mockFetch=async url=>{
+  httpCalls++;
+  if(url===ROOT+'registry.json') return Response.json(realRegistry);
+  if(url===ROOT+'releases.json') return Response.json(realLedger);
+  if(url===ROOT+'snapshot.json') return Response.json(empty);
+  if(url.startsWith('https://api.npmjs.org/downloads/point/')){
+   return Response.json({'ctx-surgeon':{downloads:495,start:'2026-12-01',end:'2026-12-07'},'wrangler-local-mcp':{downloads:349,start:'2026-12-01',end:'2026-12-07'},policywhy:null,difftruth:null});
+  }
+  if(url.startsWith('https://registry.npmjs.org/')){
+   if(url.includes('ctx-surgeon')) return Response.json({version:'0.2.0'});
+   if(url.includes('wrangler-local-mcp')) return Response.json({version:'0.1.0'});
+   return new Response('Not Found',{status:404});
+  }
+  if(url==='https://api.github.com/graphql') return Response.json({data:{repository:{isPrivate:false,discussion:node}}});
+  if(url.includes('/pulls/')) return Response.json({state:'open',merged:false,merged_at:null,title:'PR',comments:1,review_comments:0,updated_at:checked,html_url:'https://github.com/x/y/pull/1',base:{repo:{private:false}}});
+  if(url.match(/\/issues\/\d+$/)) return Response.json({state:'open',title:'Issue',comments:0,updated_at:checked,html_url:'https://github.com/x/y/issues/1'});
+  if(url.match(/^https:\/\/api\.github\.com\/repos\/xudukongju\/[^/]+$/)) return Response.json({private:false,stargazers_count:0,forks_count:0,subscribers_count:0,archived:false,pushed_at:checked});
+  return Response.json([]);
+ };
+ const env={OBSERVATORY:kv(),GITHUB_READ_TOKEN:'test-secret'};
+ await scheduledRun({scheduledTime:Date.parse(checked)},env,mockFetch,{now:checked,retryDelayMs:0});
+ assert.equal((await env.OBSERVATORY.get('health')).status,'ok');
+ assert.equal((await env.OBSERVATORY.get('health')).source_failures,0);
+ assert.ok(httpCalls<=35,`expected <= 35 HTTP subrequests, got ${httpCalls}`);
 });

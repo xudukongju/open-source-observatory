@@ -37,6 +37,66 @@
       "stage": "v0.2",
       "adoption": null,
       "adoption_note": "2026-12-07 v0.2.0 发布（缓存断崖取证 + Turn-0 预检 + 匿名 HTML 报告，CI 6/6 全绿，独立审查复审 GO），npm ctx-surgeon@0.2.0 同日发布并冷缓存 npx --yes 冒烟实测通过（https://www.npmjs.com/package/ctx-surgeon ）。2026-12-09 遥测：0⭐/0 forks/0 open issues，14d clones 96（unique 43），npm 7d downloads 495（较 12-08 的 309 +186）；rohitg00/awesome-claude-code-toolkit#1032 OPEN/MERGEABLE（12-09 已在 fork 推送 commit 83db106 精准限定报告脱敏范围并事实回复 #issuecomment-7536760425）、jqueryscript/awesome-claude-code#1112 与 ai-for-developers/awesome-ai-coding-tools#1537 仍 open，acvnace/awesome-vibe-coding-resources#411 closed，尚无经确认的外部采用证据",
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "ctx-surgeon"
+        }
+      ],
+      "distributions": [
+        {
+          "kind": "github_pr",
+          "repo": "rohitg00/awesome-claude-code-toolkit",
+          "number": 1032,
+          "label": "awesome-claude-code-toolkit#1032",
+          "url": "https://github.com/rohitg00/awesome-claude-code-toolkit/pull/1032",
+          "note": "已推送脱敏范围修订并回复评审"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "ai-for-developers/awesome-ai-coding-tools",
+          "number": 1537,
+          "label": "awesome-ai-coding-tools#1537",
+          "url": "https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1537"
+        },
+        {
+          "kind": "github_issue",
+          "repo": "jqueryscript/awesome-claude-code",
+          "number": 1112,
+          "label": "awesome-claude-code#1112",
+          "url": "https://github.com/jqueryscript/awesome-claude-code/issues/1112"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "acvnace/awesome-vibe-coding-resources",
+          "number": 411,
+          "label": "awesome-vibe-coding-resources#411",
+          "url": "https://github.com/acvnace/awesome-vibe-coding-resources/pull/411",
+          "freeze": true,
+          "state": "closed",
+          "title": "Add ctx-surgeon to Command Line Tools",
+          "comments": 3,
+          "review_comments": 0,
+          "merged_at": null,
+          "updated_at": "2026-12-05T22:53:29Z",
+          "note": "已关闭归档"
+        },
+        {
+          "kind": "registry",
+          "channel": "npm",
+          "label": "npm",
+          "status": "published",
+          "url": "https://www.npmjs.com/package/ctx-surgeon"
+        },
+        {
+          "kind": "community",
+          "channel": "Reddit r/ClaudeCode",
+          "label": "r/ClaudeCode",
+          "status": "planned",
+          "url": "https://www.reddit.com/r/ClaudeCode/",
+          "note": "待养号后按 Rule 5 合规重发"
+        }
+      ],
       "discussions": []
     },
     {
@@ -47,6 +107,51 @@
       "stage": "v0.1",
       "adoption": null,
       "adoption_note": "2026-12-05 首发 v0.1.0；2026-12-07 npm wrangler-local-mcp@0.1.0 发布并冷缓存 npx --yes 冒烟实测通过（https://www.npmjs.com/package/wrangler-local-mcp ）。2026-12-09 遥测：0⭐/0 forks/0 open issues，14d clones 54（unique 36），npm 7d downloads 首次出数 349；Glama 自动收录（TDQS A、3.9/5.0）；punkpeye/awesome-mcp-servers#22173 与 ai-for-developers/awesome-ai-coding-tools#1647 均 OPEN/MERGEABLE 待审；官方 MCP Registry 接入已就绪（server.json + mcpName，commit 5afaf20，CI 48204639752 2/2 全绿 21/21 测试），待用户本机 2FA 发布 wrangler-local-mcp@0.1.1 后经 mcp-publisher 提交，尚无经确认的外部采用证据",
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "wrangler-local-mcp"
+        }
+      ],
+      "distributions": [
+        {
+          "kind": "github_pr",
+          "repo": "punkpeye/awesome-mcp-servers",
+          "number": 22173,
+          "label": "awesome-mcp-servers#22173",
+          "url": "https://github.com/punkpeye/awesome-mcp-servers/pull/22173"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "ai-for-developers/awesome-ai-coding-tools",
+          "number": 1647,
+          "label": "awesome-ai-coding-tools#1647",
+          "url": "https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1647"
+        },
+        {
+          "kind": "directory",
+          "channel": "Glama",
+          "label": "Glama",
+          "status": "listed",
+          "url": "https://glama.ai/mcp/servers/xudukongju/wrangler-local-mcp",
+          "note": "TDQS A · 3.9/5.0"
+        },
+        {
+          "kind": "registry",
+          "channel": "MCP Registry",
+          "label": "MCP Registry",
+          "status": "pending_publish",
+          "url": "https://registry.modelcontextprotocol.io/",
+          "note": "server.json 已就绪，待 v0.1.1 发布后提交"
+        },
+        {
+          "kind": "registry",
+          "channel": "npm",
+          "label": "npm",
+          "status": "published",
+          "url": "https://www.npmjs.com/package/wrangler-local-mcp"
+        }
+      ],
       "discussions": []
     },
     {
@@ -57,6 +162,22 @@
       "stage": "v0.1",
       "adoption": null,
       "adoption_note": "2026-12-08 公开首发 v0.1.0（原储备名 permscope 因 GitHub 5 个同名冲突更名为全网 0 撞车的 policywhy；CI 47974098122 6/6 矩阵全绿，17/17 本地测试，独立二审两轮终审 GO，tarball 91,964 字节 / 25 文件 4 条 CLI 冒烟全过）；npm 尚未发布（待用户本机 2FA npm publish --access public），2026-12-09 遥测 0⭐/0 forks/0 open issues、clones 0/0、npm 仍 HTTP 404，尚无经确认的外部采用证据",
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "policywhy"
+        }
+      ],
+      "distributions": [
+        {
+          "kind": "registry",
+          "channel": "npm",
+          "label": "npm",
+          "status": "pending_publish",
+          "url": null,
+          "note": "待本机 2FA 发布"
+        }
+      ],
       "discussions": []
     },
     {
@@ -67,6 +188,38 @@
       "stage": "v0.1",
       "adoption": null,
       "adoption_note": "2026-12-09 公开首发 v0.1.0（24/25 GO #1 立项四号旗舰，全网 0 撞车；Release 附 difftruth-chrome-v0.1.0.zip 38,355 B 与 difftruth-firefox-v0.1.0.zip 38,453 B 两个确定性安装包资产；本地 50/50 单元测试全过，CI 48213170871 6/6 矩阵全绿，真实 Chromium MV3 E2E 6 项交互 + 2880×1800 亮/暗双图，独立二审首审 REQUEST_CHANGES 全量根治后复审 GO）；npm 与浏览器商店尚未上架（待用户本机 2FA 与商店提交），尚无经确认的外部采用证据",
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "difftruth"
+        }
+      ],
+      "distributions": [
+        {
+          "kind": "registry",
+          "channel": "npm",
+          "label": "npm",
+          "status": "pending_publish",
+          "url": null,
+          "note": "待本机 2FA 发布"
+        },
+        {
+          "kind": "store",
+          "channel": "Microsoft Edge Add-ons",
+          "label": "Edge Add-ons",
+          "status": "pending_submit",
+          "url": null,
+          "note": "待商店提交"
+        },
+        {
+          "kind": "store",
+          "channel": "Firefox AMO",
+          "label": "Firefox AMO",
+          "status": "pending_submit",
+          "url": null,
+          "note": "待商店提交"
+        }
+      ],
       "discussions": []
     }
   ],

@@ -94,6 +94,75 @@ class CollectorTests(unittest.TestCase):
             items = c.issues('a/b', 'xudukongju')
         self.assertEqual(items[0]['state'], 'resolved')
 
+    def test_npm_and_distributions_collection_with_404_and_freeze(self):
+        http_calls = []
+
+        def fake_http(url, allow_404=False, timeout=15):
+            http_calls.append(url)
+            if 'downloads/point/last-week/ctx-surgeon,policywhy' in url:
+                return {'ctx-surgeon': {'downloads': 495, 'start': '2026-12-01', 'end': '2026-12-07'}, 'policywhy': None}
+            if 'downloads/point/last-month/ctx-surgeon,policywhy' in url:
+                return {'ctx-surgeon': {'downloads': 600, 'start': '2026-11-08', 'end': '2026-12-07'}, 'policywhy': None}
+            if 'registry.npmjs.org/ctx-surgeon/latest' in url:
+                return {'version': '0.2.0'}
+            if 'registry.npmjs.org/policywhy/latest' in url:
+                return None if allow_404 else {}
+            raise AssertionError('unexpected url ' + url)
+
+        def fake_api(path, query=None):
+            if path in ('repos/xudukongju/ctx', 'repos/xudukongju/pw'):
+                return {'private': False, 'stargazers_count': 2, 'forks_count': 1, 'subscribers_count': 0, 'pushed_at': '2026-12-09T00:00:00Z', 'archived': False}
+            if path == 'repos/o/r/pulls/10':
+                return {'state': 'closed', 'merged': True, 'merged_at': '2026-12-09T01:00:00Z', 'title': 'Add ctx', 'comments': 2, 'review_comments': 1, 'updated_at': '2026-12-09T01:00:00Z', 'html_url': 'https://github.com/o/r/pull/10', 'base': {'repo': {'private': False}}}
+            if path == 'repos/o/r/issues/12':
+                return {'state': 'open', 'title': 'Submit', 'comments': 0, 'updated_at': '2026-12-09T02:00:00Z', 'html_url': 'https://github.com/o/r/issues/12'}
+            if 'frozen' in path:
+                raise AssertionError('frozen PR must not call API')
+            return []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / 'data').mkdir()
+            (root / 'data/registry.json').write_text(json.dumps({
+                'schema': 1, 'account': 'xudukongju', 'timezone': 'Asia/Shanghai',
+                'projects': [
+                    {
+                        'id': 'ctx', 'repo': 'xudukongju/ctx', 'discussions': [],
+                        'packages': [{'ecosystem': 'npm', 'name': 'ctx-surgeon'}],
+                        'distributions': [
+                            {'kind': 'github_pr', 'repo': 'o/r', 'number': 10, 'label': 'r#10', 'url': 'https://github.com/o/r/pull/10'},
+                            {'kind': 'github_pr', 'repo': 'o/frozen', 'number': 99, 'label': 'frozen#99', 'url': 'https://github.com/o/frozen/pull/99', 'freeze': True, 'state': 'closed', 'comments': 3, 'updated_at': '2026-12-05T00:00:00Z'},
+                            {'kind': 'github_issue', 'repo': 'o/r', 'number': 12, 'label': 'r#12', 'url': 'https://github.com/o/r/issues/12'},
+                            {'kind': 'directory', 'channel': 'Glama', 'label': 'Glama', 'status': 'listed', 'url': 'https://glama.ai/x'}
+                        ]
+                    },
+                    {
+                        'id': 'pw', 'repo': 'xudukongju/pw', 'discussions': [],
+                        'packages': [{'ecosystem': 'npm', 'name': 'policywhy'}],
+                        'distributions': []
+                    }
+                ],
+                'followups': []
+            }))
+            (root / 'data/releases.json').write_text(json.dumps({'entries': []}))
+            with patch.object(c, '_http_json', side_effect=fake_http), patch.object(c, 'api', side_effect=fake_api):
+                failures = c.collect(root)
+            snap = json.loads((root / 'data/snapshot.json').read_text())
+        self.assertEqual(failures, 0)
+        self.assertEqual(snap['projects'][0]['package_metrics'][0]['value']['downloads_7d'], 495)
+        self.assertEqual(snap['projects'][0]['package_metrics'][0]['value']['latest_version'], '0.2.0')
+        self.assertFalse(snap['projects'][1]['package_metrics'][0]['value']['published'])
+        self.assertTrue(snap['projects'][1]['package_metrics'][0]['ok'])
+        dists = snap['projects'][0]['distribution_status']
+        self.assertEqual(dists[0]['value']['state'], 'merged')
+        self.assertTrue(dists[1]['frozen'])
+        self.assertEqual(dists[2]['value']['state'], 'open')
+        self.assertTrue(dists[3]['static'])
+        ctx_hist = [h for h in snap['history'] if h['project'] == 'ctx'][0]
+        self.assertEqual(ctx_hist['npm_7d'], 495)
+        self.assertEqual(ctx_hist['npm_30d'], 600)
+        self.assertEqual(len([u for u in http_calls if 'api.npmjs.org' in u]), 2)
+
 
 if __name__ == '__main__':
     unittest.main()

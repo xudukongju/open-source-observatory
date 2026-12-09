@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {states,total,downloads,freshness,formatAge,slimSnapshotForCache,nextPollDelay,feedback,safeUrl,escapeHtml,validate} from '../dist/model.js';
+import {states,total,downloads,sources,projectNpm,npmSummary,projectDistributions,distributionSummary,freshness,formatAge,slimSnapshotForCache,nextPollDelay,feedback,safeUrl,escapeHtml,validate} from '../dist/model.js';
 const p={metrics:{ok:true,value:{stargazers_count:0}},releases:{ok:true,value:[]},issues:{ok:true,value:[]},promotions:[]};
 test('zero is data; absent metrics are unknown',()=>{assert.equal(total([p],'stargazers_count'),0);assert.equal(total([p,{}],'stargazers_count'),null);assert.equal(downloads(p),0);assert.equal(downloads({}),null)});
 test('stale and partial failures remain visible',()=>{let d={generated_at:'2026-01-01T00:00:00Z',projects:[p]};assert.equal(freshness(d,Date.parse('2026-01-01T00:46:00Z')).stale,true);assert.equal(freshness(d,Date.parse('2026-01-01T00:30:00Z')).stale,false);d.projects=[{...p,issues:{ok:false,value:[]}}];assert.equal(freshness(d).failed.length,1)});
@@ -27,4 +27,44 @@ test('formatAge produces readable minute/hour/day lag strings',()=>{
   assert.equal(formatAge(125),'2 小时 5 分钟前');
   assert.equal(formatAge(19 * 1440),'19 天前');
   assert.equal(formatAge(NaN),'未知时间');
+});
+test('npmSummary and distribution helpers preserve unknown vs zero and merge live npm status',()=>{
+  const p1={
+    ...p,id:'ctx',title:'ctx-surgeon',
+    package_metrics:[{key:'npm:ctx-surgeon',ecosystem:'npm',name:'ctx-surgeon',ok:true,observed_at:'2026-12-09T04:00:00Z',value:{ecosystem:'npm',name:'ctx-surgeon',published:true,latest_version:'0.2.0',downloads_7d:495,downloads_30d:600,url:'https://www.npmjs.com/package/ctx-surgeon'}}],
+    distribution_status:[
+      {key:'r/a#1',kind:'github_pr',label:'a#1',ok:true,value:{state:'open',comments:1,review_comments:0,url:'https://github.com/r/a/pull/1'}},
+      {key:'r/b#2',kind:'github_pr',label:'b#2',ok:true,value:{state:'merged',comments:2,review_comments:1,url:'https://github.com/r/b/pull/2'}},
+      {key:'registry:npm',kind:'registry',channel:'npm',label:'npm',static:true,ok:true,value:{state:'published',url:'https://www.npmjs.com/package/ctx-surgeon'}}
+    ]
+  };
+  const p2={
+    ...p,id:'pw',title:'policywhy',
+    package_metrics:[{key:'npm:policywhy',ecosystem:'npm',name:'policywhy',ok:true,observed_at:'2026-12-09T04:00:00Z',value:{ecosystem:'npm',name:'policywhy',published:false,latest_version:null,downloads_7d:0,downloads_30d:0,url:'https://www.npmjs.com/package/policywhy'}}],
+    distribution_status:[]
+  };
+  const sum=npmSummary([p1,p2]);
+  assert.equal(sum.downloads7d,495);
+  assert.equal(sum.downloads30d,600);
+  assert.equal(sum.publishedCount,1);
+  assert.equal(sum.totalCount,2);
+  assert.equal(sum.hasFailure,false);
+  const dsum=distributionSummary([p1,p2]);
+  assert.equal(dsum.merged,1);
+  assert.equal(dsum.open,1);
+  assert.equal(dsum.closed,0);
+  // Deduplicates registry:npm and enriches with live version
+  const p1Dists=projectDistributions(p1);
+  assert.equal(p1Dists.filter(d=>d.channel==='npm').length,1);
+  assert.equal(p1Dists.find(d=>d.channel==='npm').label,'npm v0.2.0');
+  // Static channels excluded from sources(), live package/PR included with formatted labels
+  const p1Sources=sources(p1);
+  assert.equal(p1Sources.length,3+1+2);
+  assert.ok(p1Sources.some(s=>s.name==='npm · ctx-surgeon'));
+  assert.ok(p1Sources.some(s=>s.name==='外部 PR · a#1'));
+  // Missing value produces null total, not fabricated 0
+  const broken={...p,id:'bad',package_metrics:[{key:'npm:x',ecosystem:'npm',name:'x',ok:false,value:null}]};
+  assert.equal(npmSummary([p1,broken]).downloads7d,null);
+  assert.equal(freshness({generated_at:'2026-12-09T04:00:00Z',projects:[broken]},Date.parse('2026-12-09T04:05:00Z')).failed.length,1);
+  assert.equal(projectNpm(p2).published,false);
 });

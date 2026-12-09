@@ -75,3 +75,16 @@ class ArchiveTests(unittest.TestCase):
         self.assertIn('xudukongju-open-source-observatory', request.get_header('User-agent'))
         self.assertIsNone(request.get_header('Authorization'))
         self.assertEqual(result['generated_at'],self.cloud['generated_at'])
+
+    def test_cloud_with_packages_and_distributions_archives_cleanly(self):
+        self.registry['projects'][0]['packages'] = [{'ecosystem': 'npm', 'name': 'ctx-surgeon'}]
+        self.registry['projects'][0]['distributions'] = [{'kind': 'directory', 'channel': 'Glama', 'label': 'Glama', 'status': 'listed'}]
+        (self.root / 'data/registry.json').write_text(json.dumps(self.registry))
+        now = self.cloud['generated_at']
+        self.cloud['projects'][0]['packages'] = self.registry['projects'][0]['packages']
+        self.cloud['projects'][0]['distributions'] = self.registry['projects'][0]['distributions']
+        self.cloud['projects'][0]['package_metrics'] = [{'key': 'npm:ctx-surgeon', 'ecosystem': 'npm', 'name': 'ctx-surgeon', 'ok': True, 'observed_at': now, 'checked_at': now, 'value': {'published': True, 'downloads_7d': 495, 'downloads_30d': 495}}]
+        self.cloud['projects'][0]['distribution_status'] = [{'key': 'directory:Glama', 'kind': 'directory', 'static': True, 'ok': True, 'observed_at': now, 'checked_at': now, 'value': {'state': 'listed'}}]
+        with patch.object(c, 'cloud_snapshot', return_value=self.cloud), patch.object(c, 'api', side_effect=AssertionError('unexpected API')):
+            self.assertEqual(c.collect(self.root, 'mock'), 0)
+        self.assertEqual(self.result()['projects'][0]['package_metrics'][0]['value']['downloads_7d'], 495)

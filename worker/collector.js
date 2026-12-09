@@ -2,8 +2,13 @@
 export const ROOT = 'https://raw.githubusercontent.com/xudukongju/open-source-observatory/main/data/';
 export const SNAPSHOT_MAX_REUSE_MS = 30 * 60 * 1000;
 const LIMIT = 100;
+const NPM_PKG_RE = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/;
 const repoName = name => {
   if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(name)) throw Error('Invalid repository');
+  return name;
+};
+export const npmPackageName = name => {
+  if (typeof name !== 'string' || !name || name.length > 214 || !NPM_PKG_RE.test(name)) throw Error('Invalid npm package');
   return name;
 };
 const delay = ms => ms > 0 ? new Promise(resolve => setTimeout(resolve, ms)) : Promise.resolve();
@@ -62,10 +67,119 @@ export async function source(previous = {}, fn, checked) {
       ok: false, checked_at: checked, observed_at: previous.observed_at ?? null,
       value: previous.value ?? null,
       error: err?.rateLimited
-        ? 'GitHub API 限流（429/RateLimit）；保留最后成功值与原始时间'
+        ? (err.sourceLabel || 'GitHub') + ' API 限流（429/RateLimit）；保留最后成功值与原始时间'
         : '来源读取失败；保留最后成功值与原始时间'
     };
   }
+}
+export async function npmRegistryLatest(name, fetcher = (...args) => fetch(...args)) {
+  const pkg = npmPackageName(name);
+  const response = await fetcher('https://registry.npmjs.org/' + encodeURIComponent(pkg) + '/latest', {
+    method: 'GET', redirect: 'manual',
+    headers: {Accept: 'application/json', 'User-Agent': 'xudukongju-observatory'},
+    signal: AbortSignal.timeout(15000)
+  });
+  if (response.status === 404) return {published: false, latest_version: null};
+  if (!response.ok) {
+    const err = Error('npm registry HTTP ' + response.status);
+    if (response.status === 429) { err.rateLimited = true; err.sourceLabel = 'npm'; }
+    throw err;
+  }
+  const data = await response.json();
+  return {published: true, latest_version: typeof data?.version === 'string' ? data.version : null};
+}
+function normalizeNpmPoint(row) {
+  if (row == null) return null;
+  if (typeof row !== 'object' || typeof row.downloads !== 'number') throw Error('Invalid npm downloads payload');
+  return {downloads: row.downloads, start: row.start ?? null, end: row.end ?? null};
+}
+async function fetchNpmDownloadSingle(period, pkg, fetcher) {
+  const response = await fetcher(`https://api.npmjs.org/downloads/point/${period}/${encodeURIComponent(pkg)}`, {
+    method: 'GET', redirect: 'manual',
+    headers: {Accept: 'application/json', 'User-Agent': 'xudukongju-observatory'},
+    signal: AbortSignal.timeout(15000)
+  });
+  if (response.status === 404) return null;
+  if (!response.ok) {
+    const err = Error('npm downloads HTTP ' + response.status);
+    if (response.status === 429) { err.rateLimited = true; err.sourceLabel = 'npm'; }
+    throw err;
+  }
+  return normalizeNpmPoint(await response.json());
+}
+export async function npmDownloadsPoint(period, names, fetcher = (...args) => fetch(...args)) {
+  if (period !== 'last-week' && period !== 'last-month') throw Error('Invalid npm period');
+  const unique = [...new Set(names.map(npmPackageName))];
+  const results = new Map();
+  if (!unique.length) return results;
+  const scoped = unique.filter(n => n.includes('/'));
+  const unscoped = unique.filter(n => !n.includes('/'));
+  const tasks = [];
+  if (unscoped.length >= 2) {
+    tasks.push((async () => {
+      try {
+        const path = unscoped.map(encodeURIComponent).join(',');
+        const response = await fetcher(`https://api.npmjs.org/downloads/point/${period}/${path}`, {
+          method: 'GET', redirect: 'manual',
+          headers: {Accept: 'application/json', 'User-Agent': 'xudukongju-observatory'},
+          signal: AbortSignal.timeout(15000)
+        });
+        if (!response.ok) {
+          const err = Error('npm bulk downloads HTTP ' + response.status);
+          if (response.status === 429) { err.rateLimited = true; err.sourceLabel = 'npm'; }
+          throw err;
+        }
+        const data = await response.json();
+        if (!data || typeof data !== 'object' || Array.isArray(data)) throw Error('Invalid npm bulk payload');
+        for (const pkg of unscoped) {
+          try { results.set(pkg, {ok: true, value: normalizeNpmPoint(data[pkg] ?? null)}); }
+          catch (err) { results.set(pkg, {ok: false, error: err}); }
+        }
+      } catch (err) {
+        for (const pkg of unscoped) results.set(pkg, {ok: false, error: err});
+      }
+    })());
+  }
+  const singles = [...(unscoped.length === 1 ? unscoped : []), ...scoped];
+  for (const pkg of singles) {
+    tasks.push((async () => {
+      try { results.set(pkg, {ok: true, value: await fetchNpmDownloadSingle(period, pkg, fetcher)}); }
+      catch (err) { results.set(pkg, {ok: false, error: err}); }
+    })());
+  }
+  await Promise.all(tasks);
+  return results;
+}
+export async function fetchDistribution(api, item) {
+  const repo = repoName(item.repo);
+  if (!Number.isSafeInteger(item.number) || item.number < 1) throw Error('Invalid distribution number');
+  if (item.kind === 'github_pr') {
+    const pr = await api(`repos/${repo}/pulls/${item.number}`);
+    if (pr.base?.repo?.private === true) throw Error('Public repository required');
+    const state = (pr.merged || pr.merged_at) ? 'merged' : (pr.state === 'closed' ? 'closed' : 'open');
+    return {
+      state,
+      title: pr.title,
+      comments: typeof pr.comments === 'number' ? pr.comments : 0,
+      review_comments: typeof pr.review_comments === 'number' ? pr.review_comments : 0,
+      merged_at: pr.merged_at ?? null,
+      updated_at: pr.updated_at ?? null,
+      url: pr.html_url || item.url,
+      ...(item.note ? {note: item.note} : {})
+    };
+  }
+  if (item.kind === 'github_issue') {
+    const issue = await api(`repos/${repo}/issues/${item.number}`);
+    return {
+      state: issue.state === 'closed' ? 'closed' : 'open',
+      title: issue.title,
+      comments: typeof issue.comments === 'number' ? issue.comments : 0,
+      updated_at: issue.updated_at ?? null,
+      url: issue.html_url || item.url,
+      ...(item.note ? {note: item.note} : {})
+    };
+  }
+  throw Error('Unsupported live distribution kind');
 }
 export async function issues(api, repo, account) {
   const result = [];
@@ -149,13 +263,15 @@ export function snapshotSubstance(snapshot) {
     releases: snapshot.releases || [],
     followups: snapshot.followups || [],
     projects: (snapshot.projects || []).map(p => {
-      const {metrics, releases, issues, promotions, ...config} = p;
+      const {metrics, releases, issues, promotions, package_metrics, distribution_status, ...config} = p;
       return {
         ...config,
         metrics: stripSourceTimestamps(metrics),
         releases: stripSourceTimestamps(releases),
         issues: stripSourceTimestamps(issues),
-        promotions: (promotions || []).map(stripSourceTimestamps)
+        promotions: (promotions || []).map(stripSourceTimestamps),
+        package_metrics: (package_metrics || []).map(stripSourceTimestamps),
+        distribution_status: (distribution_status || []).map(stripSourceTimestamps)
       };
     })
   };
@@ -164,8 +280,29 @@ export function hasSubstantiveChange(previous, next) {
   if (!previous) return true;
   return JSON.stringify(snapshotSubstance(previous)) !== JSON.stringify(snapshotSubstance(next));
 }
-export async function collect(registry, ledger, previous, api, checked = new Date().toISOString()) {
+async function prefetchNpm(registry, fetcher) {
+  const names = [...new Set(
+    registry.projects.flatMap(p => (p.packages || []).filter(pkg => pkg.ecosystem === 'npm').map(pkg => pkg.name))
+  )];
+  if (!names.length) return {reg: new Map(), w7: new Map(), m30: new Map()};
+  const regEntries = new Map();
+  const [w7, m30] = await Promise.all([
+    npmDownloadsPoint('last-week', names, fetcher),
+    npmDownloadsPoint('last-month', names, fetcher),
+    Promise.all(names.map(async name => {
+      try { regEntries.set(name, {ok: true, value: await npmRegistryLatest(name, fetcher)}); }
+      catch (err) { regEntries.set(name, {ok: false, error: err}); }
+    }))
+  ]);
+  return {reg: regEntries, w7, m30};
+}
+function distributionKey(item) {
+  if (item.kind === 'github_pr' || item.kind === 'github_issue') return item.repo + '#' + item.number;
+  return item.kind + ':' + (item.channel || item.label || 'unknown');
+}
+export async function collect(registry, ledger, previous, api, checked = new Date().toISOString(), fetcher = (...args) => fetch(...args)) {
   if (registry.account !== 'xudukongju' || !Array.isArray(registry.projects) || !Array.isArray(ledger.entries)) throw Error('Invalid registry');
+  const npmPromise = prefetchNpm(registry, fetcher);
   const projects = await Promise.all(registry.projects.map(async config => {
     const repo = repoName(config.repo), before = previous.projects?.find(p => p.id === config.id) || {};
     const p = {...config};
@@ -177,7 +314,7 @@ export async function collect(registry, ledger, previous, api, checked = new Dat
       return Object.fromEntries(['stargazers_count', 'forks_count', 'subscribers_count', 'pushed_at', 'archived'].map(k => [k, r[k]]));
     }, checked);
     const publicAPI = (...args) => { if (!publicRepo) throw Error('Public visibility not verified'); return api(...args); };
-    const [releasesResult, issuesResult, promotions] = await Promise.all([
+    const [releasesResult, issuesResult, promotions, packageMetrics, distributionStatus] = await Promise.all([
       source(before.releases, async () => (await pages(publicAPI, `repos/${repo}/releases`)).filter(r => !r.draft).map(r => ({
         tag: r.tag_name, url: r.html_url, published_at: r.published_at, prerelease: r.prerelease,
         assets: r.assets.map(a => ({name: a.name, downloads: a.download_count}))
@@ -186,18 +323,96 @@ export async function collect(registry, ledger, previous, api, checked = new Dat
       Promise.all((config.discussions || []).map(async d => {
         const key = d.repo + '#' + d.number, prior = before.promotions?.find(s => s.key === key);
         return {...await source(prior, () => discussion(api, d, registry.account), checked), key};
+      })),
+      Promise.all((config.packages || []).map(async pkg => {
+        const key = pkg.ecosystem + ':' + pkg.name;
+        const prior = before.package_metrics?.find(s => s.key === key);
+        const result = await source(prior, async () => {
+          if (pkg.ecosystem !== 'npm') throw Error('Unsupported package ecosystem');
+          const {reg, w7, m30} = await npmPromise;
+          const regState = reg.get(pkg.name);
+          if (!regState?.ok) throw regState?.error || Error('npm registry lookup failed');
+          const url = 'https://www.npmjs.com/package/' + pkg.name;
+          if (!regState.value.published) {
+            return {
+              ecosystem: 'npm', name: pkg.name, published: false, latest_version: null,
+              downloads_7d: 0, downloads_30d: 0, period_7d: null, period_30d: null, url
+            };
+          }
+          const d7 = w7.get(pkg.name), d30 = m30.get(pkg.name);
+          if (!d7?.ok) throw d7?.error || Error('npm 7d downloads failed');
+          if (!d30?.ok) throw d30?.error || Error('npm 30d downloads failed');
+          return {
+            ecosystem: 'npm', name: pkg.name, published: true,
+            latest_version: regState.value.latest_version,
+            downloads_7d: d7.value?.downloads ?? 0,
+            downloads_30d: d30.value?.downloads ?? 0,
+            period_7d: d7.value ? {start: d7.value.start, end: d7.value.end} : null,
+            period_30d: d30.value ? {start: d30.value.start, end: d30.value.end} : null,
+            url
+          };
+        }, checked);
+        return {...result, key, ecosystem: pkg.ecosystem, name: pkg.name};
+      })),
+      Promise.all((config.distributions || []).map(async item => {
+        const key = distributionKey(item);
+        if (item.kind === 'github_pr' || item.kind === 'github_issue') {
+          if (item.freeze) {
+            return {
+              key, kind: item.kind, label: item.label || key, repo: item.repo, number: item.number,
+              frozen: true, ok: true, checked_at: checked,
+              observed_at: item.updated_at || checked, error: null,
+              value: {
+                state: item.state || 'closed',
+                title: item.title || item.label || key,
+                comments: typeof item.comments === 'number' ? item.comments : 0,
+                ...(item.kind === 'github_pr' ? {
+                  review_comments: typeof item.review_comments === 'number' ? item.review_comments : 0,
+                  merged_at: item.merged_at ?? null
+                } : {}),
+                updated_at: item.updated_at ?? null,
+                url: item.url || `https://github.com/${item.repo}/${item.kind === 'github_pr' ? 'pull' : 'issues'}/${item.number}`,
+                ...(item.note ? {note: item.note} : {})
+              }
+            };
+          }
+          const prior = before.distribution_status?.find(s => s.key === key);
+          return {
+            ...await source(prior, () => fetchDistribution(api, item), checked),
+            key, kind: item.kind, label: item.label || key, repo: item.repo, number: item.number
+          };
+        }
+        return {
+          key, kind: item.kind, channel: item.channel || item.label, label: item.label || item.channel,
+          static: true, ok: true, checked_at: checked, observed_at: checked, error: null,
+          value: {
+            state: item.status || 'planned',
+            url: item.url ?? null,
+            ...(item.note ? {note: item.note} : {})
+          }
+        };
       }))
     ]);
     p.releases = releasesResult;
     p.issues = issuesResult;
     p.promotions = promotions;
+    p.package_metrics = packageMetrics;
+    p.distribution_status = distributionStatus;
     return p;
   }));
   const cutoff = new Date(Date.parse(checked) - 90 * 86400000).toISOString();
-  const added = projects.filter(p => p.metrics.ok).map(p => ({
-    at: checked, project: p.id,
-    stars: p.metrics.value.stargazers_count, forks: p.metrics.value.forks_count
-  }));
+  const added = projects.filter(p => p.metrics.ok).map(p => {
+    const row = {
+      at: checked, project: p.id,
+      stars: p.metrics.value.stargazers_count, forks: p.metrics.value.forks_count
+    };
+    const npmPkgs = (p.package_metrics || []).filter(s => s.ecosystem === 'npm');
+    if (npmPkgs.length && npmPkgs.every(s => s.ok && s.value)) {
+      row.npm_7d = npmPkgs.reduce((sum, s) => sum + (s.value.downloads_7d || 0), 0);
+      row.npm_30d = npmPkgs.reduce((sum, s) => sum + (s.value.downloads_30d || 0), 0);
+    }
+    return row;
+  });
   return {
     schema: 1, generated_at: checked, account: registry.account, timezone: registry.timezone,
     collection_interval_minutes: 15, collector: 'cloudflare-cron', projects, releases: ledger.entries,
@@ -205,7 +420,12 @@ export async function collect(registry, ledger, previous, api, checked = new Dat
   };
 }
 export function failures(data) {
-  return data.projects.flatMap(p => [p.metrics, p.releases, p.issues, ...p.promotions]).filter(s => !s.ok).length;
+  return data.projects.flatMap(p => [
+    p.metrics, p.releases, p.issues,
+    ...(p.promotions || []),
+    ...(p.package_metrics || []),
+    ...(p.distribution_status || [])
+  ]).filter(s => !s.ok).length;
 }
 async function publicJSON(name, fetcher, retryDelayMs = 250) {
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -252,7 +472,7 @@ export async function scheduledRun(event, env, fetcher = (...args) => fetch(...a
     const previous = cached && Date.parse(cached.generated_at) >= Date.parse(archived.generated_at) ? cached : archived;
     previous.history = mergeHistory(archived.history || [], cached?.history || []);
     stage = 'collection';
-    const snapshot = await collect(registry, ledger, previous, githubClient(env.GITHUB_READ_TOKEN, fetcher), attempted);
+    const snapshot = await collect(registry, ledger, previous, githubClient(env.GITHUB_READ_TOKEN, fetcher), attempted, fetcher);
     stage = 'persist_snapshot';
     const cachedAgeMs = cached ? Date.parse(attempted) - Date.parse(cached.generated_at) : Infinity;
     const canSkipWrite = Boolean(

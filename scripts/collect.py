@@ -11,12 +11,22 @@ import os
 import pathlib
 import re
 import subprocess
+import urllib.error
+import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 GH = os.environ.get('GH_BIN', 'gh')
 LIMIT = 100
+USER_AGENT = 'xudukongju-open-source-observatory/1.0 (+https://github.com/xudukongju/open-source-observatory)'
 _REPO_RE = re.compile(r'^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$')
+_NPM_PKG_RE = re.compile(r'^(?:@[a-z0-9-~][a-z0-9-._~]*/)?[a-z0-9-~][a-z0-9-._~]*$')
+_OBSERVED_PROJECT_FIELDS = ('metrics', 'releases', 'issues', 'promotions', 'package_metrics', 'distribution_status')
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        raise urllib.error.HTTPError(req.full_url, code, msg, headers, fp)
 
 
 def now():
@@ -27,6 +37,28 @@ def _repo_name(name):
     if not isinstance(name, str) or not _REPO_RE.match(name):
         raise RuntimeError('无效的仓库名称')
     return name
+
+
+def _npm_package_name(name):
+    if not isinstance(name, str) or not name or len(name) > 214 or not _NPM_PKG_RE.match(name):
+        raise RuntimeError('无效的 npm 包名')
+    return name
+
+
+def _http_json(url, allow_404=False, timeout=15):
+    request = urllib.request.Request(url, headers={'User-Agent': USER_AGENT, 'Accept': 'application/json'})
+    opener = urllib.request.build_opener(_NoRedirect())
+    try:
+        with opener.open(request, timeout=timeout) as response:
+            return json.load(response)
+    except urllib.error.HTTPError as exc:
+        if allow_404 and exc.code == 404:
+            return None
+        if exc.code == 429:
+            raise RuntimeError('npm API 限流（429/RateLimit）；保留最后成功值与原始时间') from None
+        raise RuntimeError('来源读取失败；保留最后成功值与原始时间') from None
+    except Exception:
+        raise RuntimeError('来源读取失败；保留最后成功值与原始时间') from None
 
 
 def _advance_cursor(page_info, seen):
@@ -164,6 +196,120 @@ def releases(repo):
             for r in pages('repos/' + _repo_name(repo) + '/releases') if not r['draft']]
 
 
+def npm_registry_latest(name):
+    pkg = _npm_package_name(name)
+    data = _http_json('https://registry.npmjs.org/' + urllib.parse.quote(pkg, safe='') + '/latest', allow_404=True)
+    if data is None:
+        return {'published': False, 'latest_version': None}
+    version = data.get('version') if isinstance(data, dict) else None
+    return {'published': True, 'latest_version': version if isinstance(version, str) else None}
+
+
+def _normalize_npm_point(row):
+    if row is None:
+        return None
+    if not isinstance(row, dict) or not isinstance(row.get('downloads'), (int, float)) or isinstance(row.get('downloads'), bool):
+        raise RuntimeError('npm 下载数据格式无效')
+    return {'downloads': int(row['downloads']), 'start': row.get('start'), 'end': row.get('end')}
+
+
+def npm_downloads_point(period, names):
+    if period not in ('last-week', 'last-month'):
+        raise RuntimeError('无效的 npm 统计周期')
+    unique = list(dict.fromkeys(_npm_package_name(n) for n in names))
+    results = {}
+    if not unique:
+        return results
+    scoped = [n for n in unique if '/' in n]
+    unscoped = [n for n in unique if '/' not in n]
+    if len(unscoped) >= 2:
+        try:
+            path = ','.join(urllib.parse.quote(n, safe='') for n in unscoped)
+            data = _http_json('https://api.npmjs.org/downloads/point/%s/%s' % (period, path))
+            if not isinstance(data, dict):
+                raise RuntimeError('npm 批量下载格式无效')
+            for pkg in unscoped:
+                try:
+                    results[pkg] = {'ok': True, 'value': _normalize_npm_point(data.get(pkg))}
+                except Exception as exc:
+                    results[pkg] = {'ok': False, 'error': exc}
+        except Exception as exc:
+            for pkg in unscoped:
+                results[pkg] = {'ok': False, 'error': exc}
+    singles = (unscoped if len(unscoped) == 1 else []) + scoped
+    for pkg in singles:
+        try:
+            row = _http_json('https://api.npmjs.org/downloads/point/%s/%s' % (period, urllib.parse.quote(pkg, safe='')), allow_404=True)
+            results[pkg] = {'ok': True, 'value': _normalize_npm_point(row)}
+        except Exception as exc:
+            results[pkg] = {'ok': False, 'error': exc}
+    return results
+
+
+def prefetch_npm(registry):
+    names = list(dict.fromkeys(
+        pkg['name']
+        for p in registry.get('projects', [])
+        for pkg in p.get('packages', [])
+        if pkg.get('ecosystem') == 'npm'
+    ))
+    if not names:
+        return {'reg': {}, 'w7': {}, 'm30': {}}
+    w7 = npm_downloads_point('last-week', names)
+    m30 = npm_downloads_point('last-month', names)
+    reg = {}
+    for name in names:
+        try:
+            reg[name] = {'ok': True, 'value': npm_registry_latest(name)}
+        except Exception as exc:
+            reg[name] = {'ok': False, 'error': exc}
+    return {'reg': reg, 'w7': w7, 'm30': m30}
+
+
+def fetch_distribution(item):
+    repo = _repo_name(item['repo'])
+    number = item.get('number')
+    if not isinstance(number, int) or isinstance(number, bool) or number < 1:
+        raise RuntimeError('无效的分发编号')
+    kind = item.get('kind')
+    if kind == 'github_pr':
+        pr = api('repos/' + repo + '/pulls/' + str(number))
+        if ((pr.get('base') or {}).get('repo') or {}).get('private') is True:
+            raise RuntimeError('仅允许采集公开仓库 PR')
+        state = 'merged' if (pr.get('merged') or pr.get('merged_at')) else ('closed' if pr.get('state') == 'closed' else 'open')
+        res = {
+            'state': state,
+            'title': pr.get('title'),
+            'comments': pr['comments'] if isinstance(pr.get('comments'), int) else 0,
+            'review_comments': pr['review_comments'] if isinstance(pr.get('review_comments'), int) else 0,
+            'merged_at': pr.get('merged_at'),
+            'updated_at': pr.get('updated_at'),
+            'url': pr.get('html_url') or item.get('url'),
+        }
+        if item.get('note'):
+            res['note'] = item['note']
+        return res
+    if kind == 'github_issue':
+        iss = api('repos/' + repo + '/issues/' + str(number))
+        res = {
+            'state': 'closed' if iss.get('state') == 'closed' else 'open',
+            'title': iss.get('title'),
+            'comments': iss['comments'] if isinstance(iss.get('comments'), int) else 0,
+            'updated_at': iss.get('updated_at'),
+            'url': iss.get('html_url') or item.get('url'),
+        }
+        if item.get('note'):
+            res['note'] = item['note']
+        return res
+    raise RuntimeError('不支持的分发采集类型')
+
+
+def _distribution_key(item):
+    if item.get('kind') in ('github_pr', 'github_issue'):
+        return item['repo'] + '#' + str(item['number'])
+    return str(item.get('kind')) + ':' + str(item.get('channel') or item.get('label') or 'unknown')
+
+
 def merge_history(*histories):
     rows = {(h['project'], h['at']): h for history in histories for h in history}
     return sorted(rows.values(), key=lambda h: h['at'])
@@ -173,7 +319,7 @@ def cloud_snapshot(url):
     if url != 'https://xiaosong-observatory-collector.xudukongju.workers.dev/snapshot':
         raise ValueError('Unexpected collector URL')
     request = urllib.request.Request(url, headers={
-        'User-Agent': 'xudukongju-open-source-observatory/1.0 (+https://github.com/xudukongju/open-source-observatory)',
+        'User-Agent': USER_AGENT,
         'Accept': 'application/json'})
     with urllib.request.urlopen(request, timeout=20) as response:
         data = json.load(response)
@@ -185,7 +331,16 @@ def cloud_snapshot(url):
 
 
 def source_failures(data):
-    return sum(not s['ok'] for p in data['projects'] for s in [p['metrics'], p['releases'], p['issues']] + p['promotions'])
+    return sum(
+        not s['ok']
+        for p in data['projects']
+        for s in (
+            [p['metrics'], p['releases'], p['issues']]
+            + p.get('promotions', [])
+            + p.get('package_metrics', [])
+            + p.get('distribution_status', [])
+        )
+    )
 
 
 def collect(root=ROOT, cloud_url=None):
@@ -198,7 +353,7 @@ def collect(root=ROOT, cloud_url=None):
             cloud = cloud_snapshot(cloud_url)
             cloud['history'] = merge_history(old.get('history', []), cloud['history'])
             age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(cloud['generated_at'].replace('Z', '+00:00'))
-            configs = [{k: v for k, v in p.items() if k not in ('metrics', 'releases', 'issues', 'promotions')} for p in cloud['projects']]
+            configs = [{k: v for k, v in p.items() if k not in _OBSERVED_PROJECT_FIELDS} for p in cloud['projects']]
             if (dt.timedelta(0) <= age <= dt.timedelta(minutes=45)
                     and configs == registry['projects'] and cloud['releases'] == ledger['entries']
                     and cloud['followups'] == registry.get('followups', [])
@@ -213,6 +368,7 @@ def collect(root=ROOT, cloud_url=None):
             print('Cloud snapshot unavailable; using GitHub collector fallback')
     checked = now()
     prev = {p['id']: p for p in old.get('projects', [])}
+    npm_cache = prefetch_npm(registry)
     projects = []
     for config in registry['projects']:
         p = dict(config)
@@ -239,12 +395,95 @@ def collect(root=ROOT, cloud_url=None):
             key = d['repo'] + '#' + str(d['number'])
             prior = next((x for x in before.get('promotions', []) if x['key'] == key), {})
             p['promotions'].append(dict(source(prior, lambda d=d: discussion(d, registry['account']), checked), key=key))
+        p['package_metrics'] = []
+        for pkg in config.get('packages', []):
+            eco = pkg.get('ecosystem')
+            name = pkg.get('name')
+            key = str(eco) + ':' + str(name)
+            prior = next((x for x in before.get('package_metrics', []) if x.get('key') == key), {})
+
+            def build_pkg(eco=eco, name=name):
+                if eco != 'npm':
+                    raise RuntimeError('不支持的包生态')
+                reg_state = npm_cache['reg'].get(name)
+                if not reg_state or not reg_state.get('ok'):
+                    raise reg_state['error'] if reg_state and reg_state.get('error') else RuntimeError('npm registry 采集失败')
+                url = 'https://www.npmjs.com/package/' + name
+                if not reg_state['value']['published']:
+                    return {
+                        'ecosystem': 'npm', 'name': name, 'published': False, 'latest_version': None,
+                        'downloads_7d': 0, 'downloads_30d': 0, 'period_7d': None, 'period_30d': None, 'url': url,
+                    }
+                d7 = npm_cache['w7'].get(name)
+                d30 = npm_cache['m30'].get(name)
+                if not d7 or not d7.get('ok'):
+                    raise d7['error'] if d7 and d7.get('error') else RuntimeError('npm 7d 下载采集失败')
+                if not d30 or not d30.get('ok'):
+                    raise d30['error'] if d30 and d30.get('error') else RuntimeError('npm 30d 下载采集失败')
+                v7, v30 = d7.get('value'), d30.get('value')
+                return {
+                    'ecosystem': 'npm', 'name': name, 'published': True,
+                    'latest_version': reg_state['value']['latest_version'],
+                    'downloads_7d': v7['downloads'] if v7 else 0,
+                    'downloads_30d': v30['downloads'] if v30 else 0,
+                    'period_7d': {'start': v7['start'], 'end': v7['end']} if v7 else None,
+                    'period_30d': {'start': v30['start'], 'end': v30['end']} if v30 else None,
+                    'url': url,
+                }
+
+            p['package_metrics'].append(dict(source(prior, build_pkg, checked), key=key, ecosystem=eco, name=name))
+        p['distribution_status'] = []
+        for item in config.get('distributions', []):
+            key = _distribution_key(item)
+            kind = item.get('kind')
+            if kind in ('github_pr', 'github_issue'):
+                if item.get('freeze'):
+                    val = {
+                        'state': item.get('state', 'closed'),
+                        'title': item.get('title') or item.get('label') or key,
+                        'comments': item['comments'] if isinstance(item.get('comments'), int) else 0,
+                        'updated_at': item.get('updated_at'),
+                        'url': item.get('url') or ('https://github.com/%s/%s/%s' % (item['repo'], 'pull' if kind == 'github_pr' else 'issues', item['number'])),
+                    }
+                    if kind == 'github_pr':
+                        val['review_comments'] = item['review_comments'] if isinstance(item.get('review_comments'), int) else 0
+                        val['merged_at'] = item.get('merged_at')
+                    if item.get('note'):
+                        val['note'] = item['note']
+                    p['distribution_status'].append({
+                        'key': key, 'kind': kind, 'label': item.get('label') or key,
+                        'repo': item['repo'], 'number': item['number'],
+                        'frozen': True, 'ok': True, 'checked_at': checked,
+                        'observed_at': item.get('updated_at') or checked, 'error': None, 'value': val,
+                    })
+                else:
+                    prior = next((x for x in before.get('distribution_status', []) if x.get('key') == key), {})
+                    p['distribution_status'].append(dict(
+                        source(prior, lambda item=item: fetch_distribution(item), checked),
+                        key=key, kind=kind, label=item.get('label') or key,
+                        repo=item['repo'], number=item['number'],
+                    ))
+            else:
+                val = {'state': item.get('status', 'planned'), 'url': item.get('url')}
+                if item.get('note'):
+                    val['note'] = item['note']
+                p['distribution_status'].append({
+                    'key': key, 'kind': kind, 'channel': item.get('channel') or item.get('label'),
+                    'label': item.get('label') or item.get('channel'),
+                    'static': True, 'ok': True, 'checked_at': checked, 'observed_at': checked, 'error': None,
+                    'value': val,
+                })
         projects.append(p)
     history = old.get('history', [])
     for p in projects:
         if p['metrics']['ok']:
-            history.append({'at': checked, 'project': p['id'], 'stars': p['metrics']['value']['stargazers_count'],
-                            'forks': p['metrics']['value']['forks_count']})
+            row = {'at': checked, 'project': p['id'], 'stars': p['metrics']['value']['stargazers_count'],
+                   'forks': p['metrics']['value']['forks_count']}
+            npm_pkgs = [s for s in p.get('package_metrics', []) if s.get('ecosystem') == 'npm']
+            if npm_pkgs and all(s.get('ok') and s.get('value') for s in npm_pkgs):
+                row['npm_7d'] = sum(s['value'].get('downloads_7d') or 0 for s in npm_pkgs)
+                row['npm_30d'] = sum(s['value'].get('downloads_30d') or 0 for s in npm_pkgs)
+            history.append(row)
     # Preserve 90 days of time-stamped observations; never infer a pre-launch zero.
     cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=90)).isoformat().replace('+00:00', 'Z')
     history = [h for h in history if h['at'] >= cutoff]
