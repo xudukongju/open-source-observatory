@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T08:24:47.509191Z",
+  "generated_at": "2026-12-10T09:15:09.562721Z",
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "collection_interval_minutes": 15,
@@ -22,8 +22,8 @@
       ],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -35,8 +35,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -59,16 +59,16 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": [],
         "error": null
       },
       "promotions": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "value": {
             "url": "https://github.com/agentskills/agentskills/discussions/661",
             "title": "Skill Artifact Check: an offline check for stale Skill ZIPs and missing helpers",
@@ -109,8 +109,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -122,8 +122,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": [
           {
             "tag": "v0.2.0a1",
@@ -162,8 +162,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": [],
         "error": null
       },
@@ -250,8 +250,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -263,8 +263,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": [
           {
             "tag": "v0.2.0",
@@ -292,8 +292,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": [],
         "error": null
       },
@@ -301,8 +301,8 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "value": {
             "ecosystem": "npm",
             "name": "ctx-surgeon",
@@ -329,8 +329,8 @@
       "distribution_status": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "value": {
             "state": "open",
             "title": "Add ctx-surgeon — local cache-cliff autopsy, Turn-0 tax preflight, and surgical session trimmer",
@@ -350,8 +350,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "value": {
             "state": "open",
             "title": "Add ctx-surgeon to CLI Tools",
@@ -370,8 +370,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "value": {
             "state": "open",
             "title": "[Submission] ctx-surgeon — local CLI + browser workbench for inspecting/forking Claude Code JSONL sessions (Tools & Utilities)",
@@ -394,7 +394,7 @@
           "number": 411,
           "frozen": true,
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
           "observed_at": "2026-12-05T22:53:29Z",
           "error": null,
           "value": {
@@ -415,8 +415,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "error": null,
           "value": {
             "state": "published",
@@ -430,8 +430,8 @@
           "label": "掘金",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "error": null,
           "value": {
             "state": "published",
@@ -446,8 +446,8 @@
           "label": "r/ClaudeCode",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "error": null,
           "value": {
             "state": "planned",
@@ -521,8 +521,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -534,8 +534,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -549,8 +549,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": [],
         "error": null
       },
@@ -558,8 +558,8 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "value": {
             "ecosystem": "npm",
             "name": "wrangler-local-mcp",
@@ -586,8 +586,8 @@
       "distribution_status": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "value": {
             "state": "open",
             "title": "Add xudukongju/wrangler-local-mcp to Developer Tools",
@@ -606,8 +606,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "value": {
             "state": "open",
             "title": "Add wrangler-local-mcp to MCP Servers and Directories",
@@ -626,8 +626,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "value": {
             "state": "open",
             "title": "Add wrangler-local-mcp to Development & Workflow",
@@ -652,8 +652,8 @@
           "label": "Glama",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "error": null,
           "value": {
             "state": "listed",
@@ -668,8 +668,8 @@
           "label": "MCP Registry",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "error": null,
           "value": {
             "state": "published",
@@ -684,8 +684,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "error": null,
           "value": {
             "state": "published",
@@ -701,7 +701,7 @@
       "summary": "跨 Agent（Claude Code / Codex CLI / Cursor）权限优先级溯源（git check-ignore -v 式 why）+ 12 条已知静默失效陷阱静态审计 + Hooks 真实 stdin JSON 干跑仿真器；纯 Node.js >=20 ESM 零运行时依赖、只读本地。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-10 实态：npm policywhy@0.1.0 online（downloads point API 尚在索引延迟），0⭐/0 forks/0 open issues，CI success（run 48235657234），14d clones 48（unique 20；昨日 0/0），views 0/0，尚无经确认的外部采用证据",
+      "adoption_note": "2026-12-10 实态：npm policywhy@0.1.0 online（downloads point API 尚在索引延迟），0⭐/0 forks/0 open issues，CI success（run 48235657234），14d clones 48（unique 20；昨日 0/0），views 0/0；同日完成源仓供应链加固 8e7e93df 与真实 CLI 集成说明补全 a5a5ebec（npm test 17/17 绿），新增 hashgraph-online/awesome-ai-plugins#1756 与 ai-for-developers/awesome-ai-coding-tools#1676 两条高星生态目录 PR（均 OPEN/MERGEABLE）及稀土掘金实战首发文投稿（审核中），尚无经确认的外部采用证据",
       "packages": [
         {
           "ecosystem": "npm",
@@ -715,26 +715,50 @@
           "label": "npm",
           "status": "published",
           "url": "https://www.npmjs.com/package/policywhy"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "hashgraph-online/awesome-ai-plugins",
+          "number": 1756,
+          "label": "awesome-ai-plugins#1756",
+          "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1756",
+          "note": "### Tools & Integrations 单行合规 PR；上游 plugin-scanner 75/100 通过，5/5 checks SUCCESS"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "ai-for-developers/awesome-ai-coding-tools",
+          "number": 1676,
+          "label": "awesome-ai-coding-tools#1676",
+          "url": "https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1676",
+          "note": "## Security 分区单行合规 PR"
+        },
+        {
+          "kind": "community",
+          "channel": "稀土掘金",
+          "label": "掘金",
+          "status": "pending_publish",
+          "url": "https://juejin.cn/spost/7717445402463420435",
+          "note": "policywhy 实战首发文 2026-12-10 16:44 提交，当前状态审核中（含 preview-light.png / preview-why.png 两张实景图）；过审后正式链接 https://juejin.cn/post/7717445402463420435 ，链接为审核期地址不作公开访问承诺"
         }
       ],
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
           "subscribers_count": 0,
-          "pushed_at": "2026-12-09T05:23:31Z",
+          "pushed_at": "2026-12-10T08:58:06Z",
           "archived": false
         },
         "error": null
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -748,8 +772,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": [],
         "error": null
       },
@@ -757,8 +781,8 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "value": {
             "ecosystem": "npm",
             "name": "policywhy",
@@ -784,12 +808,70 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "error": null,
           "value": {
             "state": "published",
             "url": "https://www.npmjs.com/package/policywhy"
+          }
+        },
+        {
+          "ok": true,
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
+          "value": {
+            "state": "open",
+            "title": "Add policywhy to Tools & Integrations",
+            "comments": 2,
+            "review_comments": 0,
+            "merged_at": null,
+            "updated_at": "2026-12-10T09:02:54Z",
+            "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1756",
+            "note": "### Tools & Integrations 单行合规 PR；上游 plugin-scanner 75/100 通过，5/5 checks SUCCESS"
+          },
+          "error": null,
+          "key": "hashgraph-online/awesome-ai-plugins#1756",
+          "kind": "github_pr",
+          "label": "awesome-ai-plugins#1756",
+          "repo": "hashgraph-online/awesome-ai-plugins",
+          "number": 1756
+        },
+        {
+          "ok": true,
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
+          "value": {
+            "state": "open",
+            "title": "Add policywhy to Security",
+            "comments": 0,
+            "review_comments": 0,
+            "merged_at": null,
+            "updated_at": "2026-12-10T08:48:40Z",
+            "url": "https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1676",
+            "note": "## Security 分区单行合规 PR"
+          },
+          "error": null,
+          "key": "ai-for-developers/awesome-ai-coding-tools#1676",
+          "kind": "github_pr",
+          "label": "awesome-ai-coding-tools#1676",
+          "repo": "ai-for-developers/awesome-ai-coding-tools",
+          "number": 1676
+        },
+        {
+          "key": "community:稀土掘金",
+          "kind": "community",
+          "channel": "稀土掘金",
+          "label": "掘金",
+          "static": true,
+          "ok": true,
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
+          "error": null,
+          "value": {
+            "state": "pending_publish",
+            "url": "https://juejin.cn/spost/7717445402463420435",
+            "note": "policywhy 实战首发文 2026-12-10 16:44 提交，当前状态审核中（含 preview-light.png / preview-why.png 两张实景图）；过审后正式链接 https://juejin.cn/post/7717445402463420435 ，链接为审核期地址不作公开访问承诺"
           }
         }
       ]
@@ -836,8 +918,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -849,8 +931,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -873,8 +955,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": [],
         "error": null
       },
@@ -882,8 +964,8 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "value": {
             "ecosystem": "npm",
             "name": "difftruth",
@@ -909,8 +991,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "error": null,
           "value": {
             "state": "published",
@@ -924,8 +1006,8 @@
           "label": "Firefox AMO",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "error": null,
           "value": {
             "state": "submitted",
@@ -940,8 +1022,8 @@
           "label": "Edge Add-ons",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "error": null,
           "value": {
             "state": "submitted",
@@ -958,7 +1040,7 @@
       "summary": "VS Code / Cursor Git 多 worktree 可视化雷达：分支归属、落后/超前、确定性 git merge-tree 合并冲突预演与可安全清理陈旧工作区识别。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-10 公开首发 v0.1.0（23/25 强 GO，GitHub / npm / Open VSX / VSMP 四库零撞车）：10 Topics，40 位 SHA pinned Actions + Dependabot；CI 48469147609 6/6 全绿（Ubuntu/macOS/Windows × Node 20/22）；独立对抗二审首审 REQUEST_CHANGES（C1/C2/H1/H2/M1/M2）全量根治后 focused recheck 终审 GO（本机 node@20.20.2 实测 34/34 与 4 组 git merge-tree oracle 一致）；Release 附 worktreeradar-0.1.0.vsix（50,712 B，SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df）与 SHA256SUMS.txt，独立目录 shasum/unzip/npm pack demo 实测全通。npm 已于 2026-12-10 正式上线（dist-tags.latest=0.1.0，bin bin/worktreeradar.mjs；npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）并冷缓存实测 npx --yes worktreeradar@0.1.0 --help / demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。Open VSX 已上传：Eclipse 账号激活关联 GitHub、Publisher Agreement 已签署、namespace xudukongju 已创建，原生 arm64 ovsx@1.4.0 执行 ovsx publish exit 0（Published xudukongju.worktreeradar v0.1.0）；后台 Under review、namespace Not verified（公开页暂 404），官方认领 Issue EclipseFdn/open-vsx.org#17018 open 待审，尚无经确认的外部采用证据",
+      "adoption_note": "2026-12-10 公开首发 v0.1.0（23/25 强 GO，GitHub / npm / Open VSX / VSMP 四库零撞车）：10 Topics，40 位 SHA pinned Actions + Dependabot；CI 48469147609 6/6 全绿（Ubuntu/macOS/Windows × Node 20/22）；独立对抗二审首审 REQUEST_CHANGES（C1/C2/H1/H2/M1/M2）全量根治后 focused recheck 终审 GO（本机 node@20.20.2 实测 34/34 与 4 组 git merge-tree oracle 一致）；Release 附 worktreeradar-0.1.0.vsix（50,712 B，SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df）与 SHA256SUMS.txt，独立目录 shasum/unzip/npm pack demo 实测全通。npm 已于 2026-12-10 正式上线（dist-tags.latest=0.1.0，bin bin/worktreeradar.mjs；npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）并冷缓存实测 npx --yes worktreeradar@0.1.0 --help / demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。Open VSX 已上传：Eclipse 账号激活关联 GitHub、Publisher Agreement 已签署、namespace xudukongju 已创建，原生 arm64 ovsx@1.4.0 执行 ovsx publish exit 0（Published xudukongju.worktreeradar v0.1.0）；后台 Under review、namespace Not verified（公开页暂 404），官方认领 Issue EclipseFdn/open-vsx.org#17018 open 待审；同日收口完成源仓加固 70e14c3c（permissions: contents: read）与真实集成说明补全 7c3ebed5（npm test 34/34 绿），并提交高星生态目录 PR hashgraph-online/awesome-ai-plugins#1757（### Tools & Integrations，OPEN/MERGEABLE，5/5 checks SUCCESS，plugin-scanner 81/100 通过），尚无经确认的外部采用证据",
       "packages": [
         {
           "ecosystem": "npm",
@@ -989,26 +1071,34 @@
           "label": "Open VSX 命名空间认领 #17018",
           "url": "https://github.com/EclipseFdn/open-vsx.org/issues/17018",
           "note": "Claiming namespace xudukongju（标签 namespace、team:operations，Option 3：建号 2023-09-25 满 3 年 + VS Code Marketplace 404 实测 + 与 GitHub ID 匹配）"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "hashgraph-online/awesome-ai-plugins",
+          "number": 1757,
+          "label": "awesome-ai-plugins#1757",
+          "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1757",
+          "note": "### Tools & Integrations 单行合规 PR；上游 plugin-scanner 81/100 通过，5/5 checks SUCCESS"
         }
       ],
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
           "subscribers_count": 0,
-          "pushed_at": "2026-12-10T04:06:01Z",
+          "pushed_at": "2026-12-10T08:58:08Z",
           "archived": false
         },
         "error": null
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -1031,8 +1121,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-10T08:24:47.509191Z",
-        "observed_at": "2026-12-10T08:24:47.509191Z",
+        "checked_at": "2026-12-10T09:15:09.562721Z",
+        "observed_at": "2026-12-10T09:15:09.562721Z",
         "value": [],
         "error": null
       },
@@ -1040,8 +1130,8 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "value": {
             "ecosystem": "npm",
             "name": "worktreeradar",
@@ -1067,8 +1157,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "error": null,
           "value": {
             "state": "published",
@@ -1083,8 +1173,8 @@
           "label": "Open VSX",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "error": null,
           "value": {
             "state": "pending_publish",
@@ -1094,8 +1184,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-10T08:24:47.509191Z",
-          "observed_at": "2026-12-10T08:24:47.509191Z",
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
           "value": {
             "state": "open",
             "title": "Claiming namespace `xudukongju`",
@@ -1110,6 +1200,27 @@
           "label": "Open VSX 命名空间认领 #17018",
           "repo": "EclipseFdn/open-vsx.org",
           "number": 17018
+        },
+        {
+          "ok": true,
+          "checked_at": "2026-12-10T09:15:09.562721Z",
+          "observed_at": "2026-12-10T09:15:09.562721Z",
+          "value": {
+            "state": "open",
+            "title": "Add WorktreeRadar to Tools & Integrations",
+            "comments": 2,
+            "review_comments": 0,
+            "merged_at": null,
+            "updated_at": "2026-12-10T09:02:35Z",
+            "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1757",
+            "note": "### Tools & Integrations 单行合规 PR；上游 plugin-scanner 81/100 通过，5/5 checks SUCCESS"
+          },
+          "error": null,
+          "key": "hashgraph-online/awesome-ai-plugins#1757",
+          "kind": "github_pr",
+          "label": "awesome-ai-plugins#1757",
+          "repo": "hashgraph-online/awesome-ai-plugins",
+          "number": 1757
         }
       ]
     }
@@ -1304,10 +1415,25 @@
           "url": "https://www.npmjs.com/package/policywhy",
           "channel": "npm registry (policywhy@0.1.0, npx policywhy)",
           "status": "published_verified"
+        },
+        {
+          "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1756",
+          "channel": "hashgraph-online/awesome-ai-plugins PR #1756（### Tools & Integrations，上游 plugin-scanner 75/100 通过，5/5 checks SUCCESS）",
+          "status": "submitted_pending_review"
+        },
+        {
+          "url": "https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1676",
+          "channel": "ai-for-developers/awesome-ai-coding-tools PR #1676（## Security）",
+          "status": "submitted_pending_review"
+        },
+        {
+          "url": "https://juejin.cn/spost/7717445402463420435",
+          "channel": "稀土掘金（policywhy 实战首发文，2026-12-10 16:44 提交，当前审核中，含 preview-light.png / preview-why.png 两张实景图；过审后正式链接 https://juejin.cn/post/7717445402463420435）",
+          "status": "submitted_pending_review"
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-09 实态：policywhy@0.1.0 已正式发布 npm（https://www.npmjs.com/package/policywhy），冷缓存 npx --yes policywhy@0.1.0 --help 实测通过；已同步推送 .github/workflows/publish-npm.yml（commit 91f4390）备妥 npm OIDC Trusted Publishing。分发物料 launch kit 在 operations/launch-kits/2026-12-08-policywhy.md，待后续跟进社区首发与目录收录。"
+      "follow_up": "2026-12-10 实态：npm policywhy@0.1.0 online（downloads point API 尚在索引延迟），0⭐/0 forks/0 open issues，CI success（run 48235657234），14d clones 48（unique 20；昨日 0/0），views 0/0。同日完成源仓供应链加固 8e7e93dfa61244d0c03d9ee3891c7d52bf821e80（least-privilege permissions、40 位 SHA pin、.github/dependabot.yml）与真实 CLI 集成说明补全 a5a5ebec9c4b56cd62f231dc9f1e014e0b1387fe（npm test 17/17 绿）。分发新增：hashgraph-online/awesome-ai-plugins PR #1756（### Tools & Integrations，OPEN/MERGEABLE，5/5 checks SUCCESS，上游 plugin-scanner 75/100 通过）、ai-for-developers/awesome-ai-coding-tools PR #1676（## Security，OPEN/MERGEABLE）与稀土掘金实战首发文 https://juejin.cn/spost/7717445402463420435 （2026-12-10 16:44 提交，当前审核中）。待 #1756/#1676 审稿、掘金过审、12-22 仓库满 14 天与英文养号后推进 hesreallyhim/awesome-claude-code 等后续分发。"
     },
     {
       "date": "2026-12-09",
@@ -1373,10 +1499,15 @@
           "url": "https://github.com/EclipseFdn/open-vsx.org/issues/17018",
           "channel": "Open VSX Registry（xudukongju.worktreeradar v0.1.0 已 ovsx publish 上传，后台 Under review；命名空间认领 Issue EclipseFdn/open-vsx.org#17018 open，公开页暂 404）",
           "status": "submitted_under_review"
+        },
+        {
+          "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1757",
+          "channel": "hashgraph-online/awesome-ai-plugins PR #1757（### Tools & Integrations，上游 plugin-scanner 81/100 通过，5/5 checks SUCCESS）",
+          "status": "submitted_pending_review"
         }
       ],
       "external_adoption": null,
-      "follow_up": "npm 已于 2026-12-10 正式发布并冷缓存实测核验：https://www.npmjs.com/package/worktreeradar ，dist-tags.latest=0.1.0、bin bin/worktreeradar.mjs（npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）；npx --yes worktreeradar@0.1.0 --help 与 npx --yes worktreeradar@0.1.0 demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。Open VSX 真人门禁已全部打通并实际上传：Eclipse Foundation 账号 xudukongju 已激活并与 GitHub 关联、免费 Publisher Agreement 已签署、namespace xudukongju 已创建，原生 arm64 ovsx@1.4.0 执行 ovsx publish dist/worktreeradar-0.1.0.vsix 退出码 0（Published xudukongju.worktreeradar v0.1.0）；当前后台 user-settings/extensions 显示 WorktreeRadar 0.1.0 状态 Under review，xudukongju 命名空间 Not verified（Deactivated，公开页暂 404）。官方命名空间认领 Issue 已提交 https://github.com/EclipseFdn/open-vsx.org/issues/17018 （标题 Claiming namespace xudukongju，标签 namespace、team:operations，state open，Option 3：建号 2023-09-25 满 3 年 + VS Code Marketplace 404 实测 + 与 GitHub ID 匹配），审核通过后自动公开激活。剩余可选加固：npm OIDC Trusted Publishing（publish-npm.yml 五仓均已备妥）仍 0/5，保存时 WebAuthn challenge 超时（Security Key 2FA 写操作门禁且 Allow npm publish 默认未勾），非今日阻塞，5 个包本身已全部上 npm。审核通过后按 operations/launch-kits/2026-12-10-worktreeradar.md 推进 VS Code Marketplace / 生态目录与社区首发。"
+      "follow_up": "npm 已于 2026-12-10 正式发布并冷缓存实测核验：https://www.npmjs.com/package/worktreeradar ，dist-tags.latest=0.1.0、bin bin/worktreeradar.mjs（npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）；npx --yes worktreeradar@0.1.0 --help 与 npx --yes worktreeradar@0.1.0 demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。Open VSX 真人门禁已全部打通并实际上传：Eclipse Foundation 账号 xudukongju 已激活并与 GitHub 关联、免费 Publisher Agreement 已签署、namespace xudukongju 已创建，原生 arm64 ovsx@1.4.0 执行 ovsx publish dist/worktreeradar-0.1.0.vsix 退出码 0（Published xudukongju.worktreeradar v0.1.0）；当前后台 user-settings/extensions 显示 WorktreeRadar 0.1.0 状态 Under review，xudukongju 命名空间 Not verified（Deactivated，公开页暂 404）。官方命名空间认领 Issue 已提交 https://github.com/EclipseFdn/open-vsx.org/issues/17018 （标题 Claiming namespace xudukongju，标签 namespace、team:operations，state open，Option 3：建号 2023-09-25 满 3 年 + VS Code Marketplace 404 实测 + 与 GitHub ID 匹配），审核通过后自动公开激活。剩余可选加固：npm OIDC Trusted Publishing（publish-npm.yml 五仓均已备妥）仍 0/5，保存时 WebAuthn challenge 超时（Security Key 2FA 写操作门禁且 Allow npm publish 默认未勾），非今日阻塞，5 个包本身已全部上 npm。同日完成源仓加固 70e14c3c78f795f6944f8410fc9dd866bf7c709a（permissions: contents: read）与真实集成说明补全 7c3ebed51b4cb9eb259826c39daee7110f73de30（npm test 34/34 绿），并新增高星生态目录 PR https://github.com/hashgraph-online/awesome-ai-plugins/pull/1757 （### Tools & Integrations，OPEN/MERGEABLE，5/5 checks SUCCESS，上游 plugin-scanner 81/100 通过）。审核通过后按 operations/launch-kits/2026-12-10-worktreeradar.md 推进 VS Code Marketplace / 生态目录与社区首发。"
     }
   ],
   "followups": [
@@ -1485,10 +1616,10 @@
       "title": "附件失败仍报备份成功：复现与修复建议已提交",
       "status": "watching",
       "owner": "运营助手（跟进）/上游维护者（采用）",
-      "due": "2026-12-11",
+      "due": "2026-12-17",
       "source": "https://github.com/mjberli/airtable-backup-script/issues/1",
-      "note": "新发现：真实备份程序在合成附件403时exit0且报成功。窄修复实测exit1、保留部分数据，健康/重新运行正常。原创公开探针已下载验收；不是新产品发行，未确认上游采用；未做在线账户测试。 11-20回访未见回应；不重复催促，仅在维护者回应时接续。 11-27到期读回：仍开放，无新回复；待维护者反馈。 12-04到期读回：仍开放，无新评论或审查，不重复催促。",
-      "updated_at": "2026-12-04T04:20:46.759125+00:00"
+      "note": "新发现：真实备份程序在合成附件403时exit0且报成功。窄修复实测exit1、保留部分数据，健康/重新运行正常。原创公开探针已下载验收；不是新产品发行，未确认上游采用；未做在线账户测试。 11-20回访未见回应；不重复催促，仅在维护者回应时接续。 11-27到期读回：仍开放，无新回复；待维护者反馈。 12-04到期读回：仍开放，无新评论或审查，不重复催促。 12-10 到期读回（GitHub API 实测）：仍 open、0 新维护者回复；保持静默观察不催促，下次读回 2026-12-17。",
+      "updated_at": "2026-12-10T23:45:00+08:00"
     },
     {
       "id": "airtable-output-paths",
@@ -1496,10 +1627,10 @@
       "title": "表格API读取成功但文件导出失败：修复PR已提交",
       "status": "watching",
       "owner": "上游维护者（审查）/运营助手（跟进）",
-      "due": "2026-12-11",
+      "due": "2026-12-17",
       "source": "https://github.com/simonw/airtable-export/pull/35",
-      "note": "实际CLI复现含斜杠表名写文件失败。修复保留普通名字并区分转义碰撞；19本地与公开源码下载测试通过。含%文件名变化已说明；上游CI等待批准，未合并、不计采用。 11-21到期回访：open、无评论或审查；等待上游动作，不重复催促。 11-27到期读回：PR仍开放，未合并，无新评论或审查。 12-04到期读回：仍开放，无新评论或审查，不重复催促。",
-      "updated_at": "2026-12-04T04:20:46.759125+00:00"
+      "note": "实际CLI复现含斜杠表名写文件失败。修复保留普通名字并区分转义碰撞；19本地与公开源码下载测试通过。含%文件名变化已说明；上游CI等待批准，未合并、不计采用。 11-21到期回访：open、无评论或审查；等待上游动作，不重复催促。 11-27到期读回：PR仍开放，未合并，无新评论或审查。 12-04到期读回：仍开放，无新评论或审查，不重复催促。 12-10 到期读回（GitHub API 实测）：仍 open、0 新维护者回复；mergeable_state=unstable 经核对 check-runs 为等待维护者批准首次贡献者 CI / automerge skipped，并非代码报错；保持静默观察不催促，下次读回 2026-12-17。",
+      "updated_at": "2026-12-10T23:45:00+08:00"
     },
     {
       "id": "csvstat-stream-record-count",
@@ -1508,9 +1639,9 @@
       "source": "https://github.com/wireservice/csvkit/pull/1389",
       "owner": "上游维护者（审查）/运营助手（响应）",
       "project": "跨领域上游贡献",
-      "due": "2026-12-11",
-      "note": "csvstat --count 对空文件原报 -1。改用按 CSV 记录流式计数；同一份 300,000 行合成数据得到相同计数，macOS 子进程峰值 RSS 从 126,844,928 降至 23,740,416 字节。25 项本机与公开源码下载测试通过。仅计数模式；未合并、不计采用或新发行。 自有分叉完整CI 44435633763的18项任务通过；11-20上游无审查反馈。 11-23到期回访仍开放、无评论或审查；不重复催促。 11-27到期读回：PR仍开放，未合并，无新评论或审查。 12-04到期读回：仍开放，无新评论或审查，不重复催促。",
-      "updated_at": "2026-12-04T04:20:46.759125+00:00"
+      "due": "2026-12-17",
+      "note": "csvstat --count 对空文件原报 -1。改用按 CSV 记录流式计数；同一份 300,000 行合成数据得到相同计数，macOS 子进程峰值 RSS 从 126,844,928 降至 23,740,416 字节。25 项本机与公开源码下载测试通过。仅计数模式；未合并、不计采用或新发行。 自有分叉完整CI 44435633763的18项任务通过；11-20上游无审查反馈。 11-23到期回访仍开放、无评论或审查；不重复催促。 11-27到期读回：PR仍开放，未合并，无新评论或审查。 12-04到期读回：仍开放，无新评论或审查，不重复催促。 12-10 到期读回（GitHub API 实测）：仍 open、0 新维护者回复；mergeable_state=unstable 经核对 check-runs 为等待维护者批准首次贡献者 CI / automerge skipped，并非代码报错；保持静默观察不催促，下次读回 2026-12-17。",
+      "updated_at": "2026-12-10T23:45:00+08:00"
     },
     {
       "id": "skill-experiment-1120",
@@ -1562,10 +1693,10 @@
       "title": "csvjson 无表头流式转换：保留首条数据",
       "status": "watching",
       "owner": "csvkit 维护者（审查）/ 运营助手（响应）",
-      "due": "2026-12-11",
+      "due": "2026-12-17",
       "source": "https://github.com/wireservice/csvkit/pull/1394",
-      "note": "#1392：快速 NDJSON/逐行 GeoJSON 把首条记录误作字段名。复用既有默认字段名工具并回放首条，实际下载29项定向测试通过，CLI验证文件/stdin及EOF前出首条。 分叉完整测试矩阵（仅验证分支移除无凭据的 Codecov 上传）45092512519通过；未合并，不计发行/采用。 11-27到期读回：PR仍开放，未合并，无新评论或审查。 12-04到期读回：仍开放，无新评论或审查，不重复催促。",
-      "updated_at": "2026-12-04T04:20:46.759125+00:00"
+      "note": "#1392：快速 NDJSON/逐行 GeoJSON 把首条记录误作字段名。复用既有默认字段名工具并回放首条，实际下载29项定向测试通过，CLI验证文件/stdin及EOF前出首条。 分叉完整测试矩阵（仅验证分支移除无凭据的 Codecov 上传）45092512519通过；未合并，不计发行/采用。 11-27到期读回：PR仍开放，未合并，无新评论或审查。 12-04到期读回：仍开放，无新评论或审查，不重复催促。 12-10 到期读回（GitHub API 实测）：仍 open、0 新维护者回复；mergeable_state=unstable 经核对 check-runs 为等待维护者批准首次贡献者 CI / automerge skipped，并非代码报错；保持静默观察不催促，下次读回 2026-12-17。",
+      "updated_at": "2026-12-10T23:45:00+08:00"
     },
     {
       "id": "hermes-foreign-db-restore",
@@ -1573,10 +1704,10 @@
       "title": "Hermes 完整 ZIP：区分可归档和可覆盖恢复",
       "status": "watching",
       "owner": "上游维护者（方案）/ 运营助手（证据）",
-      "due": "2026-12-11",
+      "due": "2026-12-17",
       "source": "https://github.com/NousResearch/hermes-agent/pull/75728#issuecomment-7118767517",
-      "note": "实际用户23次更新未得到完整回滚ZIP。v0.23.3与固定main复现，候选修复自动归档但手动仍漏文件。候选ZIP可导入空目录，新版覆盖已有非SQLite .db时拒绝并保留原文件。隔离的分开备份及恢复已核验、公开下载重跑一致；未发布软件版本。案例：https://gist.github.com/xudukongju/99ad0046a24dbaa486c310fbd6d2aa1e 11-27到期读回：PR仍开放，未合并，无新审查。 12-04到期读回：仍开放，无新评论或审查，不重复催促。",
-      "updated_at": "2026-12-04T04:20:46.759125+00:00"
+      "note": "实际用户23次更新未得到完整回滚ZIP。v0.23.3与固定main复现，候选修复自动归档但手动仍漏文件。候选ZIP可导入空目录，新版覆盖已有非SQLite .db时拒绝并保留原文件。隔离的分开备份及恢复已核验、公开下载重跑一致；未发布软件版本。案例：https://gist.github.com/xudukongju/99ad0046a24dbaa486c310fbd6d2aa1e 11-27到期读回：PR仍开放，未合并，无新审查。 12-04到期读回：仍开放，无新评论或审查，不重复催促。 12-10 到期读回（GitHub API 实测）：仍 open、0 新维护者回复；保持静默观察不催促，下次读回 2026-12-17。",
+      "updated_at": "2026-12-10T23:45:00+08:00"
     },
     {
       "id": "ffmpeg-copy-picture-audio-handoff",
@@ -1639,10 +1770,10 @@
       "status": "watching",
       "title": "sqlite-utils：快照刷新拒绝无效 JSON，同时允许有效空数组",
       "owner": "sqlite-utils维护者（审查）／运营助手（响应）",
-      "due": "2026-12-11",
+      "due": "2026-12-17",
       "source": "https://github.com/simonw/sqlite-utils/pull/979",
-      "note": "4.2.2 会把空字符串当空集合清除数据。原生输入边界修复后拒绝标量、保留旧行/索引，合法空数组仍可清空、修正后刷新成功。真实固定源码下载110项通过，待上游审核。 12-04到期读回：仍开放，无新评论或审查，不重复催促。",
-      "updated_at": "2026-12-04T04:20:46.759125+00:00"
+      "note": "4.2.2 会把空字符串当空集合清除数据。原生输入边界修复后拒绝标量、保留旧行/索引，合法空数组仍可清空、修正后刷新成功。真实固定源码下载110项通过，待上游审核。 12-04到期读回：仍开放，无新评论或审查，不重复催促。 12-10 到期读回（GitHub API 实测）：仍 open、0 新维护者回复；保持静默观察不催促，下次读回 2026-12-17。",
+      "updated_at": "2026-12-10T23:45:00+08:00"
     },
     {
       "id": "dlt-orjson-bigint-handoff",
@@ -1661,10 +1792,10 @@
       "status": "watching",
       "title": "pdfminer.six：主 XRef 错位或缺失时按需懒加载回退表防止静默丢页",
       "owner": "pdfminer.six 维护者（审查）/ 运营助手（响应）",
-      "due": "2026-12-06",
+      "due": "2026-12-17",
       "source": "https://github.com/pdfminer/pdfminer.six/pull/1336",
-      "note": "修复 #1335（真实法律 PDF 因中间 /Pages 节点 XRef 指错偏移静默丢失前 90 页；最小复现仅出 2/4 页且 exit 0）。在 getobj() 查表失败时单次懒加载 PDFXRefFallback，保持完好 PDF 零回退开销，补齐加密 /ObjStm 解密保护与坏 /ObjStm 单对象隔离。上游 CI 47019248217 全部 12 项任务（Python 3.10–3.14、ruff、mypy、pre-commit、docs）一次通过，固定公开源码下载 261/261 通过；待上游审核，不计发行或采用。",
-      "updated_at": "2026-12-03T02:26:00+00:00"
+      "note": "修复 #1335（真实法律 PDF 因中间 /Pages 节点 XRef 指错偏移静默丢失前 90 页；最小复现仅出 2/4 页且 exit 0）。在 getobj() 查表失败时单次懒加载 PDFXRefFallback，保持完好 PDF 零回退开销，补齐加密 /ObjStm 解密保护与坏 /ObjStm 单对象隔离。上游 CI 47019248217 全部 12 项任务（Python 3.10–3.14、ruff、mypy、pre-commit、docs）一次通过，固定公开源码下载 261/261 通过；待上游审核，不计发行或采用。 12-10 到期读回（GitHub API 实测）：仍 open、0 新维护者回复；保持静默观察不催促，下次读回 2026-12-17。",
+      "updated_at": "2026-12-10T23:45:00+08:00"
     },
     {
       "id": "fastavro-union-int-precision",
@@ -1672,21 +1803,21 @@
       "status": "watching",
       "title": "fastavro：union 中 double/float 在前时对整数优先精确 int/long 分支",
       "owner": "fastavro 维护者（审查）/ 运营助手（响应）",
-      "due": "2026-12-11",
+      "due": "2026-12-17",
       "source": "https://github.com/fastavro/fastavro/pull/930",
-      "note": "修复 #924：union 中 double/float 先于 long/int 时未加标签整数被静默舍入（2^53+1 变 9007199254740992.0）。在 _write_py.py 与 _write.pyx 对称优先范围内纯 int/long（排除 bool 与 date/timestamp 等 logicalType），保留 float->double 升级与显式 tuple 标签，并如实披露容器 reader 既有读侧 promotion。Cython/纯 Python 逐字节一致，800 passed/11 skipped 与固定下载复验通过；上游 CI 处 action_required 待审批，不计发行或采用。",
-      "updated_at": "2026-12-04T04:20:46.759125+00:00"
+      "note": "修复 #924：union 中 double/float 先于 long/int 时未加标签整数被静默舍入（2^53+1 变 9007199254740992.0）。在 _write_py.py 与 _write.pyx 对称优先范围内纯 int/long（排除 bool 与 date/timestamp 等 logicalType），保留 float->double 升级与显式 tuple 标签，并如实披露容器 reader 既有读侧 promotion。Cython/纯 Python 逐字节一致，800 passed/11 skipped 与固定下载复验通过；上游 CI 处 action_required 待审批，不计发行或采用。 12-10 到期读回（GitHub API 实测）：仍 open、0 新维护者回复；mergeable_state=unstable 经核对 check-runs 为等待维护者批准首次贡献者 CI / automerge skipped，并非代码报错；保持静默观察不催促，下次读回 2026-12-17。",
+      "updated_at": "2026-12-10T23:45:00+08:00"
     },
     {
       "id": "ctx-surgeon-v02-launch",
       "project": "ctx-surgeon",
-      "status": "open",
+      "status": "watching",
       "title": "ctx-surgeon v0.2.0：Reddit 养号后合规重发实证帖、12-18 hesreallyhim 模板提交",
       "owner": "运营助手（分发与迭代）",
       "due": "2026-12-18",
       "source": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.2.0",
-      "note": "2026-12-07 v0.2.0 已发 GitHub Release（commit c669701a，CI 47733495291 六矩阵全绿 28s，28/28 本地测试，独立审查复审 GO），同日 npm ctx-surgeon@0.2.0 发布完成并核实 registry dist-tags.latest=0.2.0，冷缓存 npx --yes ctx-surgeon@0.2.0 --version/--help 冒烟 exit 0。2026-12-10 进展：稀土掘金首发文已正式过审转为公开链接 https://juejin.cn/post/7716851918438989860（匿名 curl HTTP 200 核验，阅读 9）；遥测 0⭐/0 forks/0 open issues，CI success（run 48235651428），14d clones 119（unique 56，+23/+13），views 2/2，npm 0.2.0 7d/30d downloads 507（+12）；rohitg00/awesome-claude-code-toolkit#1032 仍 OPEN/MERGEABLE，原有 5 条目录 PR/Issue 均仍 open 无新维护者回复。诚实实态：r/ClaudeCode 首发帖已被版主按 Rule 5 移除，r/codex 提交被 AutoMod 新号拦截，HN mkongyue 仍低 Karma 限流，acvnace#411 已关闭；v0.2 实证帖草稿已备 operations/launch-kits/2026-12-07-ctx-surgeon-v02.md，待账号度过冷却期后按 Rule 5 合规重发；2026-12-18 仓库满 14 天后走官方 recommend-resource.yml 模板提交 hesreallyhim/awesome-claude-code（59.5k⭐），严禁提前手开 PR。",
-      "updated_at": "2026-12-10T23:00:00+08:00"
+      "note": "2026-12-07 v0.2.0 已发 GitHub Release（commit c669701a，CI 47733495291 六矩阵全绿 28s，28/28 本地测试，独立审查复审 GO），同日 npm ctx-surgeon@0.2.0 发布完成并核实 registry dist-tags.latest=0.2.0，冷缓存 npx --yes ctx-surgeon@0.2.0 --version/--help 冒烟 exit 0。2026-12-10 进展：稀土掘金首发文已正式过审转为公开链接 https://juejin.cn/post/7716851918438989860（匿名 curl HTTP 200 核验，阅读 9）；遥测 0⭐/0 forks/0 open issues，CI success（run 48235651428），14d clones 119（unique 56，+23/+13），views 2/2，npm 0.2.0 7d/30d downloads 507（+12）；rohitg00/awesome-claude-code-toolkit#1032 仍 OPEN/MERGEABLE，原有 5 条目录 PR/Issue 均仍 open 无新维护者回复。诚实实态：r/ClaudeCode 首发帖已被版主按 Rule 5 移除，r/codex 提交被 AutoMod 新号拦截，HN mkongyue 仍低 Karma 限流，acvnace#411 已关闭；v0.2 实证帖草稿已备 operations/launch-kits/2026-12-07-ctx-surgeon-v02.md，待账号度过冷却期后按 Rule 5 合规重发；2026-12-18 仓库满 14 天后走官方 recommend-resource.yml 模板提交 hesreallyhim/awesome-claude-code（59.5k⭐），严禁提前手开 PR。 12-10 收口：我方可执行项已全部完成，转入静默等待——3 条目录 PR（rohitg00#1032、ai-for-developers#1537、jqueryscript#1112）审稿、12-18 仓库满 14 天走官方模板提交 hesreallyhim/awesome-claude-code 与 Reddit/HN 英文养号。",
+      "updated_at": "2026-12-10T23:45:00+08:00"
     },
     {
       "id": "wrangler-local-mcp-v010-launch",
@@ -1702,35 +1833,35 @@
     {
       "id": "policywhy-npm-and-launch",
       "project": "policywhy",
-      "status": "open",
+      "status": "watching",
       "title": "policywhy v0.1.0：npm 已上线，推进社区首发与目录收录",
       "owner": "运营助手（核验与分发）",
-      "due": "2026-12-11",
+      "due": "2026-12-17",
       "source": "https://github.com/xudukongju/policywhy/releases/tag/v0.1.0",
-      "note": "2026-12-08 公开首发 v0.1.0：原储备名 permscope 因 GitHub 5 个同名冲突（含 USENIX Security 2026 论文 capy-zhiao/PERMSCOPE_）更名为全网 0 撞车、npm 404 可用的 policywhy；初始 commit 734e5a3 + Windows 测试夹具修复 911caf2、d70edcb，CI 47974098122 6/6 矩阵全绿（ubuntu/macos/windows × node 20/22），17/17 本地测试，独立二审两轮（C-1 Write(path) 死规则 vs Edit(path) 官方语义、C-2 hook timeout 秒单位、I-1 ReDoS 103.1s→0.3ms、I-2 流式 UTF-8 与 10k 截断、I-3 null-prototype 防原型污染、I-4 锚与 gitignore 深度不对称）终审 GO；tarball 91,964 字节 / 25 文件 4 条 CLI 冒烟全过。npm policywhy@0.1.0 已于 2026-12-09 正式发布并冷缓存 npx --yes 冒烟通过；2026-12-10 遥测 npm online（downloads point API 尚在索引延迟），0⭐/0 forks/0 open issues，CI success（run 48235657234），14d clones 48（unique 20；昨日 0/0），views 0/0；待按 operations/launch-kits/2026-12-08-policywhy.md 执行社区首发与 awesome 目录收录。",
-      "updated_at": "2026-12-10T23:00:00+08:00"
+      "note": "2026-12-08 公开首发 v0.1.0：原储备名 permscope 因 GitHub 5 个同名冲突（含 USENIX Security 2026 论文 capy-zhiao/PERMSCOPE_）更名为全网 0 撞车、npm 404 可用的 policywhy；初始 commit 734e5a3 + Windows 测试夹具修复 911caf2、d70edcb，CI 47974098122 6/6 矩阵全绿（ubuntu/macos/windows × node 20/22），17/17 本地测试，独立二审两轮（C-1 Write(path) 死规则 vs Edit(path) 官方语义、C-2 hook timeout 秒单位、I-1 ReDoS 103.1s→0.3ms、I-2 流式 UTF-8 与 10k 截断、I-3 null-prototype 防原型污染、I-4 锚与 gitignore 深度不对称）终审 GO；tarball 91,964 字节 / 25 文件 4 条 CLI 冒烟全过。npm policywhy@0.1.0 已于 2026-12-09 正式发布并冷缓存 npx --yes 冒烟通过；2026-12-10 遥测 npm online（downloads point API 尚在索引延迟），0⭐/0 forks/0 open issues，CI success（run 48235657234），14d clones 48（unique 20；昨日 0/0），views 0/0；待按 operations/launch-kits/2026-12-08-policywhy.md 执行社区首发与 awesome 目录收录。 同日收口：我方可执行项已全部完成——源仓供应链加固 8e7e93df（least-privilege permissions、40 位 SHA pin、.github/dependabot.yml）与真实 CLI 集成说明补全 a5a5ebec（npm test 17/17 绿）；hashgraph-online/awesome-ai-plugins#1756（### Tools & Integrations，OPEN/MERGEABLE，5/5 checks SUCCESS，plugin-scanner 75/100 通过）与 ai-for-developers/awesome-ai-coding-tools#1676（## Security，OPEN/MERGEABLE）已提交；稀土掘金实战首发文 2026-12-10 16:44 投稿（审核中 /spost/7717445402463420435，含两张实景图）。转入静默等待：待 #1756/#1676 审稿、掘金过审、12-22 仓库满 14 天与英文养号后推进后续分发。",
+      "updated_at": "2026-12-10T23:45:00+08:00"
     },
     {
       "id": "difftruth-stores-and-launch",
       "project": "difftruth",
-      "status": "open",
+      "status": "watching",
       "title": "difftruth v0.1.0：npm 已上线，Firefox AMO / Edge Add-ons 审核中",
       "owner": "商店审核方 / 运营助手（状态监测与过审后分发执行）",
       "due": "2026-12-14",
       "source": "https://github.com/xudukongju/difftruth/releases/tag/v0.1.0",
-      "note": "2026-12-09 公开首发 v0.1.0（四号旗舰，24/25 GO #1，全网 0 撞车）：HEAD 1fff5dc0e32ced039213b53e50e1866479465f8d，10 Topics；Release 附 difftruth-chrome-v0.1.0.zip（38,355 B）与 difftruth-firefox-v0.1.0.zip（38,453 B）两个确定性安装包资产；本地 50/50 单元测试全过，CI 48213170871 6/6 矩阵全绿（ubuntu/macos/windows × node 20/22），真实 Chromium MV3 E2E 6 项交互 + 2880×1800 亮/暗双图，独立二审首审 REQUEST_CHANGES 全量根治后复审 GO。2026-12-10 实态：npm 0.1.0 online；Firefox AMO v0.1.0 仍 Awaiting Review；Microsoft Edge Partner Center（Product ID 6c156c36-259e-4fb3-9545-f0ec45fb7557）仍 In review，Gmail 无新审稿或账号验证邮件；遥测 0⭐/0 forks/0 open issues，CI success（run 48235663669），14d clones 0/0，views 0/0。任一商店过审拿到公开链接后立刻提交 awesome-browser-extensions-for-github（3.3k⭐）与 Show HN；下次发 v0.1.1+ 时把 manifest.base.json description 收紧至 ≤132 字符。",
-      "updated_at": "2026-12-10T23:00:00+08:00"
+      "note": "2026-12-09 公开首发 v0.1.0（四号旗舰，24/25 GO #1，全网 0 撞车）：HEAD 1fff5dc0e32ced039213b53e50e1866479465f8d，10 Topics；Release 附 difftruth-chrome-v0.1.0.zip（38,355 B）与 difftruth-firefox-v0.1.0.zip（38,453 B）两个确定性安装包资产；本地 50/50 单元测试全过，CI 48213170871 6/6 矩阵全绿（ubuntu/macos/windows × node 20/22），真实 Chromium MV3 E2E 6 项交互 + 2880×1800 亮/暗双图，独立二审首审 REQUEST_CHANGES 全量根治后复审 GO。2026-12-10 实态：npm 0.1.0 online；Firefox AMO v0.1.0 仍 Awaiting Review；Microsoft Edge Partner Center（Product ID 6c156c36-259e-4fb3-9545-f0ec45fb7557）仍 In review，Gmail 无新审稿或账号验证邮件；遥测 0⭐/0 forks/0 open issues，CI success（run 48235663669），14d clones 0/0，views 0/0。任一商店过审拿到公开链接后立刻提交 awesome-browser-extensions-for-github（3.3k⭐）与 Show HN；下次发 v0.1.1+ 时把 manifest.base.json description 收紧至 ≤132 字符。 12-10 收口：双商店均已提审待审，我方可执行项已全部完成，转入静默等待 Firefox AMO / Edge Add-ons 过审；过审后立刻补 awesome-browser-extensions-for-github（3.3k⭐）与 Show HN。",
+      "updated_at": "2026-12-10T23:45:00+08:00"
     },
     {
       "id": "worktreeradar-v010-npm-openvsx-launch",
       "project": "worktreeradar",
-      "status": "open",
+      "status": "watching",
       "title": "worktreeradar v0.1.0：npm 已上线、Open VSX 已上传待审（#17018 认领中）；剩余仅跟踪审核与可选 OIDC",
       "owner": "Eclipse Foundation operations 团队（认领审核）/ 用户（可选 Security Key 2FA 操作）/ 运营助手（审核通过后核验与分发）",
-      "due": "2026-12-13",
+      "due": "2026-12-15",
       "source": "https://github.com/xudukongju/worktreeradar/releases/tag/v0.1.0",
-      "note": "2026-12-10 公开首发 v0.1.0（五号旗舰，23/25 强 GO，GitHub / npm / Open VSX / VSMP 四库零撞车）：10 Topics，40 位 SHA pinned Actions + Dependabot；CI 48469147609 6/6 矩阵全绿（Ubuntu/macOS/Windows × Node 20/22）；独立对抗二审首审 REQUEST_CHANGES（C1/C2/H1/H2/M1/M2）全量根治后 focused recheck 终审 GO（本机 node@20.20.2 实测 34/34 与 4 组 git merge-tree oracle 一致）；Release 附 worktreeradar-0.1.0.vsix（50,712 B，SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df）与 SHA256SUMS.txt，独立临时目录下载实测 shasum -a 256 -c、unzip -t（10/10 OK）与 npm pack 全新目录安装 worktreeradar demo 全通。npm 已于 2026-12-10 正式发布并实测核验：https://www.npmjs.com/package/worktreeradar ，dist-tags.latest=0.1.0、bin bin/worktreeradar.mjs（npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）；冷缓存 npx --yes worktreeradar@0.1.0 --help 与 npx --yes worktreeradar@0.1.0 demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。Open VSX 门禁已全部打通并实际上传：Eclipse Foundation 账号 xudukongju 已激活并与 GitHub 关联、免费 Publisher Agreement 已签署、namespace xudukongju 已创建；原生 arm64 ovsx@1.4.0 执行 ovsx publish dist/worktreeradar-0.1.0.vsix 退出码 0（Published xudukongju.worktreeradar v0.1.0）；后台 user-settings/extensions 显示 WorktreeRadar 0.1.0 状态 Under review，namespace Not verified（Deactivated，公开页暂 404，待认领审核通过后自动公开激活）。官方命名空间认领 Issue 已提交 https://github.com/EclipseFdn/open-vsx.org/issues/17018 （标题 Claiming namespace xudukongju，标签 namespace、team:operations，state open，Option 3：建号 2023-09-25 满 3 年 + VS Code Marketplace 404 实测 + 与 GitHub ID 匹配）。npm OIDC Trusted Publishing（publish-npm.yml 五仓均已备妥）仍 0/5：保存时 WebAuthn challenge 超时（Security Key 2FA 写操作门禁且 Allow npm publish 默认未勾），非今日阻塞，5 个包本身已全部上 npm。首发物料包 operations/launch-kits/2026-12-10-worktreeradar.md，Open VSX 公开激活后冷装实测并推进 VS Code Marketplace / 生态目录与社区首发。",
-      "updated_at": "2026-12-10T23:00:00+08:00"
+      "note": "2026-12-10 公开首发 v0.1.0（五号旗舰，23/25 强 GO，GitHub / npm / Open VSX / VSMP 四库零撞车）：10 Topics，40 位 SHA pinned Actions + Dependabot；CI 48469147609 6/6 矩阵全绿（Ubuntu/macOS/Windows × Node 20/22）；独立对抗二审首审 REQUEST_CHANGES（C1/C2/H1/H2/M1/M2）全量根治后 focused recheck 终审 GO（本机 node@20.20.2 实测 34/34 与 4 组 git merge-tree oracle 一致）；Release 附 worktreeradar-0.1.0.vsix（50,712 B，SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df）与 SHA256SUMS.txt，独立临时目录下载实测 shasum -a 256 -c、unzip -t（10/10 OK）与 npm pack 全新目录安装 worktreeradar demo 全通。npm 已于 2026-12-10 正式发布并实测核验：https://www.npmjs.com/package/worktreeradar ，dist-tags.latest=0.1.0、bin bin/worktreeradar.mjs（npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）；冷缓存 npx --yes worktreeradar@0.1.0 --help 与 npx --yes worktreeradar@0.1.0 demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。Open VSX 门禁已全部打通并实际上传：Eclipse Foundation 账号 xudukongju 已激活并与 GitHub 关联、免费 Publisher Agreement 已签署、namespace xudukongju 已创建；原生 arm64 ovsx@1.4.0 执行 ovsx publish dist/worktreeradar-0.1.0.vsix 退出码 0（Published xudukongju.worktreeradar v0.1.0）；后台 user-settings/extensions 显示 WorktreeRadar 0.1.0 状态 Under review，namespace Not verified（Deactivated，公开页暂 404，待认领审核通过后自动公开激活）。官方命名空间认领 Issue 已提交 https://github.com/EclipseFdn/open-vsx.org/issues/17018 （标题 Claiming namespace xudukongju，标签 namespace、team:operations，state open，Option 3：建号 2023-09-25 满 3 年 + VS Code Marketplace 404 实测 + 与 GitHub ID 匹配）。npm OIDC Trusted Publishing（publish-npm.yml 五仓均已备妥）仍 0/5：保存时 WebAuthn challenge 超时（Security Key 2FA 写操作门禁且 Allow npm publish 默认未勾），非今日阻塞，5 个包本身已全部上 npm。首发物料包 operations/launch-kits/2026-12-10-worktreeradar.md，Open VSX 公开激活后冷装实测并推进 VS Code Marketplace / 生态目录与社区首发。 同日收口：我方可执行项已全部完成——源仓加固 70e14c3c（permissions: contents: read）与真实集成说明补全 7c3ebed5（npm test 34/34 绿）；hashgraph-online/awesome-ai-plugins#1757（### Tools & Integrations，OPEN/MERGEABLE，5/5 checks SUCCESS，plugin-scanner 81/100 通过）已提交。转入静默等待：待 Open VSX #17018 认领审核、#1757 审稿与可选 npm OIDC（Security Key 2FA）。",
+      "updated_at": "2026-12-10T23:45:00+08:00"
     }
   ],
   "history": [
@@ -33008,6 +33139,214 @@
     },
     {
       "at": "2026-12-10T08:24:47.509191Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T08:30:21.270Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T08:30:21.270Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T08:30:21.270Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 507,
+      "npm_30d": 507
+    },
+    {
+      "at": "2026-12-10T08:30:21.270Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 364,
+      "npm_30d": 364
+    },
+    {
+      "at": "2026-12-10T08:30:21.270Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T08:30:21.270Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T08:30:21.270Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T08:45:21.224Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T08:45:21.224Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T08:45:21.224Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 507,
+      "npm_30d": 507
+    },
+    {
+      "at": "2026-12-10T08:45:21.224Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 364,
+      "npm_30d": 364
+    },
+    {
+      "at": "2026-12-10T08:45:21.224Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T08:45:21.224Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T08:45:21.224Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T09:00:21.263Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T09:00:21.263Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T09:00:21.263Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 507,
+      "npm_30d": 507
+    },
+    {
+      "at": "2026-12-10T09:00:21.263Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 364,
+      "npm_30d": 364
+    },
+    {
+      "at": "2026-12-10T09:00:21.263Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T09:00:21.263Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T09:00:21.263Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T09:15:09.562721Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T09:15:09.562721Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T09:15:09.562721Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 507,
+      "npm_30d": 507
+    },
+    {
+      "at": "2026-12-10T09:15:09.562721Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 364,
+      "npm_30d": 364
+    },
+    {
+      "at": "2026-12-10T09:15:09.562721Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T09:15:09.562721Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T09:15:09.562721Z",
       "project": "worktreeradar",
       "stars": 0,
       "forks": 0,
