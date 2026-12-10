@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {states,total,downloads,sources,projectNpm,npmSummary,projectDistributions,distributionSummary,freshness,formatAge,slimSnapshotForCache,nextPollDelay,feedback,safeUrl,escapeHtml,validate} from '../dist/model.js';
+import fs from 'node:fs';
+import {states,total,downloads,sources,projectNpm,npmSummary,projectDistributions,distributionSummary,chartScale,freshness,formatAge,slimSnapshotForCache,nextPollDelay,feedback,safeUrl,escapeHtml,validate} from '../dist/model.js';
 const p={metrics:{ok:true,value:{stargazers_count:0}},releases:{ok:true,value:[]},issues:{ok:true,value:[]},promotions:[]};
 test('zero is data; absent metrics are unknown',()=>{assert.equal(total([p],'stargazers_count'),0);assert.equal(total([p,{}],'stargazers_count'),null);assert.equal(downloads(p),0);assert.equal(downloads({}),null)});
 test('stale and partial failures remain visible',()=>{let d={generated_at:'2026-01-01T00:00:00Z',projects:[p]};assert.equal(freshness(d,Date.parse('2026-01-01T00:46:00Z')).stale,true);assert.equal(freshness(d,Date.parse('2026-01-01T00:30:00Z')).stale,false);d.projects=[{...p,issues:{ok:false,value:[]}}];assert.equal(freshness(d).failed.length,1)});
@@ -67,4 +68,26 @@ test('npmSummary and distribution helpers preserve unknown vs zero and merge liv
   assert.equal(npmSummary([p1,broken]).downloads7d,null);
   assert.equal(freshness({generated_at:'2026-12-09T04:00:00Z',projects:[broken]},Date.parse('2026-12-09T04:05:00Z')).failed.length,1);
   assert.equal(projectNpm(p2).published,false);
+});
+test('chartScale never produces duplicate Y-axis ticks across zero, small, and large series',()=>{
+  assert.deepEqual(chartScale([]),{minVal:0,mid:1,maxVal:2});
+  assert.deepEqual(chartScale([0,0]),{minVal:0,mid:1,maxVal:2});
+  assert.deepEqual(chartScale([0,1]),{minVal:0,mid:1,maxVal:2});
+  assert.deepEqual(chartScale([1,2]),{minVal:0,mid:1,maxVal:2});
+  assert.deepEqual(chartScale([0,3]),{minVal:0,mid:2,maxVal:3});
+  assert.deepEqual(chartScale([0,4]),{minVal:0,mid:2,maxVal:4});
+  assert.deepEqual(chartScale([100,507]),{minVal:0,mid:254,maxVal:507});
+  for(const peak of [0,1,2,3,4,5,9,10,99,100,1000]){
+    const {minVal,mid,maxVal}=chartScale([0,peak]);
+    assert.equal(minVal,0);
+    assert.ok(maxVal>=2,`maxVal must be >= 2 for peak=${peak}`);
+    assert.ok(mid>minVal&&mid<maxVal,`ticks must be strictly distinct for peak=${peak}: 0 < ${mid} < ${maxVal}`);
+  }
+});
+test('dist/app.js uses chartScale and unambiguous distribution PR card copy',()=>{
+  const appSrc=fs.readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
+  assert.ok(appSrc.includes('chartScale('),'dist/app.js must compute Y-axis via chartScale');
+  assert.ok(!appSrc.includes('Math.max(1,'),'dist/app.js must not clamp chart maxVal to 1');
+  assert.ok(appSrc.includes('上游已合入 / 已提交待审'),'PR metric card subtitle must be unambiguous');
+  assert.ok(!appSrc.includes('已合入 / 待审中'),'ambiguous PR card subtitle must be removed');
 });

@@ -190,10 +190,25 @@
           "url": "https://www.npmjs.com/package/policywhy",
           "channel": "npm registry (policywhy@0.1.0, npx policywhy)",
           "status": "published_verified"
+        },
+        {
+          "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1756",
+          "channel": "hashgraph-online/awesome-ai-plugins PR #1756（### Tools & Integrations，上游 plugin-scanner 75/100 通过，5/5 checks SUCCESS）",
+          "status": "submitted_pending_review"
+        },
+        {
+          "url": "https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1676",
+          "channel": "ai-for-developers/awesome-ai-coding-tools PR #1676（## Security）",
+          "status": "submitted_pending_review"
+        },
+        {
+          "url": "https://juejin.cn/spost/7717445402463420435",
+          "channel": "稀土掘金（policywhy 实战首发文，2026-12-10 16:44 提交，当前审核中，含 preview-light.png / preview-why.png 两张实景图；过审后正式链接 https://juejin.cn/post/7717445402463420435）",
+          "status": "submitted_pending_review"
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-09 实态：policywhy@0.1.0 已正式发布 npm（https://www.npmjs.com/package/policywhy），冷缓存 npx --yes policywhy@0.1.0 --help 实测通过；已同步推送 .github/workflows/publish-npm.yml（commit 91f4390）备妥 npm OIDC Trusted Publishing。分发物料 launch kit 在 operations/launch-kits/2026-12-08-policywhy.md，待后续跟进社区首发与目录收录。"
+      "follow_up": "2026-12-10 实态：npm policywhy@0.1.0 online（downloads point API 尚在索引延迟），0⭐/0 forks/0 open issues，CI success（run 48235657234），14d clones 48（unique 20；昨日 0/0），views 0/0。同日完成源仓供应链加固 8e7e93dfa61244d0c03d9ee3891c7d52bf821e80（least-privilege permissions、40 位 SHA pin、.github/dependabot.yml）与真实 CLI 集成说明补全 a5a5ebec9c4b56cd62f231dc9f1e014e0b1387fe（npm test 17/17 绿）。分发新增：hashgraph-online/awesome-ai-plugins PR #1756（### Tools & Integrations，OPEN/MERGEABLE，5/5 checks SUCCESS，上游 plugin-scanner 75/100 通过）、ai-for-developers/awesome-ai-coding-tools PR #1676（## Security，OPEN/MERGEABLE）与稀土掘金实战首发文 https://juejin.cn/spost/7717445402463420435 （2026-12-10 16:44 提交，当前审核中）。待 #1756/#1676 审稿、掘金过审、12-22 仓库满 14 天与英文养号后推进 hesreallyhim/awesome-claude-code 等后续分发。"
     },
     {
       "date": "2026-12-09",
@@ -259,10 +274,15 @@
           "url": "https://github.com/EclipseFdn/open-vsx.org/issues/17018",
           "channel": "Open VSX Registry（xudukongju.worktreeradar v0.1.0 已 ovsx publish 上传，后台 Under review；命名空间认领 Issue EclipseFdn/open-vsx.org#17018 open，公开页暂 404）",
           "status": "submitted_under_review"
+        },
+        {
+          "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1757",
+          "channel": "hashgraph-online/awesome-ai-plugins PR #1757（### Tools & Integrations，上游 plugin-scanner 81/100 通过，5/5 checks SUCCESS）",
+          "status": "submitted_pending_review"
         }
       ],
       "external_adoption": null,
-      "follow_up": "npm 已于 2026-12-10 正式发布并冷缓存实测核验：https://www.npmjs.com/package/worktreeradar ，dist-tags.latest=0.1.0、bin bin/worktreeradar.mjs（npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）；npx --yes worktreeradar@0.1.0 --help 与 npx --yes worktreeradar@0.1.0 demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。Open VSX 真人门禁已全部打通并实际上传：Eclipse Foundation 账号 xudukongju 已激活并与 GitHub 关联、免费 Publisher Agreement 已签署、namespace xudukongju 已创建，原生 arm64 ovsx@1.4.0 执行 ovsx publish dist/worktreeradar-0.1.0.vsix 退出码 0（Published xudukongju.worktreeradar v0.1.0）；当前后台 user-settings/extensions 显示 WorktreeRadar 0.1.0 状态 Under review，xudukongju 命名空间 Not verified（Deactivated，公开页暂 404）。官方命名空间认领 Issue 已提交 https://github.com/EclipseFdn/open-vsx.org/issues/17018 （标题 Claiming namespace xudukongju，标签 namespace、team:operations，state open，Option 3：建号 2023-09-25 满 3 年 + VS Code Marketplace 404 实测 + 与 GitHub ID 匹配），审核通过后自动公开激活。剩余可选加固：npm OIDC Trusted Publishing（publish-npm.yml 五仓均已备妥）仍 0/5，保存时 WebAuthn challenge 超时（Security Key 2FA 写操作门禁且 Allow npm publish 默认未勾），非今日阻塞，5 个包本身已全部上 npm。审核通过后按 operations/launch-kits/2026-12-10-worktreeradar.md 推进 VS Code Marketplace / 生态目录与社区首发。"
+      "follow_up": "npm 已于 2026-12-10 正式发布并冷缓存实测核验：https://www.npmjs.com/package/worktreeradar ，dist-tags.latest=0.1.0、bin bin/worktreeradar.mjs（npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）；npx --yes worktreeradar@0.1.0 --help 与 npx --yes worktreeradar@0.1.0 demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。Open VSX 真人门禁已全部打通并实际上传：Eclipse Foundation 账号 xudukongju 已激活并与 GitHub 关联、免费 Publisher Agreement 已签署、namespace xudukongju 已创建，原生 arm64 ovsx@1.4.0 执行 ovsx publish dist/worktreeradar-0.1.0.vsix 退出码 0（Published xudukongju.worktreeradar v0.1.0）；当前后台 user-settings/extensions 显示 WorktreeRadar 0.1.0 状态 Under review，xudukongju 命名空间 Not verified（Deactivated，公开页暂 404）。官方命名空间认领 Issue 已提交 https://github.com/EclipseFdn/open-vsx.org/issues/17018 （标题 Claiming namespace xudukongju，标签 namespace、team:operations，state open，Option 3：建号 2023-09-25 满 3 年 + VS Code Marketplace 404 实测 + 与 GitHub ID 匹配），审核通过后自动公开激活。剩余可选加固：npm OIDC Trusted Publishing（publish-npm.yml 五仓均已备妥）仍 0/5，保存时 WebAuthn challenge 超时（Security Key 2FA 写操作门禁且 Allow npm publish 默认未勾），非今日阻塞，5 个包本身已全部上 npm。同日完成源仓加固 70e14c3c78f795f6944f8410fc9dd866bf7c709a（permissions: contents: read）与真实集成说明补全 7c3ebed51b4cb9eb259826c39daee7110f73de30（npm test 34/34 绿），并新增高星生态目录 PR https://github.com/hashgraph-online/awesome-ai-plugins/pull/1757 （### Tools & Integrations，OPEN/MERGEABLE，5/5 checks SUCCESS，上游 plugin-scanner 81/100 通过）。审核通过后按 operations/launch-kits/2026-12-10-worktreeradar.md 推进 VS Code Marketplace / 生态目录与社区首发。"
     }
   ]
 }

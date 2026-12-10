@@ -1,6 +1,6 @@
 import {
   states,distributionStates,distributionKinds,sources,feedback,total,downloads,
-  projectNpm,npmSummary,projectDistributions,distributionSummary,
+  projectNpm,npmSummary,projectDistributions,distributionSummary,chartScale,
   freshness,formatAge,slimSnapshotForCache,nextPollDelay,matches,escapeHtml as e,safeUrl,validate
 } from './model.js';
 const endpoint='/api/snapshot';
@@ -152,12 +152,11 @@ function renderChart(){
     return;
   }
   const lo=Date.parse(h[0].at),hi=Date.parse(h.at(-1).at);
-  const maxVal=Math.max(1,...h.map(x=>x[field])),minVal=0;
+  const {minVal,mid,maxVal}=chartScale(h.map(x=>x[field]));
   const left=maxVal>=1000?46:36,right=532,width=right-left;
   const pts=h.map(x=>[left+(Date.parse(x.at)-lo)/(hi-lo||1)*width,140-(x[field]-minVal)/(maxVal-minVal)*112]);
   const line=pts.map(pt=>pt.map(v=>v.toFixed(1)).join(',')).join(' ');
   const area=`${left},140 ${line} ${pts.at(-1)[0].toFixed(1)},140`;
-  const mid=Math.round(maxVal/2);
   const labelText=isNpm
     ?`${p.title} npm 7 日下载趋势，${h.length} 次观测，当前 ${h.at(-1).npm_7d} 次`
     :`${p.title} 星标趋势，${h.length} 次观测，当前 ${h.at(-1).stars} 星`;
@@ -179,7 +178,7 @@ function render(){
     :'所选项目暂无 npm 包登记';
   const distValueHtml=`${e(num(distSum.merged))}<span class="metric-slash">/</span>${e(num(distSum.open))}`;
   const distNote=distSum.total
-    ?`已合入 / 待审中${distSum.closed?` · ${distSum.closed} 已关闭`:''}${distSum.hasFailure?' · 部分源异常':''}`
+    ?`上游已合入 / 已提交待审${distSum.closed?` · ${distSum.closed} 已关闭`:''}${distSum.hasFailure?' · 部分源异常':''}`
     :'所选项目暂无外部 PR';
   const cards=[
     ['维护项目',e(num(ps.length)),'已登记的交付项目','◫'],

@@ -14,7 +14,7 @@ export const npmPackageName = name => {
 const delay = ms => ms > 0 ? new Promise(resolve => setTimeout(resolve, ms)) : Promise.resolve();
 
 export function githubClient(token, fetcher = (...args) => fetch(...args)) {
-  return async (path, query) => {
+  return async (path, query, options = {}) => {
     if (path !== 'graphql' && !/^repos\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(?:\/|\?|$)/.test(path)) throw Error('Invalid API path');
     const response = await fetcher('https://api.github.com/' + path, {
       method: query ? 'POST' : 'GET', redirect: 'manual',
@@ -38,7 +38,7 @@ export function githubClient(token, fetcher = (...args) => fetch(...args)) {
       throw Error('GitHub HTTP ' + response.status);
     }
     const data = await response.json();
-    if (data?.errors) throw Error('GitHub GraphQL failure');
+    if (data?.errors && !options.allowPartialErrors) throw Error('GitHub GraphQL failure');
     return data;
   };
 }
@@ -180,6 +180,131 @@ export async function fetchDistribution(api, item) {
     };
   }
   throw Error('Unsupported live distribution kind');
+}
+function isGraphQLRateLimit(err) {
+  return err?.type === 'RATE_LIMITED' || /rate.?limit/i.test(err?.message || '');
+}
+function countReviewComments(pr) {
+  if (Array.isArray(pr?.reviewThreads?.nodes)) {
+    return pr.reviewThreads.nodes.reduce(
+      (sum, thread) => sum + (typeof thread?.comments?.totalCount === 'number' ? thread.comments.totalCount : 0),
+      0
+    );
+  }
+  if (typeof pr?.reviewThreads?.totalCount === 'number') return pr.reviewThreads.totalCount;
+  return 0;
+}
+function normalizeBatchDistribution(entry, item) {
+  if (!entry || typeof entry !== 'object') throw Error('Distribution repository missing in batch');
+  if (entry.isPrivate !== false) throw Error('Public repository required');
+  if (item.kind === 'github_pr') {
+    const pr = entry.pullRequest;
+    if (!pr || typeof pr !== 'object' || typeof pr.state !== 'string' || typeof pr.title !== 'string') {
+      throw Error('Pull request missing in batch');
+    }
+    const state = (pr.merged || pr.mergedAt || pr.state === 'MERGED')
+      ? 'merged'
+      : (pr.state === 'CLOSED' ? 'closed' : 'open');
+    return {
+      state,
+      title: pr.title,
+      comments: typeof pr.comments?.totalCount === 'number' ? pr.comments.totalCount : 0,
+      review_comments: countReviewComments(pr),
+      merged_at: pr.mergedAt ?? null,
+      updated_at: pr.updatedAt ?? null,
+      url: pr.url || item.url,
+      ...(item.note ? {note: item.note} : {})
+    };
+  }
+  if (item.kind === 'github_issue') {
+    const issue = entry.issue;
+    if (!issue || typeof issue !== 'object' || typeof issue.state !== 'string' || typeof issue.title !== 'string') {
+      throw Error('Issue missing in batch');
+    }
+    return {
+      state: issue.state === 'CLOSED' ? 'closed' : 'open',
+      title: issue.title,
+      comments: typeof issue.comments?.totalCount === 'number' ? issue.comments.totalCount : 0,
+      updated_at: issue.updatedAt ?? null,
+      url: issue.url || item.url,
+      ...(item.note ? {note: item.note} : {})
+    };
+  }
+  throw Error('Unsupported live distribution kind');
+}
+// One authenticated GraphQL batch replaces one REST PR/Issue call per live external distribution.
+// Per-item 404/private/null failures stay isolated to that alias; whole-batch rate limits never amplify via REST.
+export async function fetchBatchDistributions(api, items) {
+  const live = (items || []).filter(item => item && !item.freeze && (item.kind === 'github_pr' || item.kind === 'github_issue'));
+  const out = new Map();
+  if (!live.length) return out;
+  const queried = [];
+  const seen = new Set();
+  for (const item of live) {
+    const key = distributionKey(item);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    try {
+      const repo = repoName(item.repo);
+      if (!Number.isSafeInteger(item.number) || item.number < 1) throw Error('Invalid distribution number');
+      const [owner, name] = repo.split('/');
+      queried.push({alias: 'd' + queried.length, key, item, owner, name});
+    } catch (err) {
+      out.set(key, {ok: false, error: err});
+    }
+  }
+  if (!queried.length) return out;
+  const q = 'query{' + queried.map(({alias, item, owner, name}) => {
+    const sel = item.kind === 'github_pr'
+      ? `pullRequest(number:${item.number}){state merged mergedAt title url updatedAt comments{totalCount} reviewThreads(first:100){nodes{comments{totalCount}}}}`
+      : `issue(number:${item.number}){state title url updatedAt comments{totalCount}}`;
+    return `${alias}:repository(owner:${JSON.stringify(owner)},name:${JSON.stringify(name)}){isPrivate ${sel}}`;
+  }).join(' ') + '}';
+  const response = await api('graphql', q, {allowPartialErrors: true});
+  const errors = Array.isArray(response?.errors) ? response.errors : [];
+  const rateLimitErr = errors.find(isGraphQLRateLimit);
+  const data = response?.data;
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    if (rateLimitErr) {
+      const err = Error('GitHub rate limit exceeded (GraphQL)');
+      err.rateLimited = true;
+      throw err;
+    }
+    throw Error('Invalid batch distributions response');
+  }
+  const erroredAliases = new Map();
+  for (const err of errors) {
+    const alias = Array.isArray(err?.path) && typeof err.path[0] === 'string' ? err.path[0] : null;
+    if (alias && !erroredAliases.has(alias)) erroredAliases.set(alias, err);
+  }
+  const hasAnyAlias = queried.some(({alias}) =>
+    Object.prototype.hasOwnProperty.call(data, alias) || erroredAliases.has(alias)
+  );
+  if (!hasAnyAlias) {
+    if (rateLimitErr) {
+      const err = Error('GitHub rate limit exceeded (GraphQL)');
+      err.rateLimited = true;
+      throw err;
+    }
+    throw Error('Invalid batch distributions response');
+  }
+  for (const {alias, key, item} of queried) {
+    try {
+      if (erroredAliases.has(alias)) {
+        const aliasErr = erroredAliases.get(alias);
+        if (isGraphQLRateLimit(aliasErr)) {
+          const err = Error('GitHub rate limit exceeded (GraphQL)');
+          err.rateLimited = true;
+          throw err;
+        }
+        throw Error('Distribution unavailable in batch');
+      }
+      out.set(key, {ok: true, value: normalizeBatchDistribution(data[alias], item)});
+    } catch (err) {
+      out.set(key, {ok: false, error: err});
+    }
+  }
+  return out;
 }
 export async function issues(api, repo, account) {
   const result = [];
@@ -336,6 +461,14 @@ export async function collect(registry, ledger, previous, api, checked = new Dat
   if (registry.account !== 'xudukongju' || !Array.isArray(registry.projects) || !Array.isArray(ledger.entries)) throw Error('Invalid registry');
   const npmPromise = prefetchNpm(registry, fetcher);
   const batchPromise = batchRepoMetrics(api, registry.projects.map(p => p.repo)).catch(() => null);
+  const liveDistributions = registry.projects.flatMap(p =>
+    (p.distributions || []).filter(item => item && !item.freeze && (item.kind === 'github_pr' || item.kind === 'github_issue'))
+  );
+  const distBatchPromise = liveDistributions.length
+    ? fetchBatchDistributions(api, liveDistributions)
+        .then(map => ({ok: true, map}))
+        .catch(err => (err?.rateLimited ? {ok: false, rateLimitedError: err} : {ok: false, fallback: true}))
+    : Promise.resolve({ok: true, map: new Map()});
   const projects = await Promise.all(registry.projects.map(async config => {
     const repo = repoName(config.repo), before = previous.projects?.find(p => p.id === config.id) || {};
     const p = {...config};
@@ -412,7 +545,18 @@ export async function collect(registry, ledger, previous, api, checked = new Dat
           }
           const prior = before.distribution_status?.find(s => s.key === key);
           return {
-            ...await source(prior, () => fetchDistribution(api, item), checked),
+            ...await source(prior, async () => {
+              const batch = await distBatchPromise;
+              if (batch.rateLimitedError) throw batch.rateLimitedError;
+              if (batch.ok) {
+                const entry = batch.map.get(key);
+                if (!entry) throw Error('Distribution missing from batch');
+                if (!entry.ok) throw entry.error;
+                const {note: _ignoredNote, ...base} = entry.value;
+                return {...base, url: base.url || item.url, ...(item.note ? {note: item.note} : {})};
+              }
+              return fetchDistribution(api, item);
+            }, checked),
             key, kind: item.kind, label: item.label || key, repo: item.repo, number: item.number
           };
         }

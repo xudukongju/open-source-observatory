@@ -29,6 +29,10 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         raise urllib.error.HTTPError(req.full_url, code, msg, headers, fp)
 
 
+class _RateLimitError(RuntimeError):
+    pass
+
+
 def now():
     return dt.datetime.now(dt.timezone.utc).isoformat().replace('+00:00', 'Z')
 
@@ -71,18 +75,30 @@ def _advance_cursor(page_info, seen):
     return cursor
 
 
-def api(path, query=None):
+def api(path, query=None, allow_partial_errors=False):
     args = [GH, 'api', path]
     if query is not None:
         args += ['-f', 'query=' + query]
     r = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=90, universal_newlines=True)
     if r.returncode:
         # Do not publish arbitrary CLI stderr, which may include environment details.
+        stderr = r.stderr or ''
+        if '429' in stderr or 'rate limit' in stderr.lower():
+            raise _RateLimitError('GitHub API 限流（429/RateLimit）；保留最后成功值与原始时间')
         raise RuntimeError('GitHub API 请求失败；请检查采集工作流与来源访问状态')
     result = json.loads(r.stdout)
-    if isinstance(result, dict) and result.get('errors'):
+    if isinstance(result, dict) and result.get('errors') and not allow_partial_errors:
         raise RuntimeError('GitHub GraphQL 返回错误')
     return result
+
+
+_DEFAULT_API = api
+
+
+def _graphql_partial(query):
+    if api is _DEFAULT_API:
+        return api('graphql', query, allow_partial_errors=True)
+    return api('graphql', query)
 
 
 def pages(path):
@@ -341,6 +357,148 @@ def fetch_distribution(item):
     raise RuntimeError('不支持的分发采集类型')
 
 
+def _is_graphql_rate_limit(err):
+    if not isinstance(err, dict):
+        return False
+    if err.get('type') == 'RATE_LIMITED':
+        return True
+    msg = err.get('message')
+    return isinstance(msg, str) and bool(re.search(r'rate.?limit', msg, re.IGNORECASE))
+
+
+def _count_review_comments(pr):
+    threads = pr.get('reviewThreads')
+    if isinstance(threads, dict):
+        nodes = threads.get('nodes')
+        if isinstance(nodes, list):
+            total = 0
+            for thread in nodes:
+                if not isinstance(thread, dict):
+                    continue
+                comments = thread.get('comments')
+                count = comments.get('totalCount') if isinstance(comments, dict) else None
+                if isinstance(count, int) and not isinstance(count, bool):
+                    total += count
+            return total
+        total_count = threads.get('totalCount')
+        if isinstance(total_count, int) and not isinstance(total_count, bool):
+            return total_count
+    return 0
+
+
+def _normalize_batch_distribution(entry, item):
+    if not isinstance(entry, dict):
+        raise RuntimeError('批量分发响应缺少仓库数据')
+    if entry.get('isPrivate') is not False:
+        raise RuntimeError('Public repository required')
+    kind = item.get('kind')
+    if kind == 'github_pr':
+        pr = entry.get('pullRequest')
+        if not isinstance(pr, dict) or not isinstance(pr.get('state'), str) or not isinstance(pr.get('title'), str):
+            raise RuntimeError('批量分发响应缺少 PR 数据')
+        state = 'merged' if (pr.get('merged') or pr.get('mergedAt') or pr.get('state') == 'MERGED') else (
+            'closed' if pr.get('state') == 'CLOSED' else 'open'
+        )
+        comments_obj = pr.get('comments')
+        comments_count = comments_obj.get('totalCount') if isinstance(comments_obj, dict) else None
+        res = {
+            'state': state,
+            'title': pr['title'],
+            'comments': comments_count if isinstance(comments_count, int) and not isinstance(comments_count, bool) else 0,
+            'review_comments': _count_review_comments(pr),
+            'merged_at': pr.get('mergedAt'),
+            'updated_at': pr.get('updatedAt'),
+            'url': pr.get('url') or item.get('url'),
+        }
+        if item.get('note'):
+            res['note'] = item['note']
+        return res
+    if kind == 'github_issue':
+        iss = entry.get('issue')
+        if not isinstance(iss, dict) or not isinstance(iss.get('state'), str) or not isinstance(iss.get('title'), str):
+            raise RuntimeError('批量分发响应缺少 Issue 数据')
+        comments_obj = iss.get('comments')
+        comments_count = comments_obj.get('totalCount') if isinstance(comments_obj, dict) else None
+        res = {
+            'state': 'closed' if iss.get('state') == 'CLOSED' else 'open',
+            'title': iss['title'],
+            'comments': comments_count if isinstance(comments_count, int) and not isinstance(comments_count, bool) else 0,
+            'updated_at': iss.get('updatedAt'),
+            'url': iss.get('url') or item.get('url'),
+        }
+        if item.get('note'):
+            res['note'] = item['note']
+        return res
+    raise RuntimeError('不支持的分发采集类型')
+
+
+def fetch_batch_distributions(items):
+    """One GraphQL batch replaces per-item REST PR/Issue calls for live distributions.
+
+    Per-item 404/private/null errors stay isolated to that alias; whole-batch rate limits
+    raise _RateLimitError so callers do not amplify requests via per-item REST fallback.
+    """
+    live = [
+        item for item in (items or [])
+        if isinstance(item, dict) and not item.get('freeze') and item.get('kind') in ('github_pr', 'github_issue')
+    ]
+    out = {}
+    if not live:
+        return out
+    queried = []
+    seen = set()
+    for item in live:
+        key = _distribution_key(item)
+        if key in seen:
+            continue
+        seen.add(key)
+        try:
+            repo = _repo_name(item.get('repo'))
+            number = item.get('number')
+            if not isinstance(number, int) or isinstance(number, bool) or number < 1:
+                raise RuntimeError('无效的分发编号')
+            owner, name = repo.split('/')
+            queried.append(('d%d' % len(queried), key, item, owner, name))
+        except Exception as exc:
+            out[key] = {'ok': False, 'error': exc}
+    if not queried:
+        return out
+    parts = []
+    for alias, _key, item, owner, name in queried:
+        if item['kind'] == 'github_pr':
+            sel = 'pullRequest(number:%d){state merged mergedAt title url updatedAt comments{totalCount} reviewThreads(first:100){nodes{comments{totalCount}}}}' % item['number']
+        else:
+            sel = 'issue(number:%d){state title url updatedAt comments{totalCount}}' % item['number']
+        parts.append('%s:repository(owner:%s,name:%s){isPrivate %s}' % (alias, json.dumps(owner), json.dumps(name), sel))
+    response = _graphql_partial('query{' + ' '.join(parts) + '}')
+    errors = response.get('errors') if isinstance(response, dict) and isinstance(response.get('errors'), list) else []
+    rate_limit_err = next((e for e in errors if _is_graphql_rate_limit(e)), None)
+    data = response.get('data') if isinstance(response, dict) else None
+    if not isinstance(data, dict):
+        if rate_limit_err:
+            raise _RateLimitError('GitHub API 限流（429/RateLimit）；保留最后成功值与原始时间')
+        raise RuntimeError('批量分发响应格式无效')
+    errored_aliases = {}
+    for err in errors:
+        path = err.get('path') if isinstance(err, dict) else None
+        if isinstance(path, list) and path and isinstance(path[0], str) and path[0] not in errored_aliases:
+            errored_aliases[path[0]] = err
+    if not any((alias in data or alias in errored_aliases) for alias, *_ in queried):
+        if rate_limit_err:
+            raise _RateLimitError('GitHub API 限流（429/RateLimit）；保留最后成功值与原始时间')
+        raise RuntimeError('批量分发响应格式无效')
+    for alias, key, item, _owner, _name in queried:
+        try:
+            if alias in errored_aliases:
+                if _is_graphql_rate_limit(errored_aliases[alias]):
+                    raise _RateLimitError('GitHub API 限流（429/RateLimit）；保留最后成功值与原始时间')
+                raise RuntimeError('来源读取失败；保留最后成功值与原始时间')
+            out[key] = {'ok': True, 'value': _normalize_batch_distribution(data.get(alias), item)}
+        except Exception as exc:
+            out[key] = {'ok': False, 'error': exc}
+    return out
+
+
 def _distribution_key(item):
     if item.get('kind') in ('github_pr', 'github_issue'):
         return item['repo'] + '#' + str(item['number'])
@@ -410,6 +568,22 @@ def collect(root=ROOT, cloud_url=None):
         batch_cache = batch_repo_metrics([c.get('repo') for c in registry['projects']])
     except Exception:
         batch_cache = None
+    live_distributions = [
+        item
+        for c in registry['projects']
+        for item in c.get('distributions', [])
+        if isinstance(item, dict) and not item.get('freeze') and item.get('kind') in ('github_pr', 'github_issue')
+    ]
+    dist_batch_cache = {}
+    dist_batch_rate_limited = None
+    if live_distributions:
+        try:
+            dist_batch_cache = fetch_batch_distributions(live_distributions)
+        except _RateLimitError as exc:
+            dist_batch_cache = None
+            dist_batch_rate_limited = exc
+        except Exception:
+            dist_batch_cache = None
     projects = []
     for config in registry['projects']:
         p = dict(config)
@@ -501,8 +675,25 @@ def collect(root=ROOT, cloud_url=None):
                     })
                 else:
                     prior = next((x for x in before.get('distribution_status', []) if x.get('key') == key), {})
+
+                    def resolve_dist(item=item, key=key):
+                        if dist_batch_rate_limited is not None:
+                            raise dist_batch_rate_limited
+                        if dist_batch_cache is not None:
+                            entry = dist_batch_cache.get(key)
+                            if not entry:
+                                raise RuntimeError('批量分发响应缺少条目')
+                            if not entry.get('ok'):
+                                raise entry['error']
+                            val = {k: v for k, v in entry['value'].items() if k != 'note'}
+                            val['url'] = val.get('url') or item.get('url')
+                            if item.get('note'):
+                                val['note'] = item['note']
+                            return val
+                        return fetch_distribution(item)
+
                     p['distribution_status'].append(dict(
-                        source(prior, lambda item=item: fetch_distribution(item), checked),
+                        source(prior, resolve_dist, checked),
                         key=key, kind=kind, label=item.get('label') or key,
                         repo=item['repo'], number=item['number'],
                     ))

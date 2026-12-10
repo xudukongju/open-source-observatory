@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import handler, {collect, discussion, feedbackState, fetchDistribution, failures, githubClient, hasSubstantiveChange, issues, npmDownloadsPoint, npmRegistryLatest, pages, scheduledRun, source, ROOT} from '../worker/collector.js';
+import handler, {collect, discussion, feedbackState, fetchBatchDistributions, fetchDistribution, failures, githubClient, hasSubstantiveChange, issues, npmDownloadsPoint, npmRegistryLatest, pages, scheduledRun, source, ROOT} from '../worker/collector.js';
 const checked='2026-11-12T04:00:00.000Z';
 const registry={account:'xudukongju',timezone:'Asia/Shanghai',projects:[{id:'test',repo:'xudukongju/test',discussions:[{repo:'someone/public',number:1,channel:'test'}]}],followups:[]};
 const ledger={entries:[]};
@@ -270,40 +270,216 @@ test('batched GraphQL repo metrics replace per-project REST calls and fall back 
  assert.ok(restPaths.includes('repos/xudukongju/a')&&restPaths.includes('repos/xudukongju/b'));
 });
 
-test('real data/registry.json fits well within Cloudflare Worker subrequest budget (<= 35 HTTP fetches)',async()=>{
+test('batched GraphQL distributions collect PR open/merged/closed + Issue open/closed in 1 call without REST',async()=>{
+ const reg={
+  account:'xudukongju',timezone:'Asia/Shanghai',
+  projects:[{
+   id:'ctx',repo:'xudukongju/ctx',
+   distributions:[
+    {kind:'github_pr',repo:'o/a',number:1,label:'a#1',url:'https://github.com/o/a/pull/1',note:'waiting'},
+    {kind:'github_pr',repo:'o/b',number:2,label:'b#2',url:'https://github.com/o/b/pull/2'},
+    {kind:'github_pr',repo:'o/c',number:3,label:'c#3',url:'https://github.com/o/c/pull/3'},
+    {kind:'github_issue',repo:'o/d',number:4,label:'d#4',url:'https://github.com/o/d/issues/4',note:'claim'},
+    {kind:'github_issue',repo:'o/e',number:5,label:'e#5',url:'https://github.com/o/e/issues/5'},
+    {kind:'github_pr',repo:'o/frozen',number:6,label:'frozen#6',url:'https://github.com/o/frozen/pull/6',freeze:true,state:'closed',comments:2,updated_at:'2026-12-01T00:00:00Z'},
+    {kind:'directory',channel:'Glama',label:'Glama',status:'listed',url:'https://glama.ai/x'}
+   ]
+  }],
+  followups:[]
+ };
+ let distQueries=0;
+ const customApi=async(path,query)=>{
+  if(path==='graphql'&&query?.includes('stargazerCount')) return {data:{r0:{isPrivate:false,isArchived:false,pushedAt:checked,stargazerCount:1,forkCount:0,watchers:{totalCount:1}}}};
+  if(path==='graphql'&&query?.includes('pullRequest')){
+   distQueries++;
+   assert.ok(!query.includes('frozen'),'frozen PR must not be included in GraphQL batch');
+   return {data:{
+    d0:{isPrivate:false,pullRequest:{state:'OPEN',merged:false,mergedAt:null,title:'Open PR',url:'https://github.com/o/a/pull/1',updatedAt:'2026-12-10T01:00:00Z',comments:{totalCount:2},reviewThreads:{nodes:[{comments:{totalCount:1}},{comments:{totalCount:2}}]}}},
+    d1:{isPrivate:false,pullRequest:{state:'MERGED',merged:true,mergedAt:'2026-12-10T02:00:00Z',title:'Merged PR',url:'https://github.com/o/b/pull/2',updatedAt:'2026-12-10T02:00:00Z',comments:{totalCount:1},reviewThreads:{nodes:[]}}},
+    d2:{isPrivate:false,pullRequest:{state:'CLOSED',merged:false,mergedAt:null,title:'Closed PR',url:'https://github.com/o/c/pull/3',updatedAt:'2026-12-10T03:00:00Z',comments:{totalCount:0},reviewThreads:{nodes:[]}}},
+    d3:{isPrivate:false,issue:{state:'OPEN',title:'Open Issue',url:'https://github.com/o/d/issues/4',updatedAt:'2026-12-10T04:00:00Z',comments:{totalCount:4}}},
+    d4:{isPrivate:false,issue:{state:'CLOSED',title:'Closed Issue',url:'https://github.com/o/e/issues/5',updatedAt:'2026-12-10T05:00:00Z',comments:{totalCount:1}}}
+   }};
+  }
+  if(path.includes('/pulls/')||/\/issues\/\d+$/.test(path)) throw Error('REST distribution call must not fire: '+path);
+  return [];
+ };
+ const snap=await collect(reg,ledger,empty,customApi,checked);
+ assert.equal(failures(snap),0);
+ assert.equal(distQueries,1);
+ const dists=snap.projects[0].distribution_status;
+ assert.deepEqual(dists[0].value,{state:'open',title:'Open PR',comments:2,review_comments:3,merged_at:null,updated_at:'2026-12-10T01:00:00Z',url:'https://github.com/o/a/pull/1',note:'waiting'});
+ assert.deepEqual(dists[1].value,{state:'merged',title:'Merged PR',comments:1,review_comments:0,merged_at:'2026-12-10T02:00:00Z',updated_at:'2026-12-10T02:00:00Z',url:'https://github.com/o/b/pull/2'});
+ assert.equal(dists[2].value.state,'closed');
+ assert.equal(dists[2].value.merged_at,null);
+ assert.deepEqual(dists[3].value,{state:'open',title:'Open Issue',comments:4,updated_at:'2026-12-10T04:00:00Z',url:'https://github.com/o/d/issues/4',note:'claim'});
+ assert.equal(dists[4].value.state,'closed');
+ assert.equal(dists[5].frozen,true);
+ assert.equal(dists[6].static,true);
+});
+
+test('batched GraphQL distributions reject private repo and isolate partial missing items with prior values',async()=>{
+ const items=[
+  {kind:'github_pr',repo:'o/ok',number:1,label:'ok#1',url:'https://github.com/o/ok/pull/1'},
+  {kind:'github_pr',repo:'o/priv',number:2,label:'priv#2',url:'https://github.com/o/priv/pull/2'},
+  {kind:'github_pr',repo:'o/gone',number:3,label:'gone#3',url:'https://github.com/o/gone/pull/3'},
+  {kind:'github_issue',repo:'o/missing-issue',number:4,label:'missing#4',url:'https://github.com/o/missing-issue/issues/4'}
+ ];
+ const graphqlBody={
+  data:{
+   d0:{isPrivate:false,pullRequest:{state:'OPEN',merged:false,mergedAt:null,title:'Healthy PR',url:'https://github.com/o/ok/pull/1',updatedAt:checked,comments:{totalCount:1},reviewThreads:{nodes:[]}}},
+   d1:{isPrivate:true,pullRequest:{state:'OPEN',merged:false,mergedAt:null,title:'Secret PR',url:'https://github.com/o/priv/pull/2',updatedAt:checked,comments:{totalCount:0},reviewThreads:{nodes:[]}}},
+   d2:null,
+   d3:{isPrivate:false,issue:null}
+  },
+  errors:[{type:'NOT_FOUND',path:['d2'],message:'Could not resolve to a Repository'}]
+ };
+ const directClient=githubClient('test-secret',async(url,opts)=>{
+  const q=JSON.parse(opts.body||'{}').query||'';
+  if(q.includes('pullRequest')) return Response.json(graphqlBody);
+  throw Error('unexpected url '+url);
+ });
+ const map=await fetchBatchDistributions(directClient,items);
+ assert.equal(map.get('o/ok#1').ok,true);
+ assert.equal(map.get('o/priv#2').ok,false);
+ assert.match(map.get('o/priv#2').error.message,/Public repository required/);
+ assert.equal(map.get('o/gone#3').ok,false);
+ assert.equal(map.get('o/missing-issue#4').ok,false);
+
+ // End-to-end collect(): partial failures keep prior values & timestamps, zero REST fallback
+ const priorSnap={
+  ...empty,
+  projects:[{
+   id:'ctx',
+   distribution_status:[
+    {key:'o/priv#2',ok:true,observed_at:'2026-12-08T00:00:00Z',value:{state:'open',title:'Old Priv',comments:0,review_comments:0,merged_at:null,updated_at:'2026-12-08T00:00:00Z',url:'https://github.com/o/priv/pull/2'}},
+    {key:'o/gone#3',ok:true,observed_at:'2026-12-07T00:00:00Z',value:{state:'open',title:'Old Gone',comments:5,review_comments:1,merged_at:null,updated_at:'2026-12-07T00:00:00Z',url:'https://github.com/o/gone/pull/3'}},
+    {key:'o/missing-issue#4',ok:true,observed_at:'2026-12-06T00:00:00Z',value:{state:'open',title:'Old Issue',comments:2,updated_at:'2026-12-06T00:00:00Z',url:'https://github.com/o/missing-issue/issues/4'}}
+   ]
+  }]
+ };
+ const e2eClient=githubClient('test-secret',async(url,opts)=>{
+  if(url==='https://api.github.com/graphql'){
+   const q=JSON.parse(opts.body||'{}').query||'';
+   if(q.includes('stargazerCount')) return Response.json({data:{r0:{isPrivate:false,isArchived:false,pushedAt:checked,stargazerCount:1,forkCount:0,watchers:{totalCount:0}}}});
+   return Response.json(graphqlBody);
+  }
+  if(url.includes('/pulls/')||/\/issues\/\d+$/.test(url)) throw Error('REST fallback must not fire on per-item GraphQL failure: '+url);
+  return Response.json([]);
+ });
+ const snap=await collect({account:'xudukongju',timezone:'Asia/Shanghai',projects:[{id:'ctx',repo:'xudukongju/ctx',distributions:items}],followups:[]},ledger,priorSnap,e2eClient,checked);
+ const dists=snap.projects[0].distribution_status;
+ assert.equal(dists[0].ok,true);
+ assert.equal(dists[0].value.title,'Healthy PR');
+ assert.equal(dists[1].ok,false);
+ assert.equal(dists[1].observed_at,'2026-12-08T00:00:00Z');
+ assert.equal(dists[1].value.title,'Old Priv');
+ assert.equal(dists[2].ok,false);
+ assert.equal(dists[2].observed_at,'2026-12-07T00:00:00Z');
+ assert.equal(dists[2].value.comments,5);
+ assert.equal(dists[3].ok,false);
+ assert.equal(dists[3].observed_at,'2026-12-06T00:00:00Z');
+ assert.equal(dists[3].value.title,'Old Issue');
+ assert.equal(failures(snap),3);
+});
+
+test('batched GraphQL distributions rate limit does not amplify via REST fallback and 0 items skips GraphQL',async()=>{
+ const emptyCalls=[];
+ const emptyMap=await fetchBatchDistributions(async p=>{emptyCalls.push(p);return {};},[
+  {kind:'github_pr',repo:'o/f',number:1,freeze:true},
+  {kind:'directory',channel:'Glama'}
+ ]);
+ assert.equal(emptyMap.size,0);
+ assert.equal(emptyCalls.length,0);
+
+ let restFallbackCalls=0;
+ const rlClient=githubClient('test-secret',async(url,opts)=>{
+  if(url==='https://api.github.com/graphql'){
+   const q=JSON.parse(opts.body||'{}').query||'';
+   if(q.includes('stargazerCount')) return Response.json({data:{r0:{isPrivate:false,isArchived:false,pushedAt:checked,stargazerCount:1,forkCount:0,watchers:{totalCount:0}}}});
+   return new Response('',{status:429,headers:{'x-ratelimit-remaining':'0'}});
+  }
+  if(url.includes('/pulls/')||/\/issues\/\d+$/.test(url)){restFallbackCalls++;return Response.json({});}
+  return Response.json([]);
+ });
+ const priorSnap={...empty,projects:[{id:'ctx',distribution_status:[{key:'o/a#1',ok:true,observed_at:'2026-12-08T00:00:00Z',value:{state:'open',title:'Old',comments:1,review_comments:0,merged_at:null,updated_at:'2026-12-08T00:00:00Z',url:'https://github.com/o/a/pull/1'}}]}]};
+ const snap=await collect({account:'xudukongju',timezone:'Asia/Shanghai',projects:[{id:'ctx',repo:'xudukongju/ctx',distributions:[
+  {kind:'github_pr',repo:'o/a',number:1,label:'a#1',url:'https://github.com/o/a/pull/1'},
+  {kind:'github_issue',repo:'o/b',number:2,label:'b#2',url:'https://github.com/o/b/issues/2'}
+ ]}],followups:[]},ledger,priorSnap,rlClient,checked);
+ assert.equal(restFallbackCalls,0,'rate-limited batch must not amplify into per-item REST calls');
+ assert.equal(snap.projects[0].distribution_status[0].ok,false);
+ assert.equal(snap.projects[0].distribution_status[0].observed_at,'2026-12-08T00:00:00Z');
+ assert.match(snap.projects[0].distribution_status[0].error,/限流/);
+ assert.equal(snap.projects[0].distribution_status[1].ok,false);
+ assert.match(snap.projects[0].distribution_status[1].error,/限流/);
+});
+
+test('real data/registry.json fits well within Cloudflare Worker subrequest budget (<= 30 HTTP fetches, O(1) distribution scaling)',async()=>{
  const realRegistry=JSON.parse(fs.readFileSync(new URL('../data/registry.json',import.meta.url),'utf8'));
  const realLedger=JSON.parse(fs.readFileSync(new URL('../data/releases.json',import.meta.url),'utf8'));
- let httpCalls=0;
- const mockFetch=async(url,opts)=>{
-  httpCalls++;
-  if(url===ROOT+'registry.json') return Response.json(realRegistry);
-  if(url===ROOT+'releases.json') return Response.json(realLedger);
-  if(url===ROOT+'snapshot.json') return Response.json(empty);
-  if(url.startsWith('https://api.npmjs.org/downloads/point/')){
-   return Response.json({'ctx-surgeon':{downloads:495,start:'2026-12-01',end:'2026-12-07'},'wrangler-local-mcp':{downloads:349,start:'2026-12-01',end:'2026-12-07'},policywhy:null,difftruth:null});
-  }
-  if(url.startsWith('https://registry.npmjs.org/')){
-   if(url.includes('ctx-surgeon')) return Response.json({version:'0.2.0'});
-   if(url.includes('wrangler-local-mcp')) return Response.json({version:'0.1.0'});
-   return new Response('Not Found',{status:404});
-  }
-  if(url==='https://api.github.com/graphql'){
-   const query=JSON.parse(opts?.body||'{}').query||'';
-   if(query.includes('stargazerCount')){
-    const data={};
-    for(const m of query.matchAll(/(r\d+):repository/g)) data[m[1]]={isPrivate:false,isArchived:false,pushedAt:checked,stargazerCount:0,forkCount:0,watchers:{totalCount:0}};
-    return Response.json({data});
+ function runBudget(reg){
+  let httpCalls=0;
+  const mockFetch=async(url,opts)=>{
+   httpCalls++;
+   if(url===ROOT+'registry.json') return Response.json(reg);
+   if(url===ROOT+'releases.json') return Response.json(realLedger);
+   if(url===ROOT+'snapshot.json') return Response.json(empty);
+   if(url.startsWith('https://api.npmjs.org/downloads/point/')){
+    return Response.json({'ctx-surgeon':{downloads:495,start:'2026-12-01',end:'2026-12-07'},'wrangler-local-mcp':{downloads:349,start:'2026-12-01',end:'2026-12-07'},policywhy:null,difftruth:null,worktreeradar:null});
    }
-   return Response.json({data:{repository:{isPrivate:false,discussion:node}}});
-  }
-  if(url.includes('/pulls/')) return Response.json({state:'open',merged:false,merged_at:null,title:'PR',comments:1,review_comments:0,updated_at:checked,html_url:'https://github.com/x/y/pull/1',base:{repo:{private:false}}});
-  if(url.match(/\/issues\/\d+$/)) return Response.json({state:'open',title:'Issue',comments:0,updated_at:checked,html_url:'https://github.com/x/y/issues/1'});
-  if(url.match(/^https:\/\/api\.github\.com\/repos\/xudukongju\/[^/]+$/)) return Response.json({private:false,stargazers_count:0,forks_count:0,subscribers_count:0,archived:false,pushed_at:checked});
-  return Response.json([]);
- };
- const env={OBSERVATORY:kv(),GITHUB_READ_TOKEN:'test-secret'};
- await scheduledRun({scheduledTime:Date.parse(checked)},env,mockFetch,{now:checked,retryDelayMs:0});
- assert.equal((await env.OBSERVATORY.get('health')).status,'ok');
- assert.equal((await env.OBSERVATORY.get('health')).source_failures,0);
- assert.ok(httpCalls<=35,`expected <= 35 HTTP subrequests, got ${httpCalls}`);
+   if(url.startsWith('https://registry.npmjs.org/')){
+    if(url.includes('ctx-surgeon')) return Response.json({version:'0.2.0'});
+    if(url.includes('wrangler-local-mcp')) return Response.json({version:'0.1.0'});
+    return new Response('Not Found',{status:404});
+   }
+   if(url==='https://api.github.com/graphql'){
+    const query=JSON.parse(opts?.body||'{}').query||'';
+    if(query.includes('stargazerCount')){
+     const data={};
+     for(const m of query.matchAll(/(r\d+):repository/g)) data[m[1]]={isPrivate:false,isArchived:false,pushedAt:checked,stargazerCount:0,forkCount:0,watchers:{totalCount:0}};
+     return Response.json({data});
+    }
+    if(/\bd0:repository/.test(query)){
+     const data={};
+     for(const m of query.matchAll(/(d\d+):repository\([^)]*\)\{isPrivate (pullRequest|issue)\(number:(\d+)\)/g)){
+      data[m[1]]=m[2]==='pullRequest'
+       ?{isPrivate:false,pullRequest:{state:'OPEN',merged:false,mergedAt:null,title:'PR #'+m[3],url:'https://github.com/x/y/pull/'+m[3],updatedAt:checked,comments:{totalCount:1},reviewThreads:{nodes:[]}}}
+       :{isPrivate:false,issue:{state:'OPEN',title:'Issue #'+m[3],url:'https://github.com/x/y/issues/'+m[3],updatedAt:checked,comments:{totalCount:0}}};
+     }
+     return Response.json({data});
+    }
+    return Response.json({data:{repository:{isPrivate:false,discussion:node}}});
+   }
+   if(url.includes('/pulls/')||/\/issues\/\d+$/.test(url)) throw Error('unexpected per-item REST distribution call: '+url);
+   if(url.match(/^https:\/\/api\.github\.com\/repos\/xudukongju\/[^/]+$/)) return Response.json({private:false,stargazers_count:0,forks_count:0,subscribers_count:0,archived:false,pushed_at:checked});
+   return Response.json([]);
+  };
+  const env={OBSERVATORY:kv(),GITHUB_READ_TOKEN:'test-secret'};
+  return scheduledRun({scheduledTime:Date.parse(checked)},env,mockFetch,{now:checked,retryDelayMs:0}).then(async()=>({
+   httpCalls,
+   health:await env.OBSERVATORY.get('health')
+  }));
+ }
+ const baseline=await runBudget(realRegistry);
+ assert.equal(baseline.health.status,'ok');
+ assert.equal(baseline.health.source_failures,0);
+ assert.equal(baseline.httpCalls,27,`expected 27 HTTP subrequests (down from 33), got ${baseline.httpCalls}`);
+
+ // Adding 12 more unfrozen external PR/Issue entries must consume 0 extra HTTP subrequests
+ const expanded=structuredClone(realRegistry);
+ expanded.projects[0].distributions=expanded.projects[0].distributions||[];
+ for(let i=1;i<=12;i++){
+  expanded.projects[0].distributions.push({
+   kind:i%2===0?'github_issue':'github_pr',
+   repo:`external/list-${i}`,
+   number:100+i,
+   label:`list-${i}#${100+i}`,
+   url:`https://github.com/external/list-${i}/${i%2===0?'issues':'pull'}/${100+i}`
+  });
+ }
+ const withTwelveMore=await runBudget(expanded);
+ assert.equal(withTwelveMore.health.status,'ok');
+ assert.equal(withTwelveMore.health.source_failures,0);
+ assert.equal(withTwelveMore.httpCalls,baseline.httpCalls,'12 extra PR/Issues must add 0 subrequests');
 });

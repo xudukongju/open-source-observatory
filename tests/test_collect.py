@@ -168,6 +168,174 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(ctx_hist['npm_30d'], 600)
         self.assertEqual(len([u for u in http_calls if 'api.npmjs.org' in u]), 2)
 
+    def test_batch_distributions_graphql_collects_pr_and_issue_states(self):
+        dist_queries = []
+
+        def fake_api(path, query=None):
+            if path == 'graphql' and query and 'stargazerCount' in query:
+                return {'data': {
+                    'r0': {'isPrivate': False, 'isArchived': False, 'pushedAt': '2026-12-10T00:00:00Z', 'stargazerCount': 1, 'forkCount': 0, 'watchers': {'totalCount': 1}},
+                }}
+            if path == 'graphql' and query and 'pullRequest' in query:
+                dist_queries.append(query)
+                self.assertNotIn('frozen', query)
+                return {'data': {
+                    'd0': {'isPrivate': False, 'pullRequest': {'state': 'OPEN', 'merged': False, 'mergedAt': None, 'title': 'Open PR', 'url': 'https://github.com/o/a/pull/1', 'updatedAt': '2026-12-10T01:00:00Z', 'comments': {'totalCount': 2}, 'reviewThreads': {'nodes': [{'comments': {'totalCount': 1}}, {'comments': {'totalCount': 2}}]}}},
+                    'd1': {'isPrivate': False, 'pullRequest': {'state': 'MERGED', 'merged': True, 'mergedAt': '2026-12-10T02:00:00Z', 'title': 'Merged PR', 'url': 'https://github.com/o/b/pull/2', 'updatedAt': '2026-12-10T02:00:00Z', 'comments': {'totalCount': 1}, 'reviewThreads': {'nodes': []}}},
+                    'd2': {'isPrivate': False, 'pullRequest': {'state': 'CLOSED', 'merged': False, 'mergedAt': None, 'title': 'Closed PR', 'url': 'https://github.com/o/c/pull/3', 'updatedAt': '2026-12-10T03:00:00Z', 'comments': {'totalCount': 0}, 'reviewThreads': {'nodes': []}}},
+                    'd3': {'isPrivate': False, 'issue': {'state': 'OPEN', 'title': 'Open Issue', 'url': 'https://github.com/o/d/issues/4', 'updatedAt': '2026-12-10T04:00:00Z', 'comments': {'totalCount': 4}}},
+                    'd4': {'isPrivate': False, 'issue': {'state': 'CLOSED', 'title': 'Closed Issue', 'url': 'https://github.com/o/e/issues/5', 'updatedAt': '2026-12-10T05:00:00Z', 'comments': {'totalCount': 1}}},
+                }}
+            if '/pulls/' in path or path.endswith(('/issues/4', '/issues/5')):
+                raise AssertionError('per-item REST distribution call must not fire: ' + path)
+            return []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / 'data').mkdir()
+            (root / 'data/registry.json').write_text(json.dumps({
+                'schema': 1, 'account': 'xudukongju', 'timezone': 'Asia/Shanghai',
+                'projects': [{
+                    'id': 'ctx', 'repo': 'xudukongju/ctx', 'discussions': [],
+                    'distributions': [
+                        {'kind': 'github_pr', 'repo': 'o/a', 'number': 1, 'label': 'a#1', 'url': 'https://github.com/o/a/pull/1', 'note': 'waiting'},
+                        {'kind': 'github_pr', 'repo': 'o/b', 'number': 2, 'label': 'b#2', 'url': 'https://github.com/o/b/pull/2'},
+                        {'kind': 'github_pr', 'repo': 'o/c', 'number': 3, 'label': 'c#3', 'url': 'https://github.com/o/c/pull/3'},
+                        {'kind': 'github_issue', 'repo': 'o/d', 'number': 4, 'label': 'd#4', 'url': 'https://github.com/o/d/issues/4', 'note': 'claim'},
+                        {'kind': 'github_issue', 'repo': 'o/e', 'number': 5, 'label': 'e#5', 'url': 'https://github.com/o/e/issues/5'},
+                        {'kind': 'github_pr', 'repo': 'o/frozen', 'number': 6, 'label': 'frozen#6', 'url': 'https://github.com/o/frozen/pull/6', 'freeze': True, 'state': 'closed', 'comments': 2, 'updated_at': '2026-12-01T00:00:00Z'},
+                    ]
+                }],
+                'followups': []
+            }))
+            (root / 'data/releases.json').write_text(json.dumps({'entries': []}))
+            with patch.object(c, 'api', side_effect=fake_api):
+                failures = c.collect(root)
+            snap = json.loads((root / 'data/snapshot.json').read_text())
+        self.assertEqual(failures, 0)
+        self.assertEqual(len(dist_queries), 1)
+        dists = snap['projects'][0]['distribution_status']
+        self.assertEqual(dists[0]['value'], {'state': 'open', 'title': 'Open PR', 'comments': 2, 'review_comments': 3, 'merged_at': None, 'updated_at': '2026-12-10T01:00:00Z', 'url': 'https://github.com/o/a/pull/1', 'note': 'waiting'})
+        self.assertEqual(dists[1]['value']['state'], 'merged')
+        self.assertEqual(dists[1]['value']['merged_at'], '2026-12-10T02:00:00Z')
+        self.assertEqual(dists[2]['value']['state'], 'closed')
+        self.assertEqual(dists[3]['value'], {'state': 'open', 'title': 'Open Issue', 'comments': 4, 'updated_at': '2026-12-10T04:00:00Z', 'url': 'https://github.com/o/d/issues/4', 'note': 'claim'})
+        self.assertEqual(dists[4]['value']['state'], 'closed')
+        self.assertTrue(dists[5]['frozen'])
+
+    def test_batch_distributions_private_and_partial_missing_isolated(self):
+        items = [
+            {'kind': 'github_pr', 'repo': 'o/ok', 'number': 1, 'label': 'ok#1', 'url': 'https://github.com/o/ok/pull/1'},
+            {'kind': 'github_pr', 'repo': 'o/priv', 'number': 2, 'label': 'priv#2', 'url': 'https://github.com/o/priv/pull/2'},
+            {'kind': 'github_pr', 'repo': 'o/gone', 'number': 3, 'label': 'gone#3', 'url': 'https://github.com/o/gone/pull/3'},
+            {'kind': 'github_issue', 'repo': 'o/missing', 'number': 4, 'label': 'missing#4', 'url': 'https://github.com/o/missing/issues/4'},
+        ]
+        gql_payload = {
+            'data': {
+                'd0': {'isPrivate': False, 'pullRequest': {'state': 'OPEN', 'merged': False, 'mergedAt': None, 'title': 'Healthy', 'url': 'https://github.com/o/ok/pull/1', 'updatedAt': '2026-12-10T00:00:00Z', 'comments': {'totalCount': 1}, 'reviewThreads': {'nodes': []}}},
+                'd1': {'isPrivate': True, 'pullRequest': {'state': 'OPEN', 'merged': False, 'mergedAt': None, 'title': 'Secret', 'url': 'https://github.com/o/priv/pull/2', 'updatedAt': '2026-12-10T00:00:00Z', 'comments': {'totalCount': 0}, 'reviewThreads': {'nodes': []}}},
+                'd2': None,
+                'd3': {'isPrivate': False, 'issue': None},
+            },
+            'errors': [{'type': 'NOT_FOUND', 'path': ['d2'], 'message': 'Could not resolve to a Repository'}],
+        }
+
+        class FakeProc:
+            def __init__(self, payload):
+                self.returncode = 0
+                self.stdout = json.dumps(payload)
+                self.stderr = ''
+
+        def fake_run(args, **kwargs):
+            path = args[2]
+            if path == 'graphql':
+                q = args[4]
+                if 'stargazerCount' in q:
+                    return FakeProc({'data': {'r0': {'isPrivate': False, 'isArchived': False, 'pushedAt': '2026-12-10T00:00:00Z', 'stargazerCount': 1, 'forkCount': 0, 'watchers': {'totalCount': 0}}}})
+                return FakeProc(gql_payload)
+            if '/pulls/' in path or path.endswith('/issues/4'):
+                raise AssertionError('REST fallback must not fire on partial GraphQL failure: ' + path)
+            return FakeProc([])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / 'data').mkdir()
+            (root / 'data/registry.json').write_text(json.dumps({
+                'schema': 1, 'account': 'xudukongju', 'timezone': 'Asia/Shanghai',
+                'projects': [{'id': 'ctx', 'repo': 'xudukongju/ctx', 'discussions': [], 'distributions': items}],
+                'followups': []
+            }))
+            (root / 'data/releases.json').write_text(json.dumps({'entries': []}))
+            (root / 'data/snapshot.json').write_text(json.dumps({
+                'schema': 1, 'generated_at': '2026-12-08T00:00:00Z', 'history': [], 'releases': [], 'followups': [],
+                'projects': [{
+                    'id': 'ctx',
+                    'distribution_status': [
+                        {'key': 'o/priv#2', 'ok': True, 'observed_at': '2026-12-08T00:00:00Z', 'value': {'state': 'open', 'title': 'Old Priv', 'comments': 0, 'review_comments': 0, 'merged_at': None, 'updated_at': '2026-12-08T00:00:00Z', 'url': 'https://github.com/o/priv/pull/2'}},
+                        {'key': 'o/gone#3', 'ok': True, 'observed_at': '2026-12-07T00:00:00Z', 'value': {'state': 'open', 'title': 'Old Gone', 'comments': 5, 'review_comments': 1, 'merged_at': None, 'updated_at': '2026-12-07T00:00:00Z', 'url': 'https://github.com/o/gone/pull/3'}},
+                        {'key': 'o/missing#4', 'ok': True, 'observed_at': '2026-12-06T00:00:00Z', 'value': {'state': 'open', 'title': 'Old Issue', 'comments': 2, 'updated_at': '2026-12-06T00:00:00Z', 'url': 'https://github.com/o/missing/issues/4'}},
+                    ]
+                }]
+            }))
+            with patch.object(c.subprocess, 'run', side_effect=fake_run):
+                direct = c.fetch_batch_distributions(items)
+                self.assertTrue(direct['o/ok#1']['ok'])
+                self.assertFalse(direct['o/priv#2']['ok'])
+                self.assertIn('Public repository required', str(direct['o/priv#2']['error']))
+                self.assertFalse(direct['o/gone#3']['ok'])
+                self.assertFalse(direct['o/missing#4']['ok'])
+                failures = c.collect(root)
+            snap = json.loads((root / 'data/snapshot.json').read_text())
+        self.assertEqual(failures, 3)
+        dists = snap['projects'][0]['distribution_status']
+        self.assertTrue(dists[0]['ok'])
+        self.assertEqual(dists[0]['value']['title'], 'Healthy')
+        self.assertFalse(dists[1]['ok'])
+        self.assertEqual(dists[1]['observed_at'], '2026-12-08T00:00:00Z')
+        self.assertEqual(dists[1]['value']['title'], 'Old Priv')
+        self.assertFalse(dists[2]['ok'])
+        self.assertEqual(dists[2]['observed_at'], '2026-12-07T00:00:00Z')
+        self.assertEqual(dists[2]['value']['comments'], 5)
+        self.assertFalse(dists[3]['ok'])
+        self.assertEqual(dists[3]['observed_at'], '2026-12-06T00:00:00Z')
+        self.assertEqual(dists[3]['value']['title'], 'Old Issue')
+
+    def test_batch_distributions_rate_limit_skips_rest_and_zero_items_skips_graphql(self):
+        with patch.object(c, 'api', side_effect=AssertionError('must not call api for 0 live items')):
+            self.assertEqual(c.fetch_batch_distributions([{'kind': 'github_pr', 'repo': 'o/f', 'number': 1, 'freeze': True}]), {})
+
+        rest_calls = []
+
+        def fake_api(path, query=None):
+            if path == 'graphql' and query and 'stargazerCount' in query:
+                return {'data': {'r0': {'isPrivate': False, 'isArchived': False, 'pushedAt': '2026-12-10T00:00:00Z', 'stargazerCount': 1, 'forkCount': 0, 'watchers': {'totalCount': 0}}}}
+            if path == 'graphql':
+                return {'data': None, 'errors': [{'type': 'RATE_LIMITED', 'message': 'API rate limit exceeded'}]}
+            if '/pulls/' in path or path.endswith('/issues/2'):
+                rest_calls.append(path)
+            return []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / 'data').mkdir()
+            (root / 'data/registry.json').write_text(json.dumps({
+                'schema': 1, 'account': 'xudukongju', 'timezone': 'Asia/Shanghai',
+                'projects': [{'id': 'ctx', 'repo': 'xudukongju/ctx', 'discussions': [], 'distributions': [
+                    {'kind': 'github_pr', 'repo': 'o/a', 'number': 1, 'label': 'a#1', 'url': 'https://github.com/o/a/pull/1'},
+                    {'kind': 'github_issue', 'repo': 'o/b', 'number': 2, 'label': 'b#2', 'url': 'https://github.com/o/b/issues/2'},
+                ]}],
+                'followups': []
+            }))
+            (root / 'data/releases.json').write_text(json.dumps({'entries': []}))
+            with patch.object(c, 'api', side_effect=fake_api):
+                failures = c.collect(root)
+            snap = json.loads((root / 'data/snapshot.json').read_text())
+        self.assertEqual(rest_calls, [])
+        self.assertEqual(failures, 2)
+        for dist in snap['projects'][0]['distribution_status']:
+            self.assertFalse(dist['ok'])
+            self.assertIn('限流', dist['error'])
+
 
 if __name__ == '__main__':
     unittest.main()

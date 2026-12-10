@@ -113,6 +113,11 @@ export function distributionSummary(projects){
   const unknown=liveItems.filter(d=>!d.value).length;
   return {merged,open,closed,unknown,total:liveItems.length,hasFailure:liveItems.some(d=>!d.ok)};
 }
+export function chartScale(values=[]){
+  const peak=values.reduce((m,v)=>typeof v==='number'&&Number.isFinite(v)&&v>m?v:m,0);
+  const maxVal=Math.max(2,Math.ceil(peak));
+  return {minVal:0,mid:Math.round(maxVal/2),maxVal};
+}
 export function freshness(data,now=Date.now()){const age=(now-Date.parse(data.generated_at))/60000;const failed=data.projects.flatMap(sources).filter(s=>!s.ok);return {age,failed,stale:!Number.isFinite(age)||age>45}}
 export function matches(value,query){return JSON.stringify(value).toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())}
 export function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
