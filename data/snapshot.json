@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-10T04:50:45.788662Z",
+  "generated_at": "2026-12-10T07:41:55.652521Z",
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "collection_interval_minutes": 15,
@@ -22,8 +22,8 @@
       ],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -35,8 +35,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -59,16 +59,16 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": [],
         "error": null
       },
       "promotions": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "value": {
             "url": "https://github.com/agentskills/agentskills/discussions/661",
             "title": "Skill Artifact Check: an offline check for stale Skill ZIPs and missing helpers",
@@ -109,8 +109,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -122,8 +122,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": [
           {
             "tag": "v0.2.0a1",
@@ -162,8 +162,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": [],
         "error": null
       },
@@ -250,8 +250,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -263,8 +263,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": [
           {
             "tag": "v0.2.0",
@@ -292,8 +292,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": [],
         "error": null
       },
@@ -301,8 +301,8 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "value": {
             "ecosystem": "npm",
             "name": "ctx-surgeon",
@@ -329,8 +329,8 @@
       "distribution_status": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "value": {
             "state": "open",
             "title": "Add ctx-surgeon — local cache-cliff autopsy, Turn-0 tax preflight, and surgical session trimmer",
@@ -350,8 +350,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "value": {
             "state": "open",
             "title": "Add ctx-surgeon to CLI Tools",
@@ -370,8 +370,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "value": {
             "state": "open",
             "title": "[Submission] ctx-surgeon — local CLI + browser workbench for inspecting/forking Claude Code JSONL sessions (Tools & Utilities)",
@@ -394,7 +394,7 @@
           "number": 411,
           "frozen": true,
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
           "observed_at": "2026-12-05T22:53:29Z",
           "error": null,
           "value": {
@@ -415,8 +415,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "error": null,
           "value": {
             "state": "published",
@@ -430,8 +430,8 @@
           "label": "掘金",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "error": null,
           "value": {
             "state": "published",
@@ -446,8 +446,8 @@
           "label": "r/ClaudeCode",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "error": null,
           "value": {
             "state": "planned",
@@ -521,8 +521,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -534,8 +534,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -549,8 +549,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": [],
         "error": null
       },
@@ -558,8 +558,8 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "value": {
             "ecosystem": "npm",
             "name": "wrangler-local-mcp",
@@ -586,8 +586,8 @@
       "distribution_status": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "value": {
             "state": "open",
             "title": "Add xudukongju/wrangler-local-mcp to Developer Tools",
@@ -606,8 +606,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "value": {
             "state": "open",
             "title": "Add wrangler-local-mcp to MCP Servers and Directories",
@@ -626,8 +626,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "value": {
             "state": "open",
             "title": "Add wrangler-local-mcp to Development & Workflow",
@@ -652,8 +652,8 @@
           "label": "Glama",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "error": null,
           "value": {
             "state": "listed",
@@ -668,8 +668,8 @@
           "label": "MCP Registry",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "error": null,
           "value": {
             "state": "published",
@@ -684,8 +684,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "error": null,
           "value": {
             "state": "published",
@@ -720,8 +720,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -733,8 +733,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -748,8 +748,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": [],
         "error": null
       },
@@ -757,8 +757,8 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "value": {
             "ecosystem": "npm",
             "name": "policywhy",
@@ -784,8 +784,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "error": null,
           "value": {
             "state": "published",
@@ -836,8 +836,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -849,8 +849,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -873,8 +873,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": [],
         "error": null
       },
@@ -882,8 +882,8 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "value": {
             "ecosystem": "npm",
             "name": "difftruth",
@@ -909,8 +909,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "error": null,
           "value": {
             "state": "published",
@@ -924,8 +924,8 @@
           "label": "Firefox AMO",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "error": null,
           "value": {
             "state": "submitted",
@@ -940,8 +940,8 @@
           "label": "Edge Add-ons",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "error": null,
           "value": {
             "state": "submitted",
@@ -958,7 +958,7 @@
       "summary": "VS Code / Cursor Git 多 worktree 可视化雷达：分支归属、落后/超前、确定性 git merge-tree 合并冲突预演与可安全清理陈旧工作区识别。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-10 公开首发 v0.1.0（23/25 强 GO，GitHub / npm / Open VSX / VSMP 四库零撞车）：10 Topics，40 位 SHA pinned Actions + Dependabot；CI 48469147609 6/6 全绿（Ubuntu/macOS/Windows × Node 20/22）；独立对抗二审首审 REQUEST_CHANGES（C1/C2/H1/H2/M1/M2）全量根治后 focused recheck 终审 GO（本机 node@20.20.2 实测 34/34 与 4 组 git merge-tree oracle 一致）；Release 附 worktreeradar-0.1.0.vsix（50,712 B，SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df）与 SHA256SUMS.txt，独立目录 shasum/unzip/npm pack demo 实测全通。npm 与 Open VSX 待用户授权一键发布，尚无经确认的外部采用证据",
+      "adoption_note": "2026-12-10 公开首发 v0.1.0（23/25 强 GO，GitHub / npm / Open VSX / VSMP 四库零撞车）：10 Topics，40 位 SHA pinned Actions + Dependabot；CI 48469147609 6/6 全绿（Ubuntu/macOS/Windows × Node 20/22）；独立对抗二审首审 REQUEST_CHANGES（C1/C2/H1/H2/M1/M2）全量根治后 focused recheck 终审 GO（本机 node@20.20.2 实测 34/34 与 4 组 git merge-tree oracle 一致）；Release 附 worktreeradar-0.1.0.vsix（50,712 B，SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df）与 SHA256SUMS.txt，独立目录 shasum/unzip/npm pack demo 实测全通。npm 已于 2026-12-10 正式上线（dist-tags.latest=0.1.0，bin bin/worktreeradar.mjs；npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）并冷缓存实测 npx --yes worktreeradar@0.1.0 --help / demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。Open VSX 待用户完成 Eclipse Foundation 账号与 Publisher Agreement 签署，尚无经确认的外部采用证据",
       "packages": [
         {
           "ecosystem": "npm",
@@ -970,9 +970,9 @@
           "kind": "registry",
           "channel": "npm",
           "label": "npm",
-          "status": "pending_publish",
-          "url": null,
-          "note": "worktreeradar@0.1.0 待用户授权一键发布"
+          "status": "published",
+          "url": "https://www.npmjs.com/package/worktreeradar",
+          "note": "worktreeradar@0.1.0 已正式发布（2026-12-10，dist-tags.latest=0.1.0）；冷缓存 npx --yes --help / demo 冒烟 exit 0"
         },
         {
           "kind": "registry",
@@ -980,14 +980,14 @@
           "label": "Open VSX",
           "status": "pending_publish",
           "url": null,
-          "note": "xudukongju.worktreeradar 待用户授权一键发布（免费，直达 Cursor/Windsurf/VSCodium/Trae）"
+          "note": "xudukongju.worktreeradar 待发布（免费，直达 Cursor/Windsurf/VSCodium/Trae）：GitHub OAuth 已登录 xudukongju，卡在 Eclipse Foundation 账号注册/登录与免费 Publisher Agreement 签署"
         }
       ],
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -999,8 +999,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -1023,8 +1023,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-10T04:50:45.788662Z",
-        "observed_at": "2026-12-10T04:50:45.788662Z",
+        "checked_at": "2026-12-10T07:41:55.652521Z",
+        "observed_at": "2026-12-10T07:41:55.652521Z",
         "value": [],
         "error": null
       },
@@ -1032,13 +1032,13 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "value": {
             "ecosystem": "npm",
             "name": "worktreeradar",
-            "published": false,
-            "latest_version": null,
+            "published": true,
+            "latest_version": "0.1.0",
             "downloads_7d": 0,
             "downloads_30d": 0,
             "period_7d": null,
@@ -1059,13 +1059,13 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "error": null,
           "value": {
-            "state": "pending_publish",
-            "url": null,
-            "note": "worktreeradar@0.1.0 待用户授权一键发布"
+            "state": "published",
+            "url": "https://www.npmjs.com/package/worktreeradar",
+            "note": "worktreeradar@0.1.0 已正式发布（2026-12-10，dist-tags.latest=0.1.0）；冷缓存 npx --yes --help / demo 冒烟 exit 0"
           }
         },
         {
@@ -1075,13 +1075,13 @@
           "label": "Open VSX",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-10T04:50:45.788662Z",
-          "observed_at": "2026-12-10T04:50:45.788662Z",
+          "checked_at": "2026-12-10T07:41:55.652521Z",
+          "observed_at": "2026-12-10T07:41:55.652521Z",
           "error": null,
           "value": {
             "state": "pending_publish",
             "url": null,
-            "note": "xudukongju.worktreeradar 待用户授权一键发布（免费，直达 Cursor/Windsurf/VSCodium/Trae）"
+            "note": "xudukongju.worktreeradar 待发布（免费，直达 Cursor/Windsurf/VSCodium/Trae）：GitHub OAuth 已登录 xudukongju，卡在 Eclipse Foundation 账号注册/登录与免费 Publisher Agreement 签署"
           }
         }
       ]
@@ -1339,17 +1339,17 @@
         },
         {
           "url": "https://www.npmjs.com/package/worktreeradar",
-          "channel": "npm registry（worktreeradar@0.1.0，待用户授权一键发布）",
-          "status": "pending_user_authorization"
+          "channel": "npm registry（worktreeradar@0.1.0，dist-tags.latest=0.1.0，npx worktreeradar）",
+          "status": "published_verified"
         },
         {
           "url": "https://open-vsx.org/extension/xudukongju/worktreeradar",
-          "channel": "Open VSX Registry（xudukongju.worktreeradar，免费直达 Cursor/Windsurf/VSCodium/Trae，待用户授权一键发布）",
+          "channel": "Open VSX Registry（xudukongju.worktreeradar，免费直达 Cursor/Windsurf/VSCodium/Trae；GitHub OAuth 已登录 xudukongju，待 Eclipse Foundation 账号注册/登录与免费 Publisher Agreement 签署）",
           "status": "pending_user_authorization"
         }
       ],
       "external_adoption": null,
-      "follow_up": "npm（worktreeradar@0.1.0）与 Open VSX Registry（xudukongju.worktreeradar，免费）发布物料已备于 operations/launch-kits/2026-12-10-worktreeradar.md，待用户授权后一键发布并冷装实测；发布后按 launch kit 推进 VS Code Marketplace / 生态目录与社区首发。"
+      "follow_up": "npm 已于 2026-12-10 正式发布并冷缓存实测核验：https://www.npmjs.com/package/worktreeradar ，dist-tags.latest=0.1.0、bin bin/worktreeradar.mjs（npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）；npx --yes worktreeradar@0.1.0 --help 与 npx --yes worktreeradar@0.1.0 demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。剩余两道真人门禁：① Open VSX（xudukongju.worktreeradar）GitHub OAuth 已登录 xudukongju，但 first-broker-login 不允许仅靠 GitHub 首次自动建号，待完成 Eclipse Foundation 账号注册/登录与免费 Open VSX Publisher Agreement 签署后即可创建 xudukongju namespace 并 ovsx publish；② npm OIDC Trusted Publishing（publish-npm.yml 五仓均已备妥）0/5 已绑定，npm 保存 Set up connection 触发独立写操作级 Security Key 2FA 且 Allow npm publish 默认未勾需手动勾选。签署/绑定完成后按 operations/launch-kits/2026-12-10-worktreeradar.md 推进 VS Code Marketplace / 生态目录与社区首发。"
     }
   ],
   "followups": [
@@ -1698,11 +1698,11 @@
       "id": "worktreeradar-v010-npm-openvsx-launch",
       "project": "worktreeradar",
       "status": "open",
-      "title": "worktreeradar v0.1.0：npm 与 Open VSX 一键发布（待用户授权）后执行社区首发",
-      "owner": "用户（授权）/ 运营助手（发布后核验与分发）",
+      "title": "worktreeradar v0.1.0：npm 已发布核验；仅剩 Open VSX Eclipse 协议签署与可选 npm OIDC 绑定",
+      "owner": "用户（Eclipse 账号/协议签署与 Security Key 2FA 操作）/ 运营助手（发布后核验与分发）",
       "due": "2026-12-13",
       "source": "https://github.com/xudukongju/worktreeradar/releases/tag/v0.1.0",
-      "note": "2026-12-10 公开首发 v0.1.0（五号旗舰，23/25 强 GO，GitHub / npm / Open VSX / VSMP 四库零撞车）：10 Topics，40 位 SHA pinned Actions + Dependabot；CI 48469147609 6/6 矩阵全绿（Ubuntu/macOS/Windows × Node 20/22）；独立对抗二审首审 REQUEST_CHANGES（C1/C2/H1/H2/M1/M2）全量根治后 focused recheck 终审 GO（本机 node@20.20.2 实测 34/34 与 4 组 git merge-tree oracle 一致）；Release 附 worktreeradar-0.1.0.vsix（50,712 B，SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df）与 SHA256SUMS.txt，独立临时目录下载实测 shasum -a 256 -c、unzip -t（10/10 OK）与 npm pack 全新目录安装 worktreeradar demo 全通。npm（worktreeradar@0.1.0）与 Open VSX Registry（xudukongju.worktreeradar，免费直达 Cursor/Windsurf/VSCodium/Trae）待用户授权一键发布；首发物料包 operations/launch-kits/2026-12-10-worktreeradar.md，发布后冷装实测并推进 VS Code Marketplace / 生态目录与社区首发。",
+      "note": "2026-12-10 公开首发 v0.1.0（五号旗舰，23/25 强 GO，GitHub / npm / Open VSX / VSMP 四库零撞车）：10 Topics，40 位 SHA pinned Actions + Dependabot；CI 48469147609 6/6 矩阵全绿（Ubuntu/macOS/Windows × Node 20/22）；独立对抗二审首审 REQUEST_CHANGES（C1/C2/H1/H2/M1/M2）全量根治后 focused recheck 终审 GO（本机 node@20.20.2 实测 34/34 与 4 组 git merge-tree oracle 一致）；Release 附 worktreeradar-0.1.0.vsix（50,712 B，SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df）与 SHA256SUMS.txt，独立临时目录下载实测 shasum -a 256 -c、unzip -t（10/10 OK）与 npm pack 全新目录安装 worktreeradar demo 全通。npm 已于 2026-12-10 正式发布并实测核验：https://www.npmjs.com/package/worktreeradar ，dist-tags.latest=0.1.0、bin bin/worktreeradar.mjs（npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）；冷缓存 npx --yes worktreeradar@0.1.0 --help 与 npx --yes worktreeradar@0.1.0 demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。剩余两道真人门禁：① Open VSX（xudukongju.worktreeradar，免费直达 Cursor/Windsurf/VSCodium/Trae）GitHub OAuth 已登录 xudukongju，卡在 Eclipse Foundation 账号注册/登录与免费 Open VSX Publisher Agreement 签署（first-broker-login 不允许仅靠 GitHub 首次自动建号），签署后创建 xudukongju namespace 并 ovsx publish；② npm OIDC Trusted Publishing（publish-npm.yml 五仓均已备妥）0/5 已绑定，npm 保存 Set up connection 触发独立写操作级 Security Key 2FA 且 Allow npm publish 默认未勾需手动勾选。首发物料包 operations/launch-kits/2026-12-10-worktreeradar.md，Open VSX 发布后冷装实测并推进 VS Code Marketplace / 生态目录与社区首发。",
       "updated_at": "2026-12-10T23:00:00+08:00"
     }
   ],
@@ -32427,6 +32427,404 @@
     },
     {
       "at": "2026-12-10T04:50:45.788662Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T05:00:21.312Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T05:00:21.312Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T05:00:21.312Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 507,
+      "npm_30d": 507
+    },
+    {
+      "at": "2026-12-10T05:00:21.312Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 364,
+      "npm_30d": 364
+    },
+    {
+      "at": "2026-12-10T05:00:21.312Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T05:00:21.312Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T05:00:21.312Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T05:45:21.266Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T05:45:21.266Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T05:45:21.266Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 507,
+      "npm_30d": 507
+    },
+    {
+      "at": "2026-12-10T05:45:21.266Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 364,
+      "npm_30d": 364
+    },
+    {
+      "at": "2026-12-10T05:45:21.266Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T05:45:21.266Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T05:45:21.266Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T06:15:21.271Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T06:15:21.271Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T06:15:21.271Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 507,
+      "npm_30d": 507
+    },
+    {
+      "at": "2026-12-10T06:15:21.271Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 364,
+      "npm_30d": 364
+    },
+    {
+      "at": "2026-12-10T06:15:21.271Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T06:15:21.271Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T06:15:21.271Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T06:30:21.218Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T06:30:21.218Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T06:30:21.218Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T06:30:21.218Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T06:30:21.218Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T06:30:21.218Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T06:30:21.218Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T06:45:21.216Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T06:45:21.216Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T06:45:21.216Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 507,
+      "npm_30d": 507
+    },
+    {
+      "at": "2026-12-10T06:45:21.216Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 364,
+      "npm_30d": 364
+    },
+    {
+      "at": "2026-12-10T06:45:21.216Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T06:45:21.216Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T06:45:21.216Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T07:15:21.362Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T07:15:21.362Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T07:15:21.362Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 507,
+      "npm_30d": 507
+    },
+    {
+      "at": "2026-12-10T07:15:21.362Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 364,
+      "npm_30d": 364
+    },
+    {
+      "at": "2026-12-10T07:15:21.362Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T07:15:21.362Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T07:15:21.362Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T07:30:21.299Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T07:30:21.299Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T07:30:21.299Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T07:30:21.299Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T07:30:21.299Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T07:30:21.299Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T07:30:21.299Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T07:41:55.652521Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T07:41:55.652521Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-10T07:41:55.652521Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 507,
+      "npm_30d": 507
+    },
+    {
+      "at": "2026-12-10T07:41:55.652521Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 364,
+      "npm_30d": 364
+    },
+    {
+      "at": "2026-12-10T07:41:55.652521Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T07:41:55.652521Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-10T07:41:55.652521Z",
       "project": "worktreeradar",
       "stars": 0,
       "forks": 0,
