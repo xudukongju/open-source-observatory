@@ -252,17 +252,17 @@
         },
         {
           "url": "https://www.npmjs.com/package/worktreeradar",
-          "channel": "npm registry（worktreeradar@0.1.0，待用户授权一键发布）",
-          "status": "pending_user_authorization"
+          "channel": "npm registry（worktreeradar@0.1.0，dist-tags.latest=0.1.0，npx worktreeradar）",
+          "status": "published_verified"
         },
         {
           "url": "https://open-vsx.org/extension/xudukongju/worktreeradar",
-          "channel": "Open VSX Registry（xudukongju.worktreeradar，免费直达 Cursor/Windsurf/VSCodium/Trae，待用户授权一键发布）",
+          "channel": "Open VSX Registry（xudukongju.worktreeradar，免费直达 Cursor/Windsurf/VSCodium/Trae；GitHub OAuth 已登录 xudukongju，待 Eclipse Foundation 账号注册/登录与免费 Publisher Agreement 签署）",
           "status": "pending_user_authorization"
         }
       ],
       "external_adoption": null,
-      "follow_up": "npm（worktreeradar@0.1.0）与 Open VSX Registry（xudukongju.worktreeradar，免费）发布物料已备于 operations/launch-kits/2026-12-10-worktreeradar.md，待用户授权后一键发布并冷装实测；发布后按 launch kit 推进 VS Code Marketplace / 生态目录与社区首发。"
+      "follow_up": "npm 已于 2026-12-10 正式发布并冷缓存实测核验：https://www.npmjs.com/package/worktreeradar ，dist-tags.latest=0.1.0、bin bin/worktreeradar.mjs（npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）；npx --yes worktreeradar@0.1.0 --help 与 npx --yes worktreeradar@0.1.0 demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。剩余两道真人门禁：① Open VSX（xudukongju.worktreeradar）GitHub OAuth 已登录 xudukongju，但 first-broker-login 不允许仅靠 GitHub 首次自动建号，待完成 Eclipse Foundation 账号注册/登录与免费 Open VSX Publisher Agreement 签署后即可创建 xudukongju namespace 并 ovsx publish；② npm OIDC Trusted Publishing（publish-npm.yml 五仓均已备妥）0/5 已绑定，npm 保存 Set up connection 触发独立写操作级 Security Key 2FA 且 Allow npm publish 默认未勾需手动勾选。签署/绑定完成后按 operations/launch-kits/2026-12-10-worktreeradar.md 推进 VS Code Marketplace / 生态目录与社区首发。"
     }
   ]
 }
