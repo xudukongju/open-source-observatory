@@ -160,13 +160,13 @@
           "status": "submitted_pending_review"
         },
         {
-          "url": "https://juejin.cn/spost/7716851918438989860",
-          "channel": "稀土掘金（开发工具分类，ctx-surgeon v0.2.0 技术首发）",
-          "status": "submitted_pending_review"
+          "url": "https://juejin.cn/post/7716851918438989860",
+          "channel": "稀土掘金（开发工具分类，ctx-surgeon v0.2.0 技术首发，已正式过审公开）",
+          "status": "published_verified"
         }
       ],
       "external_adoption": null,
-      "follow_up": "ctx-surgeon@0.2.0 npm 已发布并冷缓存 npx 实测 exit 0。2026-12-09 实时遥测：0⭐/0 forks/0 open issues，14d clones 96（unique 43）、views 2（unique 2），npm 7d downloads 495（较 12-08 的 309 +186）。4 条生态目录 PR/Issue：rohitg00/awesome-claude-code-toolkit#1032（OPEN/MERGEABLE，2026-12-09 已在 fork 推送 commit 83db106 精准限定报告脱敏范围并发布事实回复 #issuecomment-7536760425 说明 npm latest 已为 0.2.0）与 jqueryscript/awesome-claude-code#1112、ai-for-developers/awesome-ai-coding-tools#1537 仍 open，acvnace/awesome-vibe-coding-resources#411 已 closed。r/ClaudeCode 与 r/codex v0.2 数据实证帖草稿已备，待 u/mkongyue 度过新号冷却期后按 Rule 5 合规发布；2026-12-18 仓库满 14 天后走官方 recommend-resource.yml 模板提交 hesreallyhim/awesome-claude-code（59.5k⭐）。"
+      "follow_up": "ctx-surgeon@0.2.0 npm 已发布并冷缓存 npx 实测 exit 0。2026-12-10 实时遥测：0⭐/0 forks/0 open issues，CI success（run 48235651428），14d clones 119（unique 56，+23/+13）、views 2（unique 2），npm 0.2.0 7d/30d downloads 507（+12）。稀土掘金首发文已于 2026-12-10 正式过审转为公开链接 https://juejin.cn/post/7716851918438989860（匿名 curl HTTP 200 核验，阅读 9）。4 条生态目录 PR/Issue：rohitg00/awesome-claude-code-toolkit#1032（OPEN/MERGEABLE，2026-12-09 已在 fork 推送 commit 83db106 精准限定报告脱敏范围并发布事实回复 #issuecomment-7536760425 说明 npm latest 已为 0.2.0）与 jqueryscript/awesome-claude-code#1112、ai-for-developers/awesome-ai-coding-tools#1537 仍 open 且无新维护者回复，acvnace/awesome-vibe-coding-resources#411 已 closed。r/ClaudeCode 与 r/codex v0.2 数据实证帖草稿已备，待 u/mkongyue 度过新号冷却期后按 Rule 5 合规发布；2026-12-18 仓库满 14 天后走官方 recommend-resource.yml 模板提交 hesreallyhim/awesome-claude-code（59.5k⭐）。"
     },
     {
       "date": "2026-12-08",
@@ -230,7 +230,39 @@
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-09 实态：difftruth@0.1.0 已三端同步起跑——(1) npm（https://www.npmjs.com/package/difftruth）上线并冷缓存实测通过，已接入 publish-npm.yml OIDC；(2) Firefox AMO（https://addons.mozilla.org/en-US/firefox/addon/difftruth/，状态 Awaiting Review，0 errors，含扩展包、干净源码包、128px 图标与 1280×800 亮/暗双截图）；(3) Microsoft Edge Add-ons 已完成 $0 免费个人开发者注册并提交审核（状态 In review，Product ID 6c156c36-259e-4fb3-9545-f0ec45fb7557，Store ID 0RDCKFP3WN2X，CRX ID djgnbjgjphfaidnahhekdkciipgckhek；需留意 xudukongju@gmail.com 是否有微软开发者账号核验邮件，另下次发 v0.1.1+ 时把 manifest.base.json description 收紧到 ≤132 字符以直出 Edge 合规包）。任一商店过审后立刻提 awesome-browser-extensions-for-github（3.3k⭐）与 Show HN。"
+      "follow_up": "2026-12-10 实态：difftruth@0.1.0 持续在审——(1) npm（https://www.npmjs.com/package/difftruth）正式 online；(2) Firefox AMO v0.1.0 仍 Awaiting Review；(3) Microsoft Edge Partner Center（Product ID 6c156c36-259e-4fb3-9545-f0ec45fb7557）仍 In review，Gmail 无新审稿或账号验证邮件；0⭐/0 forks/0 open issues，CI success（run 48235663669），14d clones 0/0、views 0/0。任一商店过审后立刻提 awesome-browser-extensions-for-github（3.3k⭐）与 Show HN；下次发 v0.1.1+ 时把 manifest.base.json description 收紧到 ≤132 字符以直出 Edge 合规包。"
+    },
+    {
+      "date": "2026-12-10",
+      "project": "worktreeradar",
+      "version": "0.1.0",
+      "status": "published",
+      "problem": "AI Coding Agent 多开并行开发时，Git 多 worktree 的真实状态（分支归属、落后/超前、潜在合并冲突、可安全清理的陈旧工作区）在 VS Code / Cursor 编辑器内完全不可见，只能手工逐目录跑 git 命令排查",
+      "new_explanation": "补齐 VS Code / Cursor 扩展战场的可视化 worktree 雷达：以确定性 git merge-tree oracle 预演合并冲突并用真实 git 输出对齐验证，不做臆测式扫描；独立对抗二审（C1/C2/H1/H2/M1/M2）全量根治后 34/34 自动化测试全绿，聚焦复审终审 GO。",
+      "repo": "https://github.com/xudukongju/worktreeradar",
+      "release": "https://github.com/xudukongju/worktreeradar/releases/tag/v0.1.0",
+      "ci": "https://github.com/xudukongju/worktreeradar/actions/runs/48469147609",
+      "evidence": "operations/research/2026-12-10-flagship5-scout.md",
+      "acceptance": "调研定标 23/25 强 GO（GitHub / npm / Open VSX / VSMP 四库零撞车，对照淘汰候选 B AI Rules 体检 17/25 与候选 C VSIX 后门审计 17/25）；独立二审首审 REQUEST_CHANGES（C1/C2/H1/H2/M1/M2）全量根治，focused recheck 终审 GO；本机 node@20.20.2 实测 34/34 自动化测试通过与 4 组 git merge-tree oracle 一致；CI 48469147609 6/6 全绿（Ubuntu/macOS/Windows × Node 20/22）；10 Topics，40 位 SHA pinned Actions + Dependabot；Release 附 worktreeradar-0.1.0.vsix（50,712 B，SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df）与 SHA256SUMS.txt，独立临时目录下载实测 shasum -a 256 -c、unzip -t（10/10 OK）与 npm pack 全新目录安装 worktreeradar demo 全通",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/worktreeradar/releases/tag/v0.1.0",
+          "channel": "GitHub Public Repo + Release v0.1.0（VSIX 资产 + SHA256SUMS）+ 10 Topics",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://www.npmjs.com/package/worktreeradar",
+          "channel": "npm registry（worktreeradar@0.1.0，待用户授权一键发布）",
+          "status": "pending_user_authorization"
+        },
+        {
+          "url": "https://open-vsx.org/extension/xudukongju/worktreeradar",
+          "channel": "Open VSX Registry（xudukongju.worktreeradar，免费直达 Cursor/Windsurf/VSCodium/Trae，待用户授权一键发布）",
+          "status": "pending_user_authorization"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "npm（worktreeradar@0.1.0）与 Open VSX Registry（xudukongju.worktreeradar，免费）发布物料已备于 operations/launch-kits/2026-12-10-worktreeradar.md，待用户授权后一键发布并冷装实测；发布后按 launch kit 推进 VS Code Marketplace / 生态目录与社区首发。"
     }
   ]
 }

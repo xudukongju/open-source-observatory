@@ -67,7 +67,7 @@ test('feedbackState classifies completed closed issues as resolved',async()=>{
 });
 test('private repositories are never enumerated',async()=>{
  const paths=[];const r=await collect({...registry,projects:[{id:'test',repo:'xudukongju/test'}]},ledger,empty,async p=>{paths.push(p);return {private:true}},checked);
- assert.deepEqual(paths,['repos/xudukongju/test']);assert.equal(r.projects[0].issues.value,null);assert.equal(r.projects[0].releases.ok,false);
+ assert.deepEqual(paths,['graphql','repos/xudukongju/test']);assert.equal(r.projects[0].issues.value,null);assert.equal(r.projects[0].releases.ok,false);
 });
 test('REST pagination reads next page',async()=>assert.equal((await pages(async p=>p.endsWith('page=1')?Array(100).fill(1):[2],'repos/a/b/issues')).length,101));
 test('GraphQL repeated cursor fails rather than truncating',async()=>{
@@ -244,11 +244,37 @@ test('npmDownloadsPoint supports single and scoped packages cleanly',async()=>{
  assert.equal(calls.length,2);
 });
 
+test('batched GraphQL repo metrics replace per-project REST calls and fall back cleanly',async()=>{
+ const multi={...registry,projects:[{id:'a',repo:'xudukongju/a'},{id:'b',repo:'xudukongju/b'}]};
+ const paths=[];
+ const batched=await collect(multi,ledger,empty,async(path,query)=>{
+  paths.push(path);
+  if(path==='graphql'&&query&&query.includes('stargazerCount')) return {data:{r0:{isPrivate:false,isArchived:false,pushedAt:checked,stargazerCount:5,forkCount:1,watchers:{totalCount:2}},r1:{isPrivate:false,isArchived:false,pushedAt:checked,stargazerCount:7,forkCount:0,watchers:{totalCount:1}}}};
+  if(path==='graphql') return {data:{repository:{isPrivate:false,discussion:null}}};
+  return [];
+ },checked);
+ assert.equal(batched.projects[0].metrics.value.stargazers_count,5);
+ assert.equal(batched.projects[0].metrics.value.subscribers_count,2);
+ assert.equal(batched.projects[1].metrics.value.stargazers_count,7);
+ assert.deepEqual(batched.projects.map(p=>p.metrics.ok),[true,true]);
+ assert.ok(!paths.includes('repos/xudukongju/a')&&!paths.includes('repos/xudukongju/b'),'per-repo REST metrics must not fire when batch succeeds');
+ // Batch failure (missing aliases) falls back to per-repo REST for every project.
+ const restPaths=[];
+ const fallback=await collect(multi,ledger,empty,async path=>{
+  restPaths.push(path);
+  if(path==='graphql') return {data:{repository:{isPrivate:false,discussion:node}}};
+  if(path==='repos/xudukongju/a'||path==='repos/xudukongju/b') return {private:false,stargazers_count:1,forks_count:0,subscribers_count:0,archived:false,pushed_at:checked};
+  return [];
+ },checked);
+ assert.deepEqual(fallback.projects.map(p=>p.metrics.ok),[true,true]);
+ assert.ok(restPaths.includes('repos/xudukongju/a')&&restPaths.includes('repos/xudukongju/b'));
+});
+
 test('real data/registry.json fits well within Cloudflare Worker subrequest budget (<= 35 HTTP fetches)',async()=>{
  const realRegistry=JSON.parse(fs.readFileSync(new URL('../data/registry.json',import.meta.url),'utf8'));
  const realLedger=JSON.parse(fs.readFileSync(new URL('../data/releases.json',import.meta.url),'utf8'));
  let httpCalls=0;
- const mockFetch=async url=>{
+ const mockFetch=async(url,opts)=>{
   httpCalls++;
   if(url===ROOT+'registry.json') return Response.json(realRegistry);
   if(url===ROOT+'releases.json') return Response.json(realLedger);
@@ -261,7 +287,15 @@ test('real data/registry.json fits well within Cloudflare Worker subrequest budg
    if(url.includes('wrangler-local-mcp')) return Response.json({version:'0.1.0'});
    return new Response('Not Found',{status:404});
   }
-  if(url==='https://api.github.com/graphql') return Response.json({data:{repository:{isPrivate:false,discussion:node}}});
+  if(url==='https://api.github.com/graphql'){
+   const query=JSON.parse(opts?.body||'{}').query||'';
+   if(query.includes('stargazerCount')){
+    const data={};
+    for(const m of query.matchAll(/(r\d+):repository/g)) data[m[1]]={isPrivate:false,isArchived:false,pushedAt:checked,stargazerCount:0,forkCount:0,watchers:{totalCount:0}};
+    return Response.json({data});
+   }
+   return Response.json({data:{repository:{isPrivate:false,discussion:node}}});
+  }
   if(url.includes('/pulls/')) return Response.json({state:'open',merged:false,merged_at:null,title:'PR',comments:1,review_comments:0,updated_at:checked,html_url:'https://github.com/x/y/pull/1',base:{repo:{private:false}}});
   if(url.match(/\/issues\/\d+$/)) return Response.json({state:'open',title:'Issue',comments:0,updated_at:checked,html_url:'https://github.com/x/y/issues/1'});
   if(url.match(/^https:\/\/api\.github\.com\/repos\/xudukongju\/[^/]+$/)) return Response.json({private:false,stargazers_count:0,forks_count:0,subscribers_count:0,archived:false,pushed_at:checked});

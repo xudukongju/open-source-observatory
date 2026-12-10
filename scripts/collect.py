@@ -190,6 +190,43 @@ def metrics(repo):
     return {k: r[k] for k in ['stargazers_count', 'forks_count', 'subscribers_count', 'pushed_at', 'archived']}
 
 
+def _validate_batch_metrics(entry):
+    if not isinstance(entry, dict):
+        raise RuntimeError('批量指标响应缺少仓库数据')
+    if (not isinstance(entry.get('isPrivate'), bool) or not isinstance(entry.get('isArchived'), bool)
+            or not isinstance(entry.get('stargazerCount'), int) or isinstance(entry.get('stargazerCount'), bool)
+            or not isinstance(entry.get('forkCount'), int) or isinstance(entry.get('forkCount'), bool)
+            or not isinstance((entry.get('watchers') or {}).get('totalCount'), int)
+            or isinstance((entry.get('watchers') or {}).get('totalCount'), bool)
+            or not isinstance(entry.get('pushedAt'), str)):
+        raise RuntimeError('批量指标响应格式无效')
+    return {
+        'private': entry['isPrivate'],
+        'stargazers_count': entry['stargazerCount'],
+        'forks_count': entry['forkCount'],
+        'subscribers_count': entry['watchers']['totalCount'],
+        'pushed_at': entry['pushedAt'],
+        'archived': entry['isArchived'],
+    }
+
+
+def batch_repo_metrics(repos):
+    """One GraphQL batch replaces one REST repos/<owner>/<name> call per project.
+
+    Any transport or shape failure raises so callers fall back to per-repo REST.
+    """
+    unique = list(dict.fromkeys(_repo_name(r) for r in repos))
+    parts = []
+    for i, repo in enumerate(unique):
+        owner, name = repo.split('/')
+        parts.append('r%d:repository(owner:%s,name:%s){isPrivate isArchived pushedAt stargazerCount forkCount watchers{totalCount}}'
+                     % (i, json.dumps(owner), json.dumps(name)))
+    data = api('graphql', 'query{' + ' '.join(parts) + '}').get('data')
+    if not isinstance(data, dict):
+        raise RuntimeError('批量指标响应格式无效')
+    return {repo: _validate_batch_metrics(data.get('r%d' % i)) for i, repo in enumerate(unique)}
+
+
 def releases(repo):
     return [{'tag': r['tag_name'], 'url': r['html_url'], 'published_at': r['published_at'],
              'prerelease': r['prerelease'], 'assets': [{'name': a['name'], 'downloads': a['download_count']} for a in r['assets']]}
@@ -369,6 +406,10 @@ def collect(root=ROOT, cloud_url=None):
     checked = now()
     prev = {p['id']: p for p in old.get('projects', [])}
     npm_cache = prefetch_npm(registry)
+    try:
+        batch_cache = batch_repo_metrics([c.get('repo') for c in registry['projects']])
+    except Exception:
+        batch_cache = None
     projects = []
     for config in registry['projects']:
         p = dict(config)
@@ -378,9 +419,11 @@ def collect(root=ROOT, cloud_url=None):
 
         def fetch_metrics(repo=repo):
             nonlocal public_repo
-            value = metrics(repo)
+            value = batch_cache[repo] if batch_cache is not None else metrics(repo)
+            if value.get('private') is not False:
+                raise RuntimeError('仅允许采集公开仓库')
             public_repo = True
-            return value
+            return {k: value[k] for k in ['stargazers_count', 'forks_count', 'subscribers_count', 'pushed_at', 'archived']}
 
         def require_public(fn):
             if not public_repo:

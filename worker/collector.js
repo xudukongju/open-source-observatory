@@ -244,6 +244,38 @@ export async function discussion(api, item, account) {
   }
   throw Error('Discussion pagination limit reached');
 }
+const METRIC_FIELDS = [['stargazers_count', 'stargazerCount'], ['forks_count', 'forkCount'], ['subscribers_count', 'watchers'], ['pushed_at', 'pushedAt'], ['archived', 'isArchived']];
+export function validateBatchMetricsShape(entry) {
+  if (!entry || typeof entry !== 'object') throw Error('Repository metrics missing in batch');
+  if (typeof entry.isPrivate !== 'boolean' || typeof entry.isArchived !== 'boolean' ||
+      typeof entry.stargazerCount !== 'number' || typeof entry.forkCount !== 'number' ||
+      typeof entry.watchers?.totalCount !== 'number' || typeof entry.pushedAt !== 'string') {
+    throw Error('Invalid batch metrics shape');
+  }
+  return {
+    private: entry.isPrivate,
+    stargazers_count: entry.stargazerCount,
+    forks_count: entry.forkCount,
+    subscribers_count: entry.watchers.totalCount,
+    pushed_at: entry.pushedAt,
+    archived: entry.isArchived
+  };
+}
+// One authenticated GraphQL batch replaces one REST repos/<owner>/<name> call per project.
+// Any transport or shape failure makes callers fall back to the original per-repo REST path.
+export async function batchRepoMetrics(api, repos) {
+  const unique = [...new Set(repos.map(repoName))];
+  const aliases = new Map(unique.map((repo, i) => ['r' + i, repo]));
+  const q = 'query{' + unique.map((repo, i) => {
+    const [owner, name] = repo.split('/');
+    return `r${i}:repository(owner:${JSON.stringify(owner)},name:${JSON.stringify(name)}){isPrivate isArchived pushedAt stargazerCount forkCount watchers{totalCount}}`;
+  }).join(' ') + '}';
+  const data = (await api('graphql', q)).data;
+  if (!data || typeof data !== 'object') throw Error('Invalid batch metrics response');
+  const out = new Map();
+  for (const [alias, repo] of aliases) out.set(repo, validateBatchMetricsShape(data[alias]));
+  return out;
+}
 export function mergeHistory(...histories) {
   const result = new Map();
   for (const row of histories.flat()) result.set(JSON.stringify([row.project, row.at]), row);
@@ -303,15 +335,17 @@ function distributionKey(item) {
 export async function collect(registry, ledger, previous, api, checked = new Date().toISOString(), fetcher = (...args) => fetch(...args)) {
   if (registry.account !== 'xudukongju' || !Array.isArray(registry.projects) || !Array.isArray(ledger.entries)) throw Error('Invalid registry');
   const npmPromise = prefetchNpm(registry, fetcher);
+  const batchPromise = batchRepoMetrics(api, registry.projects.map(p => p.repo)).catch(() => null);
   const projects = await Promise.all(registry.projects.map(async config => {
     const repo = repoName(config.repo), before = previous.projects?.find(p => p.id === config.id) || {};
     const p = {...config};
     let publicRepo = false;
     p.metrics = await source(before.metrics, async () => {
-      const r = await api(`repos/${repo}`);
+      const batch = await batchPromise;
+      const r = batch?.get(repo) ?? await api(`repos/${repo}`);
       if (r.private !== false) throw Error('Public repository required');
       publicRepo = true;
-      return Object.fromEntries(['stargazers_count', 'forks_count', 'subscribers_count', 'pushed_at', 'archived'].map(k => [k, r[k]]));
+      return Object.fromEntries(METRIC_FIELDS.map(([rest]) => [rest, r[rest]]));
     }, checked);
     const publicAPI = (...args) => { if (!publicRepo) throw Error('Public visibility not verified'); return api(...args); };
     const [releasesResult, issuesResult, promotions, packageMetrics, distributionStatus] = await Promise.all([

@@ -55,7 +55,7 @@ class CollectorTests(unittest.TestCase):
             with patch.object(c, 'api', side_effect=fake_api):
                 failures = c.collect(root)
             snapshot = json.loads((root / 'data/snapshot.json').read_text())
-        self.assertEqual(calls, ['repos/xudukongju/secret'])
+        self.assertEqual(calls, ['graphql', 'repos/xudukongju/secret'])
         self.assertEqual(failures, 3)
         self.assertFalse(snapshot['projects'][0]['metrics']['ok'])
         self.assertFalse(snapshot['projects'][0]['releases']['ok'])
@@ -110,8 +110,13 @@ class CollectorTests(unittest.TestCase):
             raise AssertionError('unexpected url ' + url)
 
         def fake_api(path, query=None):
+            if path == 'graphql' and query and 'stargazerCount' in query:
+                return {'data': {
+                    'r0': {'isPrivate': False, 'isArchived': False, 'pushedAt': '2026-12-09T00:00:00Z', 'stargazerCount': 2, 'forkCount': 1, 'watchers': {'totalCount': 0}},
+                    'r1': {'isPrivate': False, 'isArchived': False, 'pushedAt': '2026-12-09T00:00:00Z', 'stargazerCount': 3, 'forkCount': 0, 'watchers': {'totalCount': 1}},
+                }}
             if path in ('repos/xudukongju/ctx', 'repos/xudukongju/pw'):
-                return {'private': False, 'stargazers_count': 2, 'forks_count': 1, 'subscribers_count': 0, 'pushed_at': '2026-12-09T00:00:00Z', 'archived': False}
+                raise AssertionError('per-repo REST metrics must not fire when GraphQL batch succeeds')
             if path == 'repos/o/r/pulls/10':
                 return {'state': 'closed', 'merged': True, 'merged_at': '2026-12-09T01:00:00Z', 'title': 'Add ctx', 'comments': 2, 'review_comments': 1, 'updated_at': '2026-12-09T01:00:00Z', 'html_url': 'https://github.com/o/r/pull/10', 'base': {'repo': {'private': False}}}
             if path == 'repos/o/r/issues/12':
