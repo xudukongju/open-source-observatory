@@ -354,7 +354,7 @@
       "summary": "Zero-backend GitHub Actions 关键路径 + 缓存失血 + 2026 官方 Runner 倍率/美元账单 & AI Agent-PR 浪费解剖仪：纯 Node.js >=20 ESM 零依赖 CLI + action.yml（using: \"node24\"）+ 幂等 YAML 扫描器 + 离线单文件浅色交互 HTML 瀑布图",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-11 首发实态：公开建仓 xudukongju/actburn 并推送 main 与 v0.1.0 tag（8 个 topics）；CI 48698094437（Ubuntu/macOS/Windows × Node 20/22/24 共 9/9 矩阵）全部绿灯，本地 15/15 单测通过，真实 GitHub API live 实测跑通，docs/preview.png 已核验无截断；独立审查首轮 F1 2026 官方费率/F2 scanner 补丁幂等性/A1 node24/A3 安全缓存/A4 零个人路径返修后二轮复核 APPROVE；有意暂未发 GitHub Release（避免未配 npm 首次发布的 publish-npm.yml 留红叉）；npm 首次发布与 GitHub Marketplace Action 上架待用户一次指纹激活，激活后补发 GitHub Release v0.1.0 并按双渠道策略分发",
+      "adoption_note": "2026-12-11 首发全通道上线：公开仓 xudukongju/actburn（8 topics，CI #48698094437 9/9 矩阵全绿，本地 15/15 单测，独立审查二轮 APPROVE）；npm actburn@0.1.0 已上线并冷缓存 npx 验真 0.1.0，npm OIDC Trusted Publishing 已绑定（Pending validation 至 2026-12-13T07:15Z）；GitHub Release v0.1.0（触发 publish-npm.yml #48734921791 幂等绿灯）与 GitHub Marketplace Action（Continuous integration + Monitoring）均公网 HTTP 200 上线；后续按双渠道策略推进中文自荐与英文社区分发",
       "packages": [
         {
           "ecosystem": "npm",
@@ -366,17 +366,17 @@
           "kind": "registry",
           "channel": "npm",
           "label": "npm",
-          "status": "pending_publish",
+          "status": "published",
           "url": "https://www.npmjs.com/package/actburn",
-          "note": "首次发布待用户指纹激活（OIDC Trusted Publishing 已备妥 publish-npm.yml）"
+          "note": "actburn@0.1.0 已正式发布并冷缓存 npx 实测输出 0.1.0；OIDC Trusted Publishing 已绑定（xudukongju/actburn + publish-npm.yml + Allow npm publish，Pending validation 至 2026-12-13T07:15Z）"
         },
         {
           "kind": "registry",
           "channel": "GitHub Marketplace",
           "label": "Marketplace Action",
-          "status": "pending_publish",
-          "url": null,
-          "note": "action.yml 已就位（using: \"node24\"），待首次 npm 发布后上架"
+          "status": "published",
+          "url": "https://github.com/marketplace/actions/actburn-github-actions-cost-cache-bleed-churn-auditor",
+          "note": "v0.1.0 已随 GitHub Release 上架（Continuous integration + Monitoring，using: \"node24\"，公网 HTTP 200）"
         }
       ],
       "discussions": []
@@ -738,13 +738,13 @@
     {
       "id": "actburn-first-publish",
       "project": "actburn",
-      "status": "watching",
-      "title": "actburn v0.1.0：首次 npm 发布（OIDC）+ GitHub Marketplace Action 上架 + 补发 Release",
-      "owner": "用户（有空时一次指纹激活）/ 运营助手（激活后核验与分发）",
+      "status": "done",
+      "title": "actburn v0.1.0：首次 npm 发布 + OIDC 绑定 + GitHub Release & Marketplace Action 上架",
+      "owner": "用户 / 运营助手",
       "due": "2026-12-14",
-      "source": "https://github.com/xudukongju/actburn/tree/v0.1.0",
-      "note": "2026-12-11 六号旗舰交付（commit 4fc2fd3，CI 48698094437 9/9 矩阵全绿，本地 15/15 单测，独立审查二轮 APPROVE）；有意暂未发 GitHub Release（避免未配 npm 首次发布的 publish-npm.yml 留红叉）。用户完成一次指纹激活后执行 npm publish 首次发布与 Marketplace 上架，随后补发 GitHub Release v0.1.0 并按双渠道策略推进 HelloGitHub / 阮一峰周刊中文自荐与英文社区分发。",
-      "updated_at": "2026-12-11T23:45:00+08:00"
+      "source": "https://github.com/xudukongju/actburn/releases/tag/v0.1.0",
+      "note": "2026-12-11 已全部完成并公网验真：npm actburn@0.1.0 发布（冷缓存 npx --yes actburn@0.1.0 --version 返回 0.1.0）、npm OIDC Trusted Publishing 绑定（xudukongju/actburn + publish-npm.yml + Allow npm publish，Pending validation 至 2026-12-13T07:15Z）、GitHub Release v0.1.0（触发 publish-npm.yml #48734921791 幂等跳过全绿）与 GitHub Marketplace Action（https://github.com/marketplace/actions/actburn-github-actions-cost-cache-bleed-churn-auditor ，Continuous integration + Monitoring，HTTP 200）。后续按双渠道策略推进中文自荐与英文社区分发。",
+      "updated_at": "2026-12-11T15:25:00+08:00"
     },
     {
       "id": "hellogithub-4879-tracking",

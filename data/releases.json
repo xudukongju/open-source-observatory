@@ -398,19 +398,29 @@
       "problem": "GitHub Actions 的关键路径耗时、缓存失血与按 Runner 倍率计费的真实美元账单分散在日志深处：团队只看到总时长，无法定位哪一步拖垮流水线、哪条缓存策略在白烧钱，更无法量化 AI Agent 批量生成 PR 造成的浪费",
       "new_explanation": "零后端离线解剖而非又一个 SaaS 看板：纯 Node.js >=20 ESM 零依赖 CLI + action.yml（using: \"node24\"），幂等 YAML 扫描器静态审计工作流缓存/并发配置，结合 GitHub API 实测数据按 2026 官方 Runner 倍率还原美元账单与关键路径瀑布，输出零依赖离线单文件浅色交互 HTML 瀑布图，把烧钱步骤变成一眼可见的取证现场。",
       "repo": "https://github.com/xudukongju/actburn",
-      "release": "https://github.com/xudukongju/actburn/tree/v0.1.0",
+      "release": "https://github.com/xudukongju/actburn/releases/tag/v0.1.0",
       "ci": "https://github.com/xudukongju/actburn/actions/runs/48698094437",
       "evidence": "operations/research/2026-12-11-flagship6-and-growth-scout.md",
-      "acceptance": "commit 4fc2fd3（23/25 六号旗舰）；15/15 本地单测全过；CI #48698094437 Ubuntu/macOS/Windows × Node 20/22/24 共 9/9 矩阵全绿；真实 GitHub API live 实测跑通；docs/preview.png 已核验无截断；首轮审查报告 operations/research/2026-12-11-actburn-prerelease-review.md，F1 2026 官方费率/F2 scanner 补丁幂等性/A1 node24/A3 安全缓存/A4 零个人路径返修后二轮复核 APPROVE；公开建仓 xudukongju/actburn 推送 main 与 v0.1.0 tag，8 个 topics 已配置（有意暂未发 GitHub Release，避免未配 npm 首次发布的 publish-npm.yml 留红叉）",
+      "acceptance": "commit 4fc2fd3（23/25 六号旗舰）；15/15 本地单测全过；CI #48698094437 Ubuntu/macOS/Windows × Node 20/22/24 共 9/9 矩阵全绿；真实 GitHub API live 实测跑通；docs/preview.png 已核验无截断；首轮审查报告 operations/research/2026-12-11-actburn-prerelease-review.md，F1 2026 官方费率/F2 scanner 补丁幂等性/A1 node24/A3 安全缓存/A4 零个人路径返修后二轮复核 APPROVE；同日完成全通道上线——npm actburn@0.1.0 发布并冷缓存 npx --yes actburn@0.1.0 --version 实测输出 0.1.0，npm OIDC Trusted Publishing（xudukongju/actburn + publish-npm.yml + Allow npm publish）已绑定（Pending validation 截止 2026-12-13T07:15Z），GitHub Release v0.1.0（2026-12-11T07:16:04Z）与 GitHub Marketplace Action（Continuous integration / Monitoring）公网 HTTP 200 上线，触发 publish-npm.yml #48734921791 幂等跳过已发版本全绿",
       "promotion": [
         {
-          "url": "https://github.com/xudukongju/actburn",
-          "channel": "GitHub Public Repo + tag v0.1.0 + 8 Topics + CI 9/9 矩阵全绿",
+          "url": "https://github.com/xudukongju/actburn/releases/tag/v0.1.0",
+          "channel": "GitHub Public Repo + Release v0.1.0 + 8 Topics + CI 9/9 矩阵全绿",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://www.npmjs.com/package/actburn",
+          "channel": "npm registry（actburn@0.1.0，npx actburn 实测 0.1.0；OIDC Trusted Publishing 已绑定，Pending validation 至 2026-12-13T07:15Z）",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://github.com/marketplace/actions/actburn-github-actions-cost-cache-bleed-churn-auditor",
+          "channel": "GitHub Marketplace Action（Continuous integration + Monitoring，v0.1.0 公网 HTTP 200 上线）",
           "status": "published_verified"
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-11 首发当日：npm 首次发布与 GitHub Marketplace Action 上架待用户有空一次指纹激活（届时 publish-npm.yml 走 OIDC Trusted Publishing，与 wrangler-local-mcp/policywhy/difftruth 同路线）；分发渠道策略已锁定零门槛高流量双中文技术渠道（HelloGitHub 月刊 + 阮一峰《科技爱好者周刊》）与英文 GitHub Marketplace Action / 社区养号路线，淘汰红海冷门列表。"
+      "follow_up": "2026-12-11 首发当日全通道上线：npm actburn@0.1.0、GitHub Release v0.1.0 与 GitHub Marketplace Action 全部公网 HTTP 200 验真，npm OIDC Trusted Publishing 已绑定（Pending validation 窗口至 2026-12-13 07:15 UTC，拒绝水版本，若有实质 v0.1.1 则自动激活，否则下次实质发版前按需重绑）；后续按双渠道策略推进 HelloGitHub / 阮一峰周刊中文自荐与英文社区分发。"
     }
   ]
 }
