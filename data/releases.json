@@ -129,7 +129,7 @@
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-09 实态：wrangler-local-mcp@0.1.1 已正式发布 npm 并冷缓存 npx --yes 冒烟 exit 0（npm 7d downloads 349）；同日新增 .github/workflows/publish-mcp.yml（v1.8.23 + github-oidc）与 publish-npm.yml（OIDC Trusted Publishing），推 tag v0.1.1 触发 Actions run 48235645341 一次全绿，官方 MCP Registry 已实测读回 active（io.github.xudukongju/wrangler-local-mcp v0.1.1，publishedAt 2026-12-09T05:23:33Z）。Glama 已收录（TDQS A、3.9/5.0）；punkpeye/awesome-mcp-servers#22173 与 ai-for-developers/awesome-ai-coding-tools#1647 均 OPEN/MERGEABLE 待审。HN/Reddit 已完成无广告技术评论养号，Show HN / r/CloudFlare / r/mcp 首发物料待 Karma 达标后发布。"
+      "follow_up": "已被 v0.1.1 / v0.1.2 取代（见 2026-12-11 条目）：v0.1.1 完成 npm + 官方 MCP Registry active；v0.1.2 新增 preflight-bindings，npm OIDC Trusted Publishing 永久激活，MCP Registry 自动发布成功，Glama 评 A 级（tool definitions rated A，11 tools，maintenance rated B），hashgraph-online/awesome-ai-plugins#1754 已合入。"
     },
     {
       "date": "2026-12-07",
@@ -163,10 +163,15 @@
           "url": "https://juejin.cn/post/7716851918438989860",
           "channel": "稀土掘金（开发工具分类，ctx-surgeon v0.2.0 技术首发，已正式过审公开）",
           "status": "published_verified"
+        },
+        {
+          "url": "https://github.com/521xueweihan/HelloGitHub/issues/4879",
+          "channel": "HelloGitHub 月刊自荐 Issue #4879（ctx-surgeon，零门槛中文技术渠道，2026-12-11 提交）",
+          "status": "submitted_pending_review"
         }
       ],
       "external_adoption": null,
-      "follow_up": "ctx-surgeon@0.2.0 npm 已发布并冷缓存 npx 实测 exit 0。2026-12-10 实时遥测：0⭐/0 forks/0 open issues，CI success（run 48235651428），14d clones 119（unique 56，+23/+13）、views 2（unique 2），npm 0.2.0 7d/30d downloads 507（+12）。稀土掘金首发文已于 2026-12-10 正式过审转为公开链接 https://juejin.cn/post/7716851918438989860（匿名 curl HTTP 200 核验，阅读 9）。4 条生态目录 PR/Issue：rohitg00/awesome-claude-code-toolkit#1032（OPEN/MERGEABLE，2026-12-09 已在 fork 推送 commit 83db106 精准限定报告脱敏范围并发布事实回复 #issuecomment-7536760425 说明 npm latest 已为 0.2.0）与 jqueryscript/awesome-claude-code#1112、ai-for-developers/awesome-ai-coding-tools#1537 仍 open 且无新维护者回复，acvnace/awesome-vibe-coding-resources#411 已 closed。r/ClaudeCode 与 r/codex v0.2 数据实证帖草稿已备，待 u/mkongyue 度过新号冷却期后按 Rule 5 合规发布；2026-12-18 仓库满 14 天后走官方 recommend-resource.yml 模板提交 hesreallyhim/awesome-claude-code（59.5k⭐）。"
+      "follow_up": "2026-12-11 实态：npm 0.2.0 7d/30d downloads 524（12-10 为 507）；GitHub 14d clones 119（unique 56）、0⭐/0 forks/0 open issues。稀土掘金首发文已公开 https://juejin.cn/post/7716851918438989860 ；新增零门槛中文渠道自荐 HelloGitHub 月刊 Issue https://github.com/521xueweihan/HelloGitHub/issues/4879 （open，2026-12-11 提交）。rohitg00/awesome-claude-code-toolkit#1032（OPEN/MERGEABLE）、jqueryscript/awesome-claude-code#1112 与 ai-for-developers/awesome-ai-coding-tools#1537 仍 open 无新维护者回复，acvnace/awesome-vibe-coding-resources#411 closed。r/ClaudeCode 与 r/codex v0.2 数据实证帖草稿已备 operations/launch-kits/2026-12-07-ctx-surgeon-v02.md，待 u/mkongyue 养号后按 Rule 5 合规重发；2026-12-18 仓库满 14 天后走官方 recommend-resource.yml 模板提交 hesreallyhim/awesome-claude-code（59.5k⭐）。OIDC Trusted Publishing 按需重绑（拒绝水版本，待下次实质迭代发版时自动激活）。"
     },
     {
       "date": "2026-12-08",
@@ -193,8 +198,8 @@
         },
         {
           "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1756",
-          "channel": "hashgraph-online/awesome-ai-plugins PR #1756（### Tools & Integrations，上游 plugin-scanner 75/100 通过，5/5 checks SUCCESS）",
-          "status": "submitted_pending_review"
+          "channel": "hashgraph-online/awesome-ai-plugins PR #1756（### Tools & Integrations，已合入 HOL Registry）",
+          "status": "merged"
         },
         {
           "url": "https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1676",
@@ -202,13 +207,13 @@
           "status": "submitted_pending_review"
         },
         {
-          "url": "https://juejin.cn/spost/7717445402463420435",
-          "channel": "稀土掘金（policywhy 实战首发文，2026-12-10 16:44 提交，当前审核中，含 preview-light.png / preview-why.png 两张实景图；过审后正式链接 https://juejin.cn/post/7717445402463420435）",
-          "status": "submitted_pending_review"
+          "url": "https://juejin.cn/post/7717445402463420435",
+          "channel": "稀土掘金（policywhy 实战首发文，已正式过审公开，HTTP 200 核验）",
+          "status": "published_verified"
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-10 实态：npm policywhy@0.1.0 online（downloads point API 尚在索引延迟），0⭐/0 forks/0 open issues，CI success（run 48235657234），14d clones 48（unique 20；昨日 0/0），views 0/0。同日完成源仓供应链加固 8e7e93dfa61244d0c03d9ee3891c7d52bf821e80（least-privilege permissions、40 位 SHA pin、.github/dependabot.yml）与真实 CLI 集成说明补全 a5a5ebec9c4b56cd62f231dc9f1e014e0b1387fe（npm test 17/17 绿）。分发新增：hashgraph-online/awesome-ai-plugins PR #1756（### Tools & Integrations，OPEN/MERGEABLE，5/5 checks SUCCESS，上游 plugin-scanner 75/100 通过）、ai-for-developers/awesome-ai-coding-tools PR #1676（## Security，OPEN/MERGEABLE）与稀土掘金实战首发文 https://juejin.cn/spost/7717445402463420435 （2026-12-10 16:44 提交，当前审核中）。待 #1756/#1676 审稿、掘金过审、12-22 仓库满 14 天与英文养号后推进 hesreallyhim/awesome-claude-code 等后续分发。"
+      "follow_up": "已被 v0.1.1 取代（见 2026-12-11 条目）。2026-12-11 实态：npm 7d/30d downloads 313；GitHub 14d clones 48（unique 20）、0⭐/0 forks/0 open issues；hashgraph-online/awesome-ai-plugins#1756 已 MERGED（mergedAt 2026-12-10T11:01:46Z）；ai-for-developers/awesome-ai-coding-tools#1676 仍 open；稀土掘金实战首发文已正式过审公开 https://juejin.cn/post/7717445402463420435 （HTTP 200）；新增零门槛中文渠道自荐阮一峰《科技爱好者周刊》Issue https://github.com/ruanyf/weekly/issues/14714 （open）；12-22 仓库满 14 天后推进 hesreallyhim/awesome-claude-code 等后续分发。"
     },
     {
       "date": "2026-12-09",
@@ -245,7 +250,7 @@
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-10 实态：difftruth@0.1.0 持续在审——(1) npm（https://www.npmjs.com/package/difftruth）正式 online；(2) Firefox AMO v0.1.0 仍 Awaiting Review；(3) Microsoft Edge Partner Center（Product ID 6c156c36-259e-4fb3-9545-f0ec45fb7557）仍 In review，Gmail 无新审稿或账号验证邮件；0⭐/0 forks/0 open issues，CI success（run 48235663669），14d clones 0/0、views 0/0。任一商店过审后立刻提 awesome-browser-extensions-for-github（3.3k⭐）与 Show HN；下次发 v0.1.1+ 时把 manifest.base.json description 收紧到 ≤132 字符以直出 Edge 合规包。"
+      "follow_up": "已被 v0.1.1 取代（见 2026-12-11 条目）。2026-12-11 实态：npm 7d/30d downloads 310；0⭐/0 forks/0 open issues；v0.1.1 已把 MV3 description 收紧至 123 字符解除 Chrome/Edge 132 字符硬阻塞并携双商店 zip 随 Release 上传；Firefox AMO 与 Microsoft Edge Add-ons 双商店仍在审（Edge 真实 API djgnbjgjphfaidnahhekdkciipgckhek 404、AMO 401 且 is_disabled_by_developer/mozilla 均 false），Gmail（since 2026-12-09）无新审核邮件；任一商店过审后立刻提 awesome-browser-extensions-for-github（3.3k⭐）与 Show HN。OIDC 按需重绑（拒绝水版本，待下次实质迭代）。"
     },
     {
       "date": "2026-12-10",
@@ -271,18 +276,141 @@
           "status": "published_verified"
         },
         {
-          "url": "https://github.com/EclipseFdn/open-vsx.org/issues/17018",
-          "channel": "Open VSX Registry（xudukongju.worktreeradar v0.1.0 已 ovsx publish 上传，后台 Under review；命名空间认领 Issue EclipseFdn/open-vsx.org#17018 open，公开页暂 404）",
-          "status": "submitted_under_review"
+          "url": "https://open-vsx.org/extension/xudukongju/worktreeradar",
+          "channel": "Open VSX Registry（xudukongju/worktreeradar v0.1.0 已公开上线：API HTTP 200，downloadable: true，downloadCount: 64，verified: false；命名空间认领 Issue EclipseFdn/open-vsx.org#17018 仍 OPEN 审核中）",
+          "status": "published_verified"
         },
         {
           "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1757",
-          "channel": "hashgraph-online/awesome-ai-plugins PR #1757（### Tools & Integrations，上游 plugin-scanner 81/100 通过，5/5 checks SUCCESS）",
+          "channel": "hashgraph-online/awesome-ai-plugins PR #1757（### Tools & Integrations，已合入 HOL Registry）",
+          "status": "merged"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "2026-12-11 实态：npm registry /latest HTTP 200 在线（downloads API 索引延迟仍 404）；GitHub 0⭐。🎉 Open VSX xudukongju/worktreeradar v0.1.0 已公开上线 https://open-vsx.org/extension/xudukongju/worktreeradar ：API HTTP 200，downloadable: true，downloadCount: 64，verified: false；冷下载 .vsix 实测 SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df 与 GitHub Release 逐字节一致；命名空间认领 Issue EclipseFdn/open-vsx.org#17018 仍 OPEN 审核中（verified 待审核通过）。hashgraph-online/awesome-ai-plugins#1757 已 MERGED 入 HOL Registry（mergedAt 2026-12-10T11:01:51Z）。OIDC Trusted Publishing 按需重绑（拒绝水版本，待下次实质迭代发版时自动激活）；后续按 operations/launch-kits/2026-12-10-worktreeradar.md 推进 VS Code Marketplace 与社区首发。"
+    },
+    {
+      "date": "2026-12-11",
+      "project": "wrangler-local-mcp",
+      "version": "0.1.2",
+      "status": "published",
+      "problem": "Wrangler 本地开发的 KV/D1 绑定隐患（cloudflare/workers-sdk#16775 与 #17476）与 wrangler.toml env.<name> 多环境非继承绑定漂移在部署前完全静默：开发者在 wrangler dev 跑通后部署才踩坑，此前工具链无任何离线预检入口",
+      "new_explanation": "预检不应写文件也不该猜测：新增 src/state/preflight-bindings.ts 零 fs 写只读纯函数，离线解析 wrangler.toml 覆盖 KV/D1 绑定隐患（#16775/#17476）与 env.<name> 非继承绑定漂移，在 dev/deploy 前直接暴露失配现场。",
+      "repo": "https://github.com/xudukongju/wrangler-local-mcp",
+      "release": "https://github.com/xudukongju/wrangler-local-mcp/releases/tag/v0.1.2",
+      "ci": "https://github.com/xudukongju/wrangler-local-mcp/actions/runs/48693540152",
+      "evidence": "operations/research/2026-12-11-wrangler-v012-review.md",
+      "acceptance": "commit b747acc；26/26 单测全绿；独立 reviewer APPROVE（报告 operations/research/2026-12-11-wrangler-v012-review.md）；GitHub Release v0.1.2 触发 CI #48693540152 ✅、npm OIDC Trusted Publishing 自动发布 #48693602083 ✅（OIDC 永久激活）、官方 MCP Registry 发布 #48693601723 ✅；冷缓存 npx --yes wrangler-local-mcp@0.1.2 --version 返回 0.1.2",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/wrangler-local-mcp/releases/tag/v0.1.2",
+          "channel": "GitHub Release v0.1.2",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://www.npmjs.com/package/wrangler-local-mcp",
+          "channel": "npm registry（wrangler-local-mcp@0.1.2，OIDC Trusted Publishing 永久激活自动发布，Sigstore 签名）",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.xudukongju%2Fwrangler-local-mcp/versions",
+          "channel": "Official MCP Registry（io.github.xudukongju/wrangler-local-mcp v0.1.2，GitHub OIDC 自动发布 run 48693601723）",
+          "status": "published_verified"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "2026-12-11 实态：npm 7d/30d downloads 589（12-10 为 364）；GitHub 14d clones 86（unique 54）、0⭐；Glama 已评 A 级（tool definitions rated A，11 tools，maintenance rated B）；hashgraph-online/awesome-ai-plugins#1754 已 MERGED 入 HOL Registry（mergedAt 2026-12-10T12:04:54Z，https://hol.org/registry/plugins ）；punkpeye/awesome-mcp-servers#22173（mergeStateStatus=CLEAN）与 ai-for-developers/awesome-ai-coding-tools#1647 仍 open 待审。Show HN / r/CloudFlare / r/mcp 首发物料待英文养号达标后发布。"
+    },
+    {
+      "date": "2026-12-11",
+      "project": "policywhy",
+      "version": "0.1.1",
+      "status": "published",
+      "problem": "跨 Agent 权限规则被复合 Shell 命令与跨工具默认值静默绕过：单条 Bash 规则无法覆盖 && / || / ; / | / $(...) / 子 Shell / 花括号组中的嵌套命令，Codex 多来源规则冲突无确定胜负语义，Cursor/Claude Code 的 defaultMode 与 cd 漂移形成跨工具绕过陷阱，真实环境中 deny 被架空而无任何告警",
+      "new_explanation": "补齐真实 shell 语义而不是字符串匹配：新增通用复合 Shell 拆段（&&/||/;/|/$(...)/子 Shell/花括号组，deny any vs allow all 判定）、Codex strictest-wins 冲突裁决与 CDX-003、跨工具绕过陷阱 CC-009/CUR-003/CC-005（defaultMode:\"auto\"）、跨平台路径与 cd 漂移 CC-010 及 11 项高危探针矩阵，让每条静默失效路径都有可复现的规则级证据。",
+      "repo": "https://github.com/xudukongju/policywhy",
+      "release": "https://github.com/xudukongju/policywhy/releases/tag/v0.1.1",
+      "ci": "https://github.com/xudukongju/policywhy/actions/runs/48695513717",
+      "evidence": "https://github.com/xudukongju/policywhy/blob/v0.1.1/README.md",
+      "acceptance": "commit d1d0fc6；24/24 单测全绿；独立 reviewer 3,000 轮 fuzz + XSS + 零误报 APPROVE；GitHub Release v0.1.1 触发 CI #48695513717 ✅、npm OIDC Trusted Publishing 自动发布 #48695517807 ✅（Sigstore logIndex=4339751017，OIDC 永久激活）；冷缓存 npx --yes policywhy@0.1.1 --version 返回 policywhy 0.1.1",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/policywhy/releases/tag/v0.1.1",
+          "channel": "GitHub Release v0.1.1",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://www.npmjs.com/package/policywhy",
+          "channel": "npm registry（policywhy@0.1.1，OIDC Trusted Publishing 永久激活自动发布，Sigstore logIndex=4339751017）",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://github.com/ruanyf/weekly/issues/14714",
+          "channel": "阮一峰《科技爱好者周刊》自荐 Issue #14714（policywhy v0.1.1，零门槛中文技术渠道，2026-12-11 提交）",
           "status": "submitted_pending_review"
         }
       ],
       "external_adoption": null,
-      "follow_up": "npm 已于 2026-12-10 正式发布并冷缓存实测核验：https://www.npmjs.com/package/worktreeradar ，dist-tags.latest=0.1.0、bin bin/worktreeradar.mjs（npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）；npx --yes worktreeradar@0.1.0 --help 与 npx --yes worktreeradar@0.1.0 demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。Open VSX 真人门禁已全部打通并实际上传：Eclipse Foundation 账号 xudukongju 已激活并与 GitHub 关联、免费 Publisher Agreement 已签署、namespace xudukongju 已创建，原生 arm64 ovsx@1.4.0 执行 ovsx publish dist/worktreeradar-0.1.0.vsix 退出码 0（Published xudukongju.worktreeradar v0.1.0）；当前后台 user-settings/extensions 显示 WorktreeRadar 0.1.0 状态 Under review，xudukongju 命名空间 Not verified（Deactivated，公开页暂 404）。官方命名空间认领 Issue 已提交 https://github.com/EclipseFdn/open-vsx.org/issues/17018 （标题 Claiming namespace xudukongju，标签 namespace、team:operations，state open，Option 3：建号 2023-09-25 满 3 年 + VS Code Marketplace 404 实测 + 与 GitHub ID 匹配），审核通过后自动公开激活。剩余可选加固：npm OIDC Trusted Publishing（publish-npm.yml 五仓均已备妥）仍 0/5，保存时 WebAuthn challenge 超时（Security Key 2FA 写操作门禁且 Allow npm publish 默认未勾），非今日阻塞，5 个包本身已全部上 npm。同日完成源仓加固 70e14c3c78f795f6944f8410fc9dd866bf7c709a（permissions: contents: read）与真实集成说明补全 7c3ebed51b4cb9eb259826c39daee7110f73de30（npm test 34/34 绿），并新增高星生态目录 PR https://github.com/hashgraph-online/awesome-ai-plugins/pull/1757 （### Tools & Integrations，OPEN/MERGEABLE，5/5 checks SUCCESS，上游 plugin-scanner 81/100 通过）。审核通过后按 operations/launch-kits/2026-12-10-worktreeradar.md 推进 VS Code Marketplace / 生态目录与社区首发。"
+      "follow_up": "2026-12-11 实态：npm 7d/30d downloads 313；GitHub 14d clones 48（unique 20）、0⭐；hashgraph-online/awesome-ai-plugins#1756 已 MERGED 入 HOL Registry（mergedAt 2026-12-10T11:01:46Z）；稀土掘金实战首发文已公开 https://juejin.cn/post/7717445402463420435 ；ruanyf/weekly#14714 与 ai-for-developers/awesome-ai-coding-tools#1676 待审；12-22 仓库满 14 天后走官方模板推进 hesreallyhim/awesome-claude-code。"
+    },
+    {
+      "date": "2026-12-11",
+      "project": "difftruth",
+      "version": "0.1.1",
+      "status": "published",
+      "problem": "AI Agent 生成的测试常混入静默失效的 strict xfail/skipIf 装饰器与上下文未验证断言，且浏览器商店 MV3 description 132 字符硬上限导致 Edge 提包被直接拒收，差异核证覆盖度与商店合规双双不足",
+      "new_explanation": "补齐语义级测试卫生与商店合规：MV3 description 收紧至 123 字符解除 Chrome/Edge 132 字符硬阻塞；规则扩至 20 条——DT001 多行 strict xfail/skipIf 装饰器范围豁免、DT006/DT007 context 验证与注释起始锚定；workflow 全量 SHA pin，双浏览器确定性 zip 随 Release 上传。",
+      "repo": "https://github.com/xudukongju/difftruth",
+      "release": "https://github.com/xudukongju/difftruth/releases/tag/v0.1.1",
+      "ci": "https://github.com/xudukongju/difftruth/actions/runs/48695912346",
+      "evidence": "operations/research/2026-12-11-difftruth-v011-review.md",
+      "acceptance": "commit 169911c；53/53 单测全绿；首轮审查报告 operations/research/2026-12-11-difftruth-v011-review.md，F1/N1/N2 根治后二轮聚焦复核 APPROVE；GitHub Release v0.1.1 触发 CI #48695912346 ✅、npm OIDC Trusted Publishing 自动发布 #48695921245 ✅（Sigstore logIndex=4339777646，OIDC 永久激活）；冷缓存 npx --yes difftruth@0.1.1 --version 返回 0.1.1；双浏览器 v0.1.1 zip 资产随 Release 上传",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/difftruth/releases/tag/v0.1.1",
+          "channel": "GitHub Release v0.1.1（双浏览器确定性安装包资产）",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://www.npmjs.com/package/difftruth",
+          "channel": "npm registry（difftruth@0.1.1，OIDC Trusted Publishing 永久激活自动发布，Sigstore logIndex=4339777646）",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://addons.mozilla.org/en-US/firefox/addon/difftruth/",
+          "channel": "Firefox Add-ons（AMO，v0.1.1 zip 已随 Release 备好，商店审核中）",
+          "status": "submitted_pending_review"
+        },
+        {
+          "url": null,
+          "channel": "Microsoft Edge Add-ons（Store ID 0RDCKFP3WN2X，CRX ID djgnbjgjphfaidnahhekdkciipgckhek，v0.1.1 合规包审核中）",
+          "status": "submitted_pending_review"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "2026-12-11 实态：npm 7d/30d downloads 310；0⭐/0 forks/0 open issues；双商店仍在审——Edge 真实 API（djgnbjgjphfaidnahhekdkciipgckhek）404、Firefox AMO 401（is_disabled_by_developer=false，is_disabled_by_mozilla=false）；Gmail（since_date 2026-12-09）无新商店/npm/GitHub 审核邮件。任一商店过审拿到公开链接后立刻提交 awesome-browser-extensions-for-github（3.3k⭐）与 Show HN。OIDC 永久激活后后续实质版本发版零人工。"
+    },
+    {
+      "date": "2026-12-11",
+      "project": "actburn",
+      "version": "0.1.0",
+      "status": "published",
+      "problem": "GitHub Actions 的关键路径耗时、缓存失血与按 Runner 倍率计费的真实美元账单分散在日志深处：团队只看到总时长，无法定位哪一步拖垮流水线、哪条缓存策略在白烧钱，更无法量化 AI Agent 批量生成 PR 造成的浪费",
+      "new_explanation": "零后端离线解剖而非又一个 SaaS 看板：纯 Node.js >=20 ESM 零依赖 CLI + action.yml（using: \"node24\"），幂等 YAML 扫描器静态审计工作流缓存/并发配置，结合 GitHub API 实测数据按 2026 官方 Runner 倍率还原美元账单与关键路径瀑布，输出零依赖离线单文件浅色交互 HTML 瀑布图，把烧钱步骤变成一眼可见的取证现场。",
+      "repo": "https://github.com/xudukongju/actburn",
+      "release": "https://github.com/xudukongju/actburn/tree/v0.1.0",
+      "ci": "https://github.com/xudukongju/actburn/actions/runs/48698094437",
+      "evidence": "operations/research/2026-12-11-flagship6-and-growth-scout.md",
+      "acceptance": "commit 4fc2fd3（23/25 六号旗舰）；15/15 本地单测全过；CI #48698094437 Ubuntu/macOS/Windows × Node 20/22/24 共 9/9 矩阵全绿；真实 GitHub API live 实测跑通；docs/preview.png 已核验无截断；首轮审查报告 operations/research/2026-12-11-actburn-prerelease-review.md，F1 2026 官方费率/F2 scanner 补丁幂等性/A1 node24/A3 安全缓存/A4 零个人路径返修后二轮复核 APPROVE；公开建仓 xudukongju/actburn 推送 main 与 v0.1.0 tag，8 个 topics 已配置（有意暂未发 GitHub Release，避免未配 npm 首次发布的 publish-npm.yml 留红叉）",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/actburn",
+          "channel": "GitHub Public Repo + tag v0.1.0 + 8 Topics + CI 9/9 矩阵全绿",
+          "status": "published_verified"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "2026-12-11 首发当日：npm 首次发布与 GitHub Marketplace Action 上架待用户有空一次指纹激活（届时 publish-npm.yml 走 OIDC Trusted Publishing，与 wrangler-local-mcp/policywhy/difftruth 同路线）；分发渠道策略已锁定零门槛高流量双中文技术渠道（HelloGitHub 月刊 + 阮一峰《科技爱好者周刊》）与英文 GitHub Marketplace Action / 社区养号路线，淘汰红海冷门列表。"
     }
   ]
 }
