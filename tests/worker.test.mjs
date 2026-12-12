@@ -464,7 +464,7 @@ test('real data/registry.json fits well within Cloudflare Worker subrequest budg
  const baseline=await runBudget(realRegistry);
  assert.equal(baseline.health.status,'ok');
  assert.equal(baseline.health.source_failures,0);
- assert.equal(baseline.httpCalls,32,`expected 32 HTTP subrequests (9 projects incl. actburn and edgebudget, well under the 50-subrequest Worker limit), got ${baseline.httpCalls}`);
+ assert.equal(baseline.httpCalls,33,`expected 33 HTTP subrequests (9 projects incl. actburn and edgebudget npm package, well under the 50-subrequest Worker limit), got ${baseline.httpCalls}`);
 
  // Adding 12 more unfrozen external PR/Issue entries must consume 0 extra HTTP subrequests
  const expanded=structuredClone(realRegistry);

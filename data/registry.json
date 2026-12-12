@@ -102,7 +102,7 @@
           "label": "r/ClaudeCode",
           "status": "planned",
           "url": "https://www.reddit.com/r/ClaudeCode/",
-          "note": "待养号后按 Rule 5 合规重发"
+          "note": "v0.2 数据实证帖草稿已备，养号中 · Reddit total_karma 3（2026-12-12 实测，不蛮发防删号），达标后按 Rule 5 合规重发"
         },
         {
           "kind": "github_issue",
@@ -166,6 +166,14 @@
           "review_comments": 0,
           "merged_at": "2026-12-10T12:04:54Z",
           "updated_at": "2026-12-10T12:05:09Z"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "yzfly/Awesome-MCP-ZH",
+          "number": 1510,
+          "label": "Awesome-MCP-ZH#1510",
+          "url": "https://github.com/yzfly/Awesome-MCP-ZH/pull/1510",
+          "note": "7.9k⭐ Awesome-MCP-ZH 中文目录单行合规 PR（2026-12-12 提交，云平台与服务集成，README.md:807，含明确作者披露）"
         },
         {
           "kind": "directory",
@@ -355,6 +363,14 @@
           "review_comments": 0,
           "merged_at": "2026-12-10T11:01:51Z",
           "updated_at": "2026-12-10T11:02:34Z"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "dictcp/awesome-git",
+          "number": 280,
+          "label": "awesome-git#280",
+          "url": "https://github.com/dictcp/awesome-git/pull/280",
+          "note": "3.0k⭐ awesome-git 目录单行合规 PR（2026-12-12 提交，## Tools 分区，README.md:186，含明确作者披露）"
         }
       ],
       "discussions": []
@@ -405,6 +421,14 @@
           "status": "published",
           "url": "https://github.com/marketplace/actions/actburn-github-actions-cost-cache-bleed-churn-auditor",
           "note": "v0.1.0 已随 GitHub Release 上架（Continuous integration + Monitoring，using: \"node24\"，公网 HTTP 200）"
+        },
+        {
+          "kind": "community",
+          "channel": "稀土掘金",
+          "label": "掘金",
+          "status": "pending_submit",
+          "url": "https://juejin.cn/spost/7717946042181500964",
+          "note": "actburn 实战首发文《GitHub Actions 成本排查：5个隐形坑与 actburn》已发布提交，审核中（2,903 字 + 5 组 YAML 修复对照 + 2880×1800 实机瀑布图核验无裂图）；过审后转 /post/ 公开链接"
         }
       ],
       "discussions": []
@@ -416,16 +440,37 @@
       "summary": "站在 wrangler deploy --dry-run --metafile 与 .cpuprofile 之上的 Cloudflare Workers 精确硬预算门禁：Free 3 MiB / Paid 10 MiB level-9 Gzip 字节核对、npm/nodejs_compat 归因、冷启动 Top-10、EB001–EB005 边缘陷阱扫描与 PR 增幅 diff；纯 Node.js >=20 ESM 零依赖 CLI + GitHub Action",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-12 GitHub 公开首发（七号旗舰，23/25，commit 0eec158，8 Topics，38/38 单测全绿，独立二审 APPROVE，实跑真实 open-source-observatory/worker entry-graph 9.0 KiB 与真实 wrangler --dry-run 9.1 KiB 高度吻合，CI 48936051813 9/9 矩阵全绿）；npm 尚未发布（待用户 2FA 首次 npm publish --access public + OIDC 绑定 + GitHub Release v0.1.0 / Marketplace Action 勾选），0⭐/0 forks",
-      "packages": [],
+      "adoption_note": "2026-12-12 全线上线（七号旗舰，23/25，38/38 单测 + smoke 全绿，独立二审 APPROVE）：edgebudget@0.1.0 经用户 2FA 首次 npm publish，修复 action.yml 后发布 v0.1.1（commit 265eee6，CI 48942028157 9/9 全绿，npm OIDC Trusted Publishing run 48943206402 永久激活达成 5/7 旗舰免指纹，SLSA provenance v1，冷缓存 npx 实测 0.1.1）；GitHub Marketplace 校验全绿仅待 2FA sudo 勾选；新增 davidsonfellipe/awesome-wpo#368（9.2k⭐）外部 PR；0⭐/0 forks",
+      "packages": [
+        {
+          "ecosystem": "npm",
+          "name": "edgebudget"
+        }
+      ],
       "distributions": [
         {
           "kind": "registry",
           "channel": "npm",
           "label": "npm",
-          "status": "planned",
+          "status": "published",
           "url": "https://www.npmjs.com/package/edgebudget",
-          "note": "待用户 2FA 授权首次 npm publish --access public（物料已备 operations/launch-kits/2026-12-12-edgebudget.md）"
+          "note": "edgebudget@0.1.1 已发布并冷缓存 npx 实测 0.1.1；OIDC Trusted Publishing 永久激活（run 48943206402，SLSA provenance v1，attestations 已签发）"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "davidsonfellipe/awesome-wpo",
+          "number": 368,
+          "label": "awesome-wpo#368",
+          "url": "https://github.com/davidsonfellipe/awesome-wpo/pull/368",
+          "note": "9.2k⭐ Web Performance Optimization 目录单行合规 PR（2026-12-12 提交，## Bundle Analyzer，README.md:195，含明确作者披露）"
+        },
+        {
+          "kind": "registry",
+          "channel": "GitHub Marketplace",
+          "label": "Marketplace Action",
+          "status": "planned",
+          "url": "https://github.com/xudukongju/edgebudget/releases/edit/v0.1.1",
+          "note": "Marketplace 校验已全绿（Everything looks good!）；待 GitHub 2FA sudo mode 勾选 Publish this Action to the GitHub Marketplace"
         }
       ],
       "discussions": []
@@ -799,12 +844,12 @@
       "id": "edgebudget-first-publish",
       "project": "edgebudget",
       "status": "watching",
-      "title": "edgebudget v0.1.0：首次 npm publish（待用户 2FA）+ OIDC 绑定 + GitHub Release & Marketplace 上架",
-      "owner": "用户（2FA 授权）/ 运营助手（发布后核验与分发）",
+      "title": "edgebudget v0.1.1：npm/OIDC/Release 已闭环，仅剩 Marketplace 勾选（待用户 2FA sudo）",
+      "owner": "用户（2FA sudo 授权）/ 运营助手（勾选后核验收录）",
       "due": "2026-12-14",
       "source": "https://github.com/xudukongju/edgebudget",
-      "note": "2026-12-12 GitHub 公开首发（七号旗舰，23/25，commit 0eec158，8 Topics，38/38 单测全绿，独立二审 APPROVE，CI 48936051813 9/9 矩阵全绿，实跑真实 open-source-observatory/worker entry-graph 9.0 KiB 与真实 wrangler --dry-run 9.1 KiB 高度吻合）；npm publish --access public、OIDC Trusted Publishing 绑定、GitHub Release v0.1.0 与 Marketplace Action 勾选均需用户交互式 2FA 授权，完整物料与命令块在 operations/launch-kits/2026-12-12-edgebudget.md。",
-      "updated_at": "2026-12-12T23:55:00+08:00"
+      "note": "2026-12-12 全线上线：npm edgebudget@0.1.0 用户 2FA 首发成功；action.yml 修复（description 162→120 字符、icon: bar-chart-2、bin 规范化，38/38 单测+smoke 全绿）commit 265eee6，GitHub Release v0.1.1 已发布（CI #48942028157 9/9 绿）；npm OIDC Trusted Publishing #48943206402 13s 绿，edgebudget@0.1.1 已签发 slsa.dev/provenance/v1，OIDC 永久激活达成 5/7 旗舰免指纹；冷缓存 npx edgebudget@0.1.1 --version=0.1.1。唯一剩余人工门禁：GitHub 2FA sudo mode 勾选 Publish this Action to the GitHub Marketplace（https://github.com/xudukongju/edgebudget/releases/edit/v0.1.1，校验已全绿）。",
+      "updated_at": "2026-12-12T23:59:00+08:00"
     },
     {
       "id": "hellogithub-4879-tracking",
