@@ -122,7 +122,7 @@
       "summary": "只读双模 Cloudflare Wrangler/Miniflare v3 本地状态 MCP Server 与诊断 CLI：离线直读 .wrangler/state/v3（D1/KV/R2/Durable Objects/Observability traces）+ preflight + snapshot/diff，零原生编译。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-11 实态：npm 7d/30d downloads 589（12-10 为 364），0⭐/0 forks，14d clones 86（unique 54）；Glama 已评 A 级（tool definitions rated A，11 tools，maintenance rated B），MCP Registry v0.1.2 active；v0.1.2 已发布（commit b747acc，preflight-bindings 26/26 单测全绿，CI 48693540152 全绿，npm OIDC 自动发布 run 48693602083，OIDC 永久激活；冷缓存 npx --yes wrangler-local-mcp@0.1.2 --version 实测返回 0.1.2）；hashgraph-online/awesome-ai-plugins#1754 已于 2026-12-10T12:04:54Z 合入 HOL Registry（冻结轮询）；punkpeye/awesome-mcp-servers#22173（mergeStateStatus=CLEAN）与 ai-for-developers/awesome-ai-coding-tools#1647 仍 open 待审",
+      "adoption_note": "2026-12-12 实态：npm 7d/30d downloads 638（12-11 为 589，单日 +49），0⭐/0 forks，14d clones 117（unique 68）；Glama 已评 A 级（tool definitions rated A，11 tools，maintenance rated B），MCP Registry v0.1.2 active；v0.1.2 已发布（commit b747acc，CI 48693540152 全绿，npm OIDC 永久激活 run 48693602083）；hashgraph-online/awesome-ai-plugins#1754 已合入 HOL Registry（冻结轮询）；punkpeye/awesome-mcp-servers#22173 与 ai-for-developers/awesome-ai-coding-tools#1647 仍 open 待审；2026-12-12 新增 zhuima/awesome-cloudflare#366（15.7k⭐，OPEN/CLEAN，含作者披露）",
       "packages": [
         {
           "ecosystem": "npm",
@@ -143,6 +143,14 @@
           "number": 1647,
           "label": "awesome-ai-coding-tools#1647",
           "url": "https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1647"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "zhuima/awesome-cloudflare",
+          "number": 366,
+          "label": "awesome-cloudflare#366",
+          "url": "https://github.com/zhuima/awesome-cloudflare/pull/366",
+          "note": "15.7k⭐ 头部 Cloudflare 目录单行合规 PR（2026-12-12 提交，含明确作者披露）"
         },
         {
           "kind": "github_pr",
@@ -297,7 +305,7 @@
       "summary": "VS Code / Cursor Git 多 worktree 可视化雷达：分支归属、落后/超前、确定性 git merge-tree 合并冲突预演与可安全清理陈旧工作区识别。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-11 实态：npm registry /latest HTTP 200 在线（downloads point API 索引延迟仍 404），0⭐/0 forks；Open VSX xudukongju/worktreeradar v0.1.0 已公开上线（API HTTP 200，downloadable: true，downloadCount: 64，verified: false），命名空间认领 EclipseFdn/open-vsx.org#17018 仍 OPEN 审核中；hashgraph-online/awesome-ai-plugins#1757 已于 2026-12-10T11:01:51Z 合入 HOL Registry（冻结轮询）；VS Code Marketplace 推进待 #17018 verified 后启动",
+      "adoption_note": "2026-12-12 实态：npm 7d/30d downloads 299（首次出数），0⭐/0 forks，14d clones 0/0；🎉 Open VSX 命名空间认领闭环——EclipseFdn/open-vsx.org#17018 于 2026-12-11T23:14:18Z CLOSED (completed)，xudukongju/worktreeradar 已转 verified: true（API HTTP 200，downloadable: true，downloadCount: 90，较 12-11 的 64 增 +26）；hashgraph-online/awesome-ai-plugins#1757 已合入 HOL Registry（冻结轮询）；CI run 48509721223 红灯（macos-latest, 20 排队 15m 被取消）重跑后已 6/6 success；VS Code Marketplace 推进启动条件已达成",
       "packages": [
         {
           "ecosystem": "npm",
@@ -319,7 +327,7 @@
           "label": "Open VSX",
           "status": "published",
           "url": "https://open-vsx.org/extension/xudukongju/worktreeradar",
-          "note": "已公开上线（2026-12-11 实测）：API HTTP 200，downloadable: true，downloadCount: 64，verified: false（EclipseFdn/open-vsx.org#17018 认领审核中）；冷下载 .vsix SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df 与 GitHub Release 逐字节一致"
+          "note": "已公开上线并 verified 转正（2026-12-12 实测）：API HTTP 200，version 0.1.0，verified: true，downloadable: true，downloadCount: 90（+26）；命名空间认领 #17018 已 CLOSED (completed)"
         },
         {
           "kind": "github_issue",
@@ -327,7 +335,11 @@
           "number": 17018,
           "label": "Open VSX 命名空间认领 #17018",
           "url": "https://github.com/EclipseFdn/open-vsx.org/issues/17018",
-          "note": "Claiming namespace xudukongju（标签 namespace、team:operations，Option 3：建号 2023-09-25 满 3 年 + VS Code Marketplace 404 实测 + 与 GitHub ID 匹配）"
+          "note": "命名空间认领已闭环（2026-12-11T23:14:18Z CLOSED completed），worktreeradar 已转 verified: true；冻结实时轮询节省 subrequest 预算",
+          "freeze": true,
+          "state": "closed",
+          "title": "Claiming namespace xudukongju",
+          "updated_at": "2026-12-11T23:14:18Z"
         },
         {
           "kind": "github_pr",
@@ -354,7 +366,7 @@
       "summary": "Zero-backend GitHub Actions 关键路径 + 缓存失血 + 2026 官方 Runner 倍率/美元账单 & AI Agent-PR 浪费解剖仪：纯 Node.js >=20 ESM 零依赖 CLI + action.yml（using: \"node24\"）+ 幂等 YAML 扫描器 + 离线单文件浅色交互 HTML 瀑布图",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-11 首发全通道上线：公开仓 xudukongju/actburn（8 topics，CI #48698094437 9/9 矩阵全绿，本地 15/15 单测，独立审查二轮 APPROVE）；npm actburn@0.1.0 已上线并冷缓存 npx 验真 0.1.0，npm OIDC Trusted Publishing 已绑定（Pending validation 至 2026-12-13T07:15Z）；GitHub Release v0.1.0（触发 publish-npm.yml #48734921791 幂等绿灯）与 GitHub Marketplace Action（Continuous integration + Monitoring）均公网 HTTP 200 上线；后续按双渠道策略推进中文自荐与英文社区分发",
+      "adoption_note": "2026-12-12 实态：v0.1.1 实质升级已发布（commit 3c451a7，修复 reusable workflow caller job 真 YAML 语法 Bug + 多行 flow on: 配平，新增双触发检测、Matrix fail-fast 浪费归因、actburn diff 基线、--static-only 零 API 预检；28/28 单测，独立二审 APPROVE；CI 48935534235 9/9 全绿，npm OIDC 发布 48935981840 success——SLSA provenance，OIDC 在 2026-12-13T07:15Z 截止前永久激活，达成 4/6 永久免指纹；冷缓存 npx 实测 0.1.1）；npm registry /latest HTTP 200（downloads API 索引延迟仍 404），0⭐/0 forks，14d clones 0/0；新增 ligurio/awesome-ci#208（4.2k⭐）与 gregoire-costory/awesome-agentic-finops#47 两条合规 PR（OPEN/CLEAN，含作者披露）",
       "packages": [
         {
           "ecosystem": "npm",
@@ -368,7 +380,23 @@
           "label": "npm",
           "status": "published",
           "url": "https://www.npmjs.com/package/actburn",
-          "note": "actburn@0.1.0 已正式发布并冷缓存 npx 实测输出 0.1.0；OIDC Trusted Publishing 已绑定（xudukongju/actburn + publish-npm.yml + Allow npm publish，Pending validation 至 2026-12-13T07:15Z）"
+          "note": "actburn@0.1.1 已发布并冷缓存 npx 实测 0.1.1；OIDC Trusted Publishing 已永久激活（run 48935981840，SLSA provenance，2026-12-13T07:15Z 截止前经实质 v0.1.1 激活）"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "ligurio/awesome-ci",
+          "number": 208,
+          "label": "awesome-ci#208",
+          "url": "https://github.com/ligurio/awesome-ci/pull/208",
+          "note": "4.2k⭐ CI 目录单行合规 PR（2026-12-12 提交，含明确作者披露）"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "gregoire-costory/awesome-agentic-finops",
+          "number": 47,
+          "label": "awesome-agentic-finops#47",
+          "url": "https://github.com/gregoire-costory/awesome-agentic-finops/pull/47",
+          "note": "Agentic FinOps 目录单行合规 PR（2026-12-12 提交，含明确作者披露）"
         },
         {
           "kind": "registry",
@@ -377,6 +405,27 @@
           "status": "published",
           "url": "https://github.com/marketplace/actions/actburn-github-actions-cost-cache-bleed-churn-auditor",
           "note": "v0.1.0 已随 GitHub Release 上架（Continuous integration + Monitoring，using: \"node24\"，公网 HTTP 200）"
+        }
+      ],
+      "discussions": []
+    },
+    {
+      "id": "edgebudget",
+      "repo": "xudukongju/edgebudget",
+      "title": "edgebudget",
+      "summary": "站在 wrangler deploy --dry-run --metafile 与 .cpuprofile 之上的 Cloudflare Workers 精确硬预算门禁：Free 3 MiB / Paid 10 MiB level-9 Gzip 字节核对、npm/nodejs_compat 归因、冷启动 Top-10、EB001–EB005 边缘陷阱扫描与 PR 增幅 diff；纯 Node.js >=20 ESM 零依赖 CLI + GitHub Action",
+      "stage": "v0.1",
+      "adoption": null,
+      "adoption_note": "2026-12-12 GitHub 公开首发（七号旗舰，23/25，commit 0eec158，8 Topics，38/38 单测全绿，独立二审 APPROVE，实跑真实 open-source-observatory/worker entry-graph 9.0 KiB 与真实 wrangler --dry-run 9.1 KiB 高度吻合，CI 48936051813 9/9 矩阵全绿）；npm 尚未发布（待用户 2FA 首次 npm publish --access public + OIDC 绑定 + GitHub Release v0.1.0 / Marketplace Action 勾选），0⭐/0 forks",
+      "packages": [],
+      "distributions": [
+        {
+          "kind": "registry",
+          "channel": "npm",
+          "label": "npm",
+          "status": "planned",
+          "url": "https://www.npmjs.com/package/edgebudget",
+          "note": "待用户 2FA 授权首次 npm publish --access public（物料已备 operations/launch-kits/2026-12-12-edgebudget.md）"
         }
       ],
       "discussions": []
@@ -727,13 +776,13 @@
     {
       "id": "worktreeradar-v010-npm-openvsx-launch",
       "project": "worktreeradar",
-      "status": "watching",
-      "title": "worktreeradar v0.1.0：Open VSX 已公开上线（64 downloads）；仅剩 #17018 verified 认领审核与 VS Code Marketplace 推进",
+      "status": "done",
+      "title": "worktreeradar v0.1.0：Open VSX verified 转正，推进 VS Code Marketplace 首发",
       "owner": "Eclipse Foundation operations 团队（认领审核）/ 用户（可选 Security Key 2FA 操作）/ 运营助手（审核通过后核验与分发）",
       "due": "2026-12-18",
       "source": "https://github.com/xudukongju/worktreeradar/releases/tag/v0.1.0",
-      "note": "2026-12-10 公开首发 v0.1.0（五号旗舰，23/25 强 GO，GitHub / npm / Open VSX / VSMP 四库零撞车）：10 Topics，40 位 SHA pinned Actions + Dependabot；CI 48469147609 6/6 矩阵全绿（Ubuntu/macOS/Windows × Node 20/22）；独立对抗二审首审 REQUEST_CHANGES（C1/C2/H1/H2/M1/M2）全量根治后 focused recheck 终审 GO（本机 node@20.20.2 实测 34/34 与 4 组 git merge-tree oracle 一致）；Release 附 worktreeradar-0.1.0.vsix（50,712 B，SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df）与 SHA256SUMS.txt，独立临时目录下载实测 shasum -a 256 -c、unzip -t（10/10 OK）与 npm pack 全新目录安装 worktreeradar demo 全通。npm 已于 2026-12-10 正式发布并实测核验：https://www.npmjs.com/package/worktreeradar ，dist-tags.latest=0.1.0、bin bin/worktreeradar.mjs（npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）；冷缓存 npx --yes worktreeradar@0.1.0 --help 与 npx --yes worktreeradar@0.1.0 demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。Open VSX 门禁已全部打通并实际上传：Eclipse Foundation 账号 xudukongju 已激活并与 GitHub 关联、免费 Publisher Agreement 已签署、namespace xudukongju 已创建；原生 arm64 ovsx@1.4.0 执行 ovsx publish dist/worktreeradar-0.1.0.vsix 退出码 0（Published xudukongju.worktreeradar v0.1.0）；后台 user-settings/extensions 显示 WorktreeRadar 0.1.0 状态 Under review，namespace Not verified（Deactivated，公开页暂 404，待认领审核通过后自动公开激活）。官方命名空间认领 Issue 已提交 https://github.com/EclipseFdn/open-vsx.org/issues/17018 （标题 Claiming namespace xudukongju，标签 namespace、team:operations，state open，Option 3：建号 2023-09-25 满 3 年 + VS Code Marketplace 404 实测 + 与 GitHub ID 匹配）。npm OIDC Trusted Publishing（publish-npm.yml 五仓均已备妥）仍 0/5：保存时 WebAuthn challenge 超时（Security Key 2FA 写操作门禁且 Allow npm publish 默认未勾），非今日阻塞，5 个包本身已全部上 npm。首发物料包 operations/launch-kits/2026-12-10-worktreeradar.md，Open VSX 公开激活后冷装实测并推进 VS Code Marketplace / 生态目录与社区首发。 同日收口：我方可执行项已全部完成——源仓加固 70e14c3c（permissions: contents: read）与真实集成说明补全 7c3ebed5（npm test 34/34 绿）；hashgraph-online/awesome-ai-plugins#1757（### Tools & Integrations，OPEN/MERGEABLE，5/5 checks SUCCESS，plugin-scanner 81/100 通过）已提交。转入静默等待：待 Open VSX #17018 认领审核、#1757 审稿与可选 npm OIDC（Security Key 2FA）。 2026-12-11 进展：Open VSX 已公开上线 https://open-vsx.org/extension/xudukongju/worktreeradar （API HTTP 200，downloadable: true，downloadCount: 64，verified: false；冷下载 .vsix SHA-256 与 GitHub Release 逐字节一致）；hashgraph-online/awesome-ai-plugins#1757 已合入 HOL Registry。剩余仅跟踪 EclipseFdn/open-vsx.org#17018 命名空间 verified 审核，通过后推进 VS Code Marketplace 与社区首发。",
-      "updated_at": "2026-12-11T23:45:00+08:00"
+      "note": "2026-12-10 公开首发 v0.1.0（五号旗舰，23/25 强 GO，GitHub / npm / Open VSX / VSMP 四库零撞车）：10 Topics，40 位 SHA pinned Actions + Dependabot；CI 48469147609 6/6 矩阵全绿（Ubuntu/macOS/Windows × Node 20/22）；独立对抗二审首审 REQUEST_CHANGES（C1/C2/H1/H2/M1/M2）全量根治后 focused recheck 终审 GO（本机 node@20.20.2 实测 34/34 与 4 组 git merge-tree oracle 一致）；Release 附 worktreeradar-0.1.0.vsix（50,712 B，SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df）与 SHA256SUMS.txt，独立临时目录下载实测 shasum -a 256 -c、unzip -t（10/10 OK）与 npm pack 全新目录安装 worktreeradar demo 全通。npm 已于 2026-12-10 正式发布并实测核验：https://www.npmjs.com/package/worktreeradar ，dist-tags.latest=0.1.0、bin bin/worktreeradar.mjs（npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）；冷缓存 npx --yes worktreeradar@0.1.0 --help 与 npx --yes worktreeradar@0.1.0 demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。Open VSX 门禁已全部打通并实际上传：Eclipse Foundation 账号 xudukongju 已激活并与 GitHub 关联、免费 Publisher Agreement 已签署、namespace xudukongju 已创建；原生 arm64 ovsx@1.4.0 执行 ovsx publish dist/worktreeradar-0.1.0.vsix 退出码 0（Published xudukongju.worktreeradar v0.1.0）；后台 user-settings/extensions 显示 WorktreeRadar 0.1.0 状态 Under review，namespace Not verified（Deactivated，公开页暂 404，待认领审核通过后自动公开激活）。官方命名空间认领 Issue 已提交 https://github.com/EclipseFdn/open-vsx.org/issues/17018 （标题 Claiming namespace xudukongju，标签 namespace、team:operations，state open，Option 3：建号 2023-09-25 满 3 年 + VS Code Marketplace 404 实测 + 与 GitHub ID 匹配）。npm OIDC Trusted Publishing（publish-npm.yml 五仓均已备妥）仍 0/5：保存时 WebAuthn challenge 超时（Security Key 2FA 写操作门禁且 Allow npm publish 默认未勾），非今日阻塞，5 个包本身已全部上 npm。首发物料包 operations/launch-kits/2026-12-10-worktreeradar.md，Open VSX 公开激活后冷装实测并推进 VS Code Marketplace / 生态目录与社区首发。 同日收口：我方可执行项已全部完成——源仓加固 70e14c3c（permissions: contents: read）与真实集成说明补全 7c3ebed5（npm test 34/34 绿）；hashgraph-online/awesome-ai-plugins#1757（### Tools & Integrations，OPEN/MERGEABLE，5/5 checks SUCCESS，plugin-scanner 81/100 通过）已提交。转入静默等待：待 Open VSX #17018 认领审核、#1757 审稿与可选 npm OIDC（Security Key 2FA）。 2026-12-11 进展：Open VSX 已公开上线 https://open-vsx.org/extension/xudukongju/worktreeradar （API HTTP 200，downloadable: true，downloadCount: 64，verified: false；冷下载 .vsix SHA-256 与 GitHub Release 逐字节一致）；hashgraph-online/awesome-ai-plugins#1757 已合入 HOL Registry。剩余仅跟踪 EclipseFdn/open-vsx.org#17018 命名空间 verified 审核，通过后推进 VS Code Marketplace 与社区首发。 2026-12-12 进展：EclipseFdn/open-vsx.org#17018 命名空间认领于 2026-12-11T23:14:18Z CLOSED (completed)，xudukongju/worktreeradar 已转 verified: true（API HTTP 200，downloadCount 90，较 12-11 的 64 增 +26）；CI run 48509721223（macos-latest 排队超时取消）重跑后已 6/6 success；npm 7d/30d downloads 首次出数 299；VS Code Marketplace 首发推进条件已全部达成。",
+      "updated_at": "2026-12-12T23:55:00+08:00"
     },
     {
       "id": "actburn-first-publish",
@@ -745,6 +794,17 @@
       "source": "https://github.com/xudukongju/actburn/releases/tag/v0.1.0",
       "note": "2026-12-11 已全部完成并公网验真：npm actburn@0.1.0 发布（冷缓存 npx --yes actburn@0.1.0 --version 返回 0.1.0）、npm OIDC Trusted Publishing 绑定（xudukongju/actburn + publish-npm.yml + Allow npm publish，Pending validation 至 2026-12-13T07:15Z）、GitHub Release v0.1.0（触发 publish-npm.yml #48734921791 幂等跳过全绿）与 GitHub Marketplace Action（https://github.com/marketplace/actions/actburn-github-actions-cost-cache-bleed-churn-auditor ，Continuous integration + Monitoring，HTTP 200）。后续按双渠道策略推进中文自荐与英文社区分发。",
       "updated_at": "2026-12-11T15:25:00+08:00"
+    },
+    {
+      "id": "edgebudget-first-publish",
+      "project": "edgebudget",
+      "status": "watching",
+      "title": "edgebudget v0.1.0：首次 npm publish（待用户 2FA）+ OIDC 绑定 + GitHub Release & Marketplace 上架",
+      "owner": "用户（2FA 授权）/ 运营助手（发布后核验与分发）",
+      "due": "2026-12-14",
+      "source": "https://github.com/xudukongju/edgebudget",
+      "note": "2026-12-12 GitHub 公开首发（七号旗舰，23/25，commit 0eec158，8 Topics，38/38 单测全绿，独立二审 APPROVE，CI 48936051813 9/9 矩阵全绿，实跑真实 open-source-observatory/worker entry-graph 9.0 KiB 与真实 wrangler --dry-run 9.1 KiB 高度吻合）；npm publish --access public、OIDC Trusted Publishing 绑定、GitHub Release v0.1.0 与 Marketplace Action 勾选均需用户交互式 2FA 授权，完整物料与命令块在 operations/launch-kits/2026-12-12-edgebudget.md。",
+      "updated_at": "2026-12-12T23:55:00+08:00"
     },
     {
       "id": "hellogithub-4879-tracking",

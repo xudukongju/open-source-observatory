@@ -415,7 +415,7 @@ test('batched GraphQL distributions rate limit does not amplify via REST fallbac
  assert.match(snap.projects[0].distribution_status[1].error,/限流/);
 });
 
-test('real data/registry.json fits well within Cloudflare Worker subrequest budget (<= 30 HTTP fetches, O(1) distribution scaling)',async()=>{
+test('real data/registry.json fits well within Cloudflare Worker subrequest budget (<= 32 HTTP fetches, O(1) distribution scaling)',async()=>{
  const realRegistry=JSON.parse(fs.readFileSync(new URL('../data/registry.json',import.meta.url),'utf8'));
  const realLedger=JSON.parse(fs.readFileSync(new URL('../data/releases.json',import.meta.url),'utf8'));
  function runBudget(reg){
@@ -464,7 +464,7 @@ test('real data/registry.json fits well within Cloudflare Worker subrequest budg
  const baseline=await runBudget(realRegistry);
  assert.equal(baseline.health.status,'ok');
  assert.equal(baseline.health.source_failures,0);
- assert.equal(baseline.httpCalls,30,`expected 30 HTTP subrequests (8 projects incl. actburn, well under the 50-subrequest Worker limit), got ${baseline.httpCalls}`);
+ assert.equal(baseline.httpCalls,32,`expected 32 HTTP subrequests (9 projects incl. actburn and edgebudget, well under the 50-subrequest Worker limit), got ${baseline.httpCalls}`);
 
  // Adding 12 more unfrozen external PR/Issue entries must consume 0 extra HTTP subrequests
  const expanded=structuredClone(realRegistry);

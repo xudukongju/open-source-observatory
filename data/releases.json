@@ -420,7 +420,66 @@
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-11 首发当日全通道上线：npm actburn@0.1.0、GitHub Release v0.1.0 与 GitHub Marketplace Action 全部公网 HTTP 200 验真，npm OIDC Trusted Publishing 已绑定（Pending validation 窗口至 2026-12-13 07:15 UTC，拒绝水版本，若有实质 v0.1.1 则自动激活，否则下次实质发版前按需重绑）；后续按双渠道策略推进 HelloGitHub / 阮一峰周刊中文自荐与英文社区分发。"
+      "follow_up": "已被 v0.1.1 取代（见 2026-12-12 条目）：npm OIDC 已在 2026-12-13T07:15Z 截止前经实质 v0.1.1 发布永久激活（4/6）；新增 ligurio/awesome-ci#208 与 gregoire-costory/awesome-agentic-finops#47 两条合规外部 PR。"
+    },
+    {
+      "date": "2026-12-12",
+      "project": "actburn",
+      "version": "0.1.1",
+      "status": "published",
+      "problem": "GitHub Actions 静态扫描对 reusable workflow caller job（job-level uses:）误报 timeout-minutes 属真 YAML 语法 Bug，多行 flow on: 配平与 BOM/引号处理存在边界缺陷，且缺乏无过滤双触发检测、Matrix fail-fast 浪费归因、diff 基线对比与零 API 静态预检能力",
+      "new_explanation": "实质修复而非水版本：修复 reusable workflow caller job（job-level uses:）误报 timeout-minutes 的真 YAML 语法 Bug + 多行 flow on: 引号感知配平/BOM/引号 'jobs':；新增 push+pull_request 无过滤双触发检测、Matrix fail-fast: false & 10× macOS 浪费归因、actburn diff <before.json> <after.json> 与 Action baseline-path、--static-only 零 API 预检与安全 Mermaid Step Summary。",
+      "repo": "https://github.com/xudukongju/actburn",
+      "release": "https://github.com/xudukongju/actburn/releases/tag/v0.1.1",
+      "ci": "https://github.com/xudukongju/actburn/actions/runs/48935534235",
+      "evidence": "actburn/review/v0.1.1-independent-review.md",
+      "acceptance": "commit 3c451a7；独立二审首轮检出 F1（多行 flow map 截断）/ F2（Action 数值阈值非负校验），返修并补齐 28/28 单测后 focused recheck APPROVE；CI #48935534235 9/9 jobs success；Publish to npm OIDC #48935981840 success（dist.attestations.provenance.predicateType = https://slsa.dev/provenance/v1，OIDC 在 2026-12-13T07:15Z 截止前永久激活，达成 4/6 永久免指纹）；冷缓存 npx --yes actburn@0.1.1 --version 实测返回 0.1.1",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/actburn/releases/tag/v0.1.1",
+          "channel": "GitHub Release v0.1.1",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://www.npmjs.com/package/actburn",
+          "channel": "npm registry（actburn@0.1.1，OIDC Trusted Publishing 永久激活自动发布，SLSA provenance）",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://github.com/ligurio/awesome-ci/pull/208",
+          "channel": "ligurio/awesome-ci PR #208（4.2k⭐，含作者身份披露）",
+          "status": "submitted_pending_review"
+        },
+        {
+          "url": "https://github.com/gregoire-costory/awesome-agentic-finops/pull/47",
+          "channel": "gregoire-costory/awesome-agentic-finops PR #47（含作者身份披露）",
+          "status": "submitted_pending_review"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "2026-12-12 实态：npm actburn registry /latest HTTP 200（downloads API 仍 404 索引延迟）；GitHub 14d clones 0/0、0⭐/0 forks/0 人类 Issue；ligurio/awesome-ci#208 与 gregoire-costory/awesome-agentic-finops#47 均 OPEN/CLEAN 待审；后续推进 HelloGitHub / 阮一峰周刊中文自荐与英文社区首发。"
+    },
+    {
+      "date": "2026-12-12",
+      "project": "edgebudget",
+      "version": "0.1.0",
+      "status": "github_released_pending_npm",
+      "problem": "Cloudflare Workers / Edge 运行时的 Bundle 体积（Free 3 MiB / Paid 10 MiB gzip 硬上限）与冷启动成本在 CI 里缺乏精确门禁：团队依赖估算或启发式扫描，超限往往在部署失败或生产冷启动劣化后才被发现，且无法归因到具体 npm 依赖或 nodejs_compat 模块",
+      "new_explanation": "不做又一个估算器：站在真实 wrangler deploy --dry-run --outdir ... --metafile 产物与 .cpuprofile 之上，提供 level-9 Gzip 精确字节硬预算门禁、npm/nodejs_compat 归因、冷启动 Top-10 函数、EB001–EB005 五类边缘陷阱词法扫描、edgebudget diff PR 增幅表与本地依赖图 entry-graph 分析；纯 Node.js >=20 ESM 零依赖 CLI + action.yml（node24）+ 离线交互 HTML SVG Treemap。",
+      "repo": "https://github.com/xudukongju/edgebudget",
+      "release": null,
+      "ci": "https://github.com/xudukongju/edgebudget/actions/runs/48936051813",
+      "evidence": "edgebudget/review/v0.1.0-independent-review.md",
+      "acceptance": "commit 0eec158（23/25 七号旗舰，npm/GitHub 双库 0 撞车）；8 个 Topics（bundle-size, cli, cloudflare-workers, cold-start, github-actions, opennext, performance, wrangler）；38/38 单测全绿；独立二审首轮检出 F1（薄壳入口未跟本地 import 图）/ F2（词法状态机缺模板 ${} 与正则）/ F3（EB005 扫未去注释原文）及 M1–M3（metafile 路径穿越拦截、TOML 受控报错、跨平台 smoke 与扩展名路由），一次根治后 focused recheck APPROVE；实跑真实 open-source-observatory/worker（entry-graph 9.0 KiB 与本机真实 wrangler --dry-run 9.1 KiB 高度吻合零残留）；CI #48936051813 Ubuntu/macOS/Windows × Node 20/22/24 共 9/9 jobs success；docs/preview.png 2400×3140 已目视验收",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/edgebudget",
+          "channel": "GitHub Public Repo（commit 0eec158）+ 8 Topics + CI 9/9 矩阵全绿",
+          "status": "published_verified"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "GitHub 公开上线已完成；待用户一步 2FA 指纹授权执行首次 npm publish --access public + npm OIDC 绑定 + GitHub Release v0.1.0 / Marketplace Action 勾选（物料与命令块已备 operations/launch-kits/2026-12-12-edgebudget.md）；后续按双渠道策略推进 zhuima/awesome-cloudflare 单行 PR、掘金/双周刊自荐与英文社区首发，2026-12-26 仓库满 14 天后走官方模板提 hesreallyhim/awesome-claude-code。"
     }
   ]
 }
