@@ -1,10 +1,9 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-11T17:45:21.375Z",
+  "generated_at": "2026-12-12T05:51:09.339448Z",
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "collection_interval_minutes": 15,
-  "collector": "cloudflare-cron",
   "projects": [
     {
       "id": "skill-artifact-check",
@@ -23,8 +22,8 @@
       ],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -36,8 +35,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -60,16 +59,16 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [],
         "error": null
       },
       "promotions": [
         {
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "value": {
             "url": "https://github.com/agentskills/agentskills/discussions/661",
             "title": "Skill Artifact Check: an offline check for stale Skill ZIPs and missing helpers",
@@ -110,8 +109,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -123,8 +122,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [
           {
             "tag": "v0.2.0a1",
@@ -163,8 +162,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [],
         "error": null
       },
@@ -259,8 +258,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -272,8 +271,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [
           {
             "tag": "v0.2.0",
@@ -301,17 +300,17 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [],
         "error": null
       },
       "promotions": [],
       "package_metrics": [
         {
-          "ok": false,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:15:21.327Z",
+          "ok": true,
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "value": {
             "ecosystem": "npm",
             "name": "ctx-surgeon",
@@ -329,7 +328,7 @@
             },
             "url": "https://www.npmjs.com/package/ctx-surgeon"
           },
-          "error": "npm API 限流（429/RateLimit）；保留最后成功值与原始时间",
+          "error": null,
           "key": "npm:ctx-surgeon",
           "ecosystem": "npm",
           "name": "ctx-surgeon"
@@ -338,8 +337,8 @@
       "distribution_status": [
         {
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "value": {
             "state": "open",
             "title": "Add ctx-surgeon — local cache-cliff autopsy, Turn-0 tax preflight, and surgical session trimmer",
@@ -359,8 +358,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "value": {
             "state": "open",
             "title": "Add ctx-surgeon to CLI Tools",
@@ -379,8 +378,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "value": {
             "state": "open",
             "title": "[Submission] ctx-surgeon — local CLI + browser workbench for inspecting/forking Claude Code JSONL sessions (Tools & Utilities)",
@@ -403,17 +402,17 @@
           "number": 411,
           "frozen": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
           "observed_at": "2026-12-05T22:53:29Z",
           "error": null,
           "value": {
             "state": "closed",
             "title": "Add ctx-surgeon to Command Line Tools",
             "comments": 3,
-            "review_comments": 0,
-            "merged_at": null,
             "updated_at": "2026-12-05T22:53:29Z",
             "url": "https://github.com/acvnace/awesome-vibe-coding-resources/pull/411",
+            "review_comments": 0,
+            "merged_at": null,
             "note": "已关闭归档"
           }
         },
@@ -424,8 +423,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "error": null,
           "value": {
             "state": "published",
@@ -439,8 +438,8 @@
           "label": "掘金",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "error": null,
           "value": {
             "state": "published",
@@ -455,8 +454,8 @@
           "label": "r/ClaudeCode",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "error": null,
           "value": {
             "state": "planned",
@@ -466,8 +465,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "value": {
             "state": "open",
             "title": "[开源推荐] ctx-surgeon：离线诊断 Claude Code / Codex 会话上下文膨胀与缓存失效的本地 CLI",
@@ -492,7 +491,7 @@
       "summary": "只读双模 Cloudflare Wrangler/Miniflare v3 本地状态 MCP Server 与诊断 CLI：离线直读 .wrangler/state/v3（D1/KV/R2/Durable Objects/Observability traces）+ preflight + snapshot/diff，零原生编译。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-11 实态：npm 7d/30d downloads 589（12-10 为 364），0⭐/0 forks，14d clones 86（unique 54）；Glama 已评 A 级（tool definitions rated A，11 tools，maintenance rated B），MCP Registry v0.1.2 active；v0.1.2 已发布（commit b747acc，preflight-bindings 26/26 单测全绿，CI 48693540152 全绿，npm OIDC 自动发布 run 48693602083，OIDC 永久激活；冷缓存 npx --yes wrangler-local-mcp@0.1.2 --version 实测返回 0.1.2）；hashgraph-online/awesome-ai-plugins#1754 已于 2026-12-10T12:04:54Z 合入 HOL Registry（冻结轮询）；punkpeye/awesome-mcp-servers#22173（mergeStateStatus=CLEAN）与 ai-for-developers/awesome-ai-coding-tools#1647 仍 open 待审",
+      "adoption_note": "2026-12-12 实态：npm 7d/30d downloads 638（12-11 为 589，单日 +49），0⭐/0 forks，14d clones 117（unique 68）；Glama 已评 A 级（tool definitions rated A，11 tools，maintenance rated B），MCP Registry v0.1.2 active；v0.1.2 已发布（commit b747acc，CI 48693540152 全绿，npm OIDC 永久激活 run 48693602083）；hashgraph-online/awesome-ai-plugins#1754 已合入 HOL Registry（冻结轮询）；punkpeye/awesome-mcp-servers#22173 与 ai-for-developers/awesome-ai-coding-tools#1647 仍 open 待审；2026-12-12 新增 zhuima/awesome-cloudflare#366（15.7k⭐，OPEN/CLEAN，含作者披露）",
       "packages": [
         {
           "ecosystem": "npm",
@@ -513,6 +512,14 @@
           "number": 1647,
           "label": "awesome-ai-coding-tools#1647",
           "url": "https://github.com/ai-for-developers/awesome-ai-coding-tools/pull/1647"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "zhuima/awesome-cloudflare",
+          "number": 366,
+          "label": "awesome-cloudflare#366",
+          "url": "https://github.com/zhuima/awesome-cloudflare/pull/366",
+          "note": "15.7k⭐ 头部 Cloudflare 目录单行合规 PR（2026-12-12 提交，含明确作者披露）"
         },
         {
           "kind": "github_pr",
@@ -556,8 +563,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -569,8 +576,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [
           {
             "tag": "v0.1.2",
@@ -591,17 +598,17 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [],
         "error": null
       },
       "promotions": [],
       "package_metrics": [
         {
-          "ok": false,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:15:21.327Z",
+          "ok": true,
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "value": {
             "ecosystem": "npm",
             "name": "wrangler-local-mcp",
@@ -619,7 +626,7 @@
             },
             "url": "https://www.npmjs.com/package/wrangler-local-mcp"
           },
-          "error": "npm API 限流（429/RateLimit）；保留最后成功值与原始时间",
+          "error": null,
           "key": "npm:wrangler-local-mcp",
           "ecosystem": "npm",
           "name": "wrangler-local-mcp"
@@ -628,8 +635,8 @@
       "distribution_status": [
         {
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "value": {
             "state": "open",
             "title": "Add xudukongju/wrangler-local-mcp to Developer Tools",
@@ -648,8 +655,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "value": {
             "state": "open",
             "title": "Add wrangler-local-mcp to MCP Servers and Directories",
@@ -667,6 +674,27 @@
           "number": 1647
         },
         {
+          "ok": true,
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
+          "value": {
+            "state": "open",
+            "title": "Add wrangler-local-mcp",
+            "comments": 0,
+            "review_comments": 0,
+            "merged_at": null,
+            "updated_at": "2026-12-12T01:17:19Z",
+            "url": "https://github.com/zhuima/awesome-cloudflare/pull/366",
+            "note": "15.7k⭐ 头部 Cloudflare 目录单行合规 PR（2026-12-12 提交，含明确作者披露）"
+          },
+          "error": null,
+          "key": "zhuima/awesome-cloudflare#366",
+          "kind": "github_pr",
+          "label": "awesome-cloudflare#366",
+          "repo": "zhuima/awesome-cloudflare",
+          "number": 366
+        },
+        {
           "key": "hashgraph-online/awesome-ai-plugins#1754",
           "kind": "github_pr",
           "label": "awesome-ai-plugins#1754",
@@ -674,17 +702,17 @@
           "number": 1754,
           "frozen": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
           "observed_at": "2026-12-10T12:05:09Z",
           "error": null,
           "value": {
             "state": "merged",
             "title": "Add wrangler-local-mcp to Development & Workflow",
             "comments": 3,
-            "review_comments": 0,
-            "merged_at": "2026-12-10T12:04:54Z",
             "updated_at": "2026-12-10T12:05:09Z",
             "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1754",
+            "review_comments": 0,
+            "merged_at": "2026-12-10T12:04:54Z",
             "note": "原生契合单行合规 PR；plugin-scanner 87/100 ≥75 Passes，5/5 自动检查 SUCCESS；已合入归档（HOL Registry），冻结实时轮询节省 subrequest 预算"
           }
         },
@@ -695,8 +723,8 @@
           "label": "Glama",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "error": null,
           "value": {
             "state": "listed",
@@ -711,8 +739,8 @@
           "label": "MCP Registry",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "error": null,
           "value": {
             "state": "published",
@@ -727,8 +755,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "error": null,
           "value": {
             "state": "published",
@@ -802,8 +830,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -815,8 +843,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [
           {
             "tag": "v0.1.1",
@@ -837,17 +865,17 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [],
         "error": null
       },
       "promotions": [],
       "package_metrics": [
         {
-          "ok": false,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:15:21.327Z",
+          "ok": true,
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "value": {
             "ecosystem": "npm",
             "name": "policywhy",
@@ -865,7 +893,7 @@
             },
             "url": "https://www.npmjs.com/package/policywhy"
           },
-          "error": "npm API 限流（429/RateLimit）；保留最后成功值与原始时间",
+          "error": null,
           "key": "npm:policywhy",
           "ecosystem": "npm",
           "name": "policywhy"
@@ -879,8 +907,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "error": null,
           "value": {
             "state": "published",
@@ -895,24 +923,24 @@
           "number": 1756,
           "frozen": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
           "observed_at": "2026-12-10T11:02:30Z",
           "error": null,
           "value": {
             "state": "merged",
             "title": "Add policywhy to Tools & Integrations",
             "comments": 3,
-            "review_comments": 0,
-            "merged_at": "2026-12-10T11:01:46Z",
             "updated_at": "2026-12-10T11:02:30Z",
             "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1756",
+            "review_comments": 0,
+            "merged_at": "2026-12-10T11:01:46Z",
             "note": "### Tools & Integrations 单行合规 PR；上游 plugin-scanner 75/100 通过，5/5 checks SUCCESS；已合入归档（HOL Registry），冻结实时轮询节省 subrequest 预算"
           }
         },
         {
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "value": {
             "state": "open",
             "title": "Add policywhy to Security",
@@ -937,8 +965,8 @@
           "label": "掘金",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "error": null,
           "value": {
             "state": "published",
@@ -948,8 +976,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "value": {
             "state": "open",
             "title": "【开源自荐】policywhy：离线体检 Claude Code / Codex / Cursor 权限配置，找出静默失效与跨工具绕过陷阱",
@@ -1009,8 +1037,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -1022,8 +1050,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [
           {
             "tag": "v0.1.1",
@@ -1062,17 +1090,17 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [],
         "error": null
       },
       "promotions": [],
       "package_metrics": [
         {
-          "ok": false,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:15:21.327Z",
+          "ok": true,
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "value": {
             "ecosystem": "npm",
             "name": "difftruth",
@@ -1090,7 +1118,7 @@
             },
             "url": "https://www.npmjs.com/package/difftruth"
           },
-          "error": "npm API 限流（429/RateLimit）；保留最后成功值与原始时间",
+          "error": null,
           "key": "npm:difftruth",
           "ecosystem": "npm",
           "name": "difftruth"
@@ -1104,8 +1132,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "error": null,
           "value": {
             "state": "published",
@@ -1119,8 +1147,8 @@
           "label": "Firefox AMO",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "error": null,
           "value": {
             "state": "submitted",
@@ -1135,8 +1163,8 @@
           "label": "Edge Add-ons",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "error": null,
           "value": {
             "state": "submitted",
@@ -1153,7 +1181,7 @@
       "summary": "VS Code / Cursor Git 多 worktree 可视化雷达：分支归属、落后/超前、确定性 git merge-tree 合并冲突预演与可安全清理陈旧工作区识别。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-11 实态：npm registry /latest HTTP 200 在线（downloads point API 索引延迟仍 404），0⭐/0 forks；Open VSX xudukongju/worktreeradar v0.1.0 已公开上线（API HTTP 200，downloadable: true，downloadCount: 64，verified: false），命名空间认领 EclipseFdn/open-vsx.org#17018 仍 OPEN 审核中；hashgraph-online/awesome-ai-plugins#1757 已于 2026-12-10T11:01:51Z 合入 HOL Registry（冻结轮询）；VS Code Marketplace 推进待 #17018 verified 后启动",
+      "adoption_note": "2026-12-12 实态：npm 7d/30d downloads 299（首次出数），0⭐/0 forks，14d clones 0/0；🎉 Open VSX 命名空间认领闭环——EclipseFdn/open-vsx.org#17018 于 2026-12-11T23:14:18Z CLOSED (completed)，xudukongju/worktreeradar 已转 verified: true（API HTTP 200，downloadable: true，downloadCount: 90，较 12-11 的 64 增 +26）；hashgraph-online/awesome-ai-plugins#1757 已合入 HOL Registry（冻结轮询）；CI run 48509721223 红灯（macos-latest, 20 排队 15m 被取消）重跑后已 6/6 success；VS Code Marketplace 推进启动条件已达成",
       "packages": [
         {
           "ecosystem": "npm",
@@ -1175,7 +1203,7 @@
           "label": "Open VSX",
           "status": "published",
           "url": "https://open-vsx.org/extension/xudukongju/worktreeradar",
-          "note": "已公开上线（2026-12-11 实测）：API HTTP 200，downloadable: true，downloadCount: 64，verified: false（EclipseFdn/open-vsx.org#17018 认领审核中）；冷下载 .vsix SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df 与 GitHub Release 逐字节一致"
+          "note": "已公开上线并 verified 转正（2026-12-12 实测）：API HTTP 200，version 0.1.0，verified: true，downloadable: true，downloadCount: 90（+26）；命名空间认领 #17018 已 CLOSED (completed)"
         },
         {
           "kind": "github_issue",
@@ -1183,7 +1211,11 @@
           "number": 17018,
           "label": "Open VSX 命名空间认领 #17018",
           "url": "https://github.com/EclipseFdn/open-vsx.org/issues/17018",
-          "note": "Claiming namespace xudukongju（标签 namespace、team:operations，Option 3：建号 2023-09-25 满 3 年 + VS Code Marketplace 404 实测 + 与 GitHub ID 匹配）"
+          "note": "命名空间认领已闭环（2026-12-11T23:14:18Z CLOSED completed），worktreeradar 已转 verified: true；冻结实时轮询节省 subrequest 预算",
+          "freeze": true,
+          "state": "closed",
+          "title": "Claiming namespace xudukongju",
+          "updated_at": "2026-12-11T23:14:18Z"
         },
         {
           "kind": "github_pr",
@@ -1204,8 +1236,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -1217,8 +1249,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -1241,17 +1273,17 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [],
         "error": null
       },
       "promotions": [],
       "package_metrics": [
         {
-          "ok": false,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:15:21.327Z",
+          "ok": true,
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "value": {
             "ecosystem": "npm",
             "name": "worktreeradar",
@@ -1269,7 +1301,7 @@
             },
             "url": "https://www.npmjs.com/package/worktreeradar"
           },
-          "error": "npm API 限流（429/RateLimit）；保留最后成功值与原始时间",
+          "error": null,
           "key": "npm:worktreeradar",
           "ecosystem": "npm",
           "name": "worktreeradar"
@@ -1283,8 +1315,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "error": null,
           "value": {
             "state": "published",
@@ -1299,33 +1331,34 @@
           "label": "Open VSX",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "error": null,
           "value": {
             "state": "published",
             "url": "https://open-vsx.org/extension/xudukongju/worktreeradar",
-            "note": "已公开上线（2026-12-11 实测）：API HTTP 200，downloadable: true，downloadCount: 64，verified: false（EclipseFdn/open-vsx.org#17018 认领审核中）；冷下载 .vsix SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df 与 GitHub Release 逐字节一致"
+            "note": "已公开上线并 verified 转正（2026-12-12 实测）：API HTTP 200，version 0.1.0，verified: true，downloadable: true，downloadCount: 90（+26）；命名空间认领 #17018 已 CLOSED (completed)"
           }
         },
         {
-          "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
-          "value": {
-            "state": "open",
-            "title": "Claiming namespace `xudukongju`",
-            "comments": 0,
-            "updated_at": "2026-12-10T08:13:54Z",
-            "url": "https://github.com/EclipseFdn/open-vsx.org/issues/17018",
-            "note": "Claiming namespace xudukongju（标签 namespace、team:operations，Option 3：建号 2023-09-25 满 3 年 + VS Code Marketplace 404 实测 + 与 GitHub ID 匹配）"
-          },
-          "error": null,
           "key": "EclipseFdn/open-vsx.org#17018",
           "kind": "github_issue",
           "label": "Open VSX 命名空间认领 #17018",
           "repo": "EclipseFdn/open-vsx.org",
-          "number": 17018
+          "number": 17018,
+          "frozen": true,
+          "ok": true,
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-11T23:14:18Z",
+          "error": null,
+          "value": {
+            "state": "closed",
+            "title": "Claiming namespace xudukongju",
+            "comments": 0,
+            "updated_at": "2026-12-11T23:14:18Z",
+            "url": "https://github.com/EclipseFdn/open-vsx.org/issues/17018",
+            "note": "命名空间认领已闭环（2026-12-11T23:14:18Z CLOSED completed），worktreeradar 已转 verified: true；冻结实时轮询节省 subrequest 预算"
+          }
         },
         {
           "key": "hashgraph-online/awesome-ai-plugins#1757",
@@ -1335,17 +1368,17 @@
           "number": 1757,
           "frozen": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
           "observed_at": "2026-12-10T11:02:34Z",
           "error": null,
           "value": {
             "state": "merged",
             "title": "Add WorktreeRadar to Tools & Integrations",
             "comments": 3,
-            "review_comments": 0,
-            "merged_at": "2026-12-10T11:01:51Z",
             "updated_at": "2026-12-10T11:02:34Z",
             "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1757",
+            "review_comments": 0,
+            "merged_at": "2026-12-10T11:01:51Z",
             "note": "### Tools & Integrations 单行合规 PR；上游 plugin-scanner 81/100 通过，5/5 checks SUCCESS；已合入归档（HOL Registry），冻结实时轮询节省 subrequest 预算"
           }
         }
@@ -1358,7 +1391,7 @@
       "summary": "Zero-backend GitHub Actions 关键路径 + 缓存失血 + 2026 官方 Runner 倍率/美元账单 & AI Agent-PR 浪费解剖仪：纯 Node.js >=20 ESM 零依赖 CLI + action.yml（using: \"node24\"）+ 幂等 YAML 扫描器 + 离线单文件浅色交互 HTML 瀑布图",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-11 首发全通道上线：公开仓 xudukongju/actburn（8 topics，CI #48698094437 9/9 矩阵全绿，本地 15/15 单测，独立审查二轮 APPROVE）；npm actburn@0.1.0 已上线并冷缓存 npx 验真 0.1.0，npm OIDC Trusted Publishing 已绑定（Pending validation 至 2026-12-13T07:15Z）；GitHub Release v0.1.0（触发 publish-npm.yml #48734921791 幂等绿灯）与 GitHub Marketplace Action（Continuous integration + Monitoring）均公网 HTTP 200 上线；后续按双渠道策略推进中文自荐与英文社区分发",
+      "adoption_note": "2026-12-12 实态：v0.1.1 实质升级已发布（commit 3c451a7，修复 reusable workflow caller job 真 YAML 语法 Bug + 多行 flow on: 配平，新增双触发检测、Matrix fail-fast 浪费归因、actburn diff 基线、--static-only 零 API 预检；28/28 单测，独立二审 APPROVE；CI 48935534235 9/9 全绿，npm OIDC 发布 48935981840 success——SLSA provenance，OIDC 在 2026-12-13T07:15Z 截止前永久激活，达成 4/6 永久免指纹；冷缓存 npx 实测 0.1.1）；npm registry /latest HTTP 200（downloads API 索引延迟仍 404），0⭐/0 forks，14d clones 0/0；新增 ligurio/awesome-ci#208（4.2k⭐）与 gregoire-costory/awesome-agentic-finops#47 两条合规 PR（OPEN/CLEAN，含作者披露）",
       "packages": [
         {
           "ecosystem": "npm",
@@ -1372,7 +1405,23 @@
           "label": "npm",
           "status": "published",
           "url": "https://www.npmjs.com/package/actburn",
-          "note": "actburn@0.1.0 已正式发布并冷缓存 npx 实测输出 0.1.0；OIDC Trusted Publishing 已绑定（xudukongju/actburn + publish-npm.yml + Allow npm publish，Pending validation 至 2026-12-13T07:15Z）"
+          "note": "actburn@0.1.1 已发布并冷缓存 npx 实测 0.1.1；OIDC Trusted Publishing 已永久激活（run 48935981840，SLSA provenance，2026-12-13T07:15Z 截止前经实质 v0.1.1 激活）"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "ligurio/awesome-ci",
+          "number": 208,
+          "label": "awesome-ci#208",
+          "url": "https://github.com/ligurio/awesome-ci/pull/208",
+          "note": "4.2k⭐ CI 目录单行合规 PR（2026-12-12 提交，含明确作者披露）"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "gregoire-costory/awesome-agentic-finops",
+          "number": 47,
+          "label": "awesome-agentic-finops#47",
+          "url": "https://github.com/gregoire-costory/awesome-agentic-finops/pull/47",
+          "note": "Agentic FinOps 目录单行合规 PR（2026-12-12 提交，含明确作者披露）"
         },
         {
           "kind": "registry",
@@ -1386,22 +1435,29 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
           "subscribers_count": 0,
-          "pushed_at": "2026-12-11T02:26:08Z",
+          "pushed_at": "2026-12-12T05:19:01Z",
           "archived": false
         },
         "error": null
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [
+          {
+            "tag": "v0.1.1",
+            "url": "https://github.com/xudukongju/actburn/releases/tag/v0.1.1",
+            "published_at": "2026-12-12T05:23:52Z",
+            "prerelease": false,
+            "assets": []
+          },
           {
             "tag": "v0.1.0",
             "url": "https://github.com/xudukongju/actburn/releases/tag/v0.1.0",
@@ -1414,29 +1470,29 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-11T17:45:21.375Z",
-        "observed_at": "2026-12-11T17:45:21.375Z",
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
         "value": [],
         "error": null
       },
       "promotions": [],
       "package_metrics": [
         {
-          "ok": false,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:15:21.327Z",
+          "ok": true,
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "value": {
             "ecosystem": "npm",
             "name": "actburn",
             "published": true,
-            "latest_version": "0.1.0",
+            "latest_version": "0.1.1",
             "downloads_7d": 0,
             "downloads_30d": 0,
             "period_7d": null,
             "period_30d": null,
             "url": "https://www.npmjs.com/package/actburn"
           },
-          "error": "npm API 限流（429/RateLimit）；保留最后成功值与原始时间",
+          "error": null,
           "key": "npm:actburn",
           "ecosystem": "npm",
           "name": "actburn"
@@ -1450,14 +1506,56 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "error": null,
           "value": {
             "state": "published",
             "url": "https://www.npmjs.com/package/actburn",
-            "note": "actburn@0.1.0 已正式发布并冷缓存 npx 实测输出 0.1.0；OIDC Trusted Publishing 已绑定（xudukongju/actburn + publish-npm.yml + Allow npm publish，Pending validation 至 2026-12-13T07:15Z）"
+            "note": "actburn@0.1.1 已发布并冷缓存 npx 实测 0.1.1；OIDC Trusted Publishing 已永久激活（run 48935981840，SLSA provenance，2026-12-13T07:15Z 截止前经实质 v0.1.1 激活）"
           }
+        },
+        {
+          "ok": true,
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
+          "value": {
+            "state": "open",
+            "title": "Add actburn",
+            "comments": 0,
+            "review_comments": 0,
+            "merged_at": null,
+            "updated_at": "2026-12-12T05:27:57Z",
+            "url": "https://github.com/ligurio/awesome-ci/pull/208",
+            "note": "4.2k⭐ CI 目录单行合规 PR（2026-12-12 提交，含明确作者披露）"
+          },
+          "error": null,
+          "key": "ligurio/awesome-ci#208",
+          "kind": "github_pr",
+          "label": "awesome-ci#208",
+          "repo": "ligurio/awesome-ci",
+          "number": 208
+        },
+        {
+          "ok": true,
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
+          "value": {
+            "state": "open",
+            "title": "Add actburn",
+            "comments": 0,
+            "review_comments": 0,
+            "merged_at": null,
+            "updated_at": "2026-12-12T05:27:59Z",
+            "url": "https://github.com/gregoire-costory/awesome-agentic-finops/pull/47",
+            "note": "Agentic FinOps 目录单行合规 PR（2026-12-12 提交，含明确作者披露）"
+          },
+          "error": null,
+          "key": "gregoire-costory/awesome-agentic-finops#47",
+          "kind": "github_pr",
+          "label": "awesome-agentic-finops#47",
+          "repo": "gregoire-costory/awesome-agentic-finops",
+          "number": 47
         },
         {
           "key": "registry:GitHub Marketplace",
@@ -1466,13 +1564,81 @@
           "label": "Marketplace Action",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-11T17:45:21.375Z",
-          "observed_at": "2026-12-11T17:45:21.375Z",
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
           "error": null,
           "value": {
             "state": "published",
             "url": "https://github.com/marketplace/actions/actburn-github-actions-cost-cache-bleed-churn-auditor",
             "note": "v0.1.0 已随 GitHub Release 上架（Continuous integration + Monitoring，using: \"node24\"，公网 HTTP 200）"
+          }
+        }
+      ]
+    },
+    {
+      "id": "edgebudget",
+      "repo": "xudukongju/edgebudget",
+      "title": "edgebudget",
+      "summary": "站在 wrangler deploy --dry-run --metafile 与 .cpuprofile 之上的 Cloudflare Workers 精确硬预算门禁：Free 3 MiB / Paid 10 MiB level-9 Gzip 字节核对、npm/nodejs_compat 归因、冷启动 Top-10、EB001–EB005 边缘陷阱扫描与 PR 增幅 diff；纯 Node.js >=20 ESM 零依赖 CLI + GitHub Action",
+      "stage": "v0.1",
+      "adoption": null,
+      "adoption_note": "2026-12-12 GitHub 公开首发（七号旗舰，23/25，commit 0eec158，8 Topics，38/38 单测全绿，独立二审 APPROVE，实跑真实 open-source-observatory/worker entry-graph 9.0 KiB 与真实 wrangler --dry-run 9.1 KiB 高度吻合，CI 48936051813 9/9 矩阵全绿）；npm 尚未发布（待用户 2FA 首次 npm publish --access public + OIDC 绑定 + GitHub Release v0.1.0 / Marketplace Action 勾选），0⭐/0 forks",
+      "packages": [],
+      "distributions": [
+        {
+          "kind": "registry",
+          "channel": "npm",
+          "label": "npm",
+          "status": "planned",
+          "url": "https://www.npmjs.com/package/edgebudget",
+          "note": "待用户 2FA 授权首次 npm publish --access public（物料已备 operations/launch-kits/2026-12-12-edgebudget.md）"
+        }
+      ],
+      "discussions": [],
+      "metrics": {
+        "ok": true,
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
+        "value": {
+          "stargazers_count": 0,
+          "forks_count": 0,
+          "subscribers_count": 0,
+          "pushed_at": "2026-12-12T05:25:19Z",
+          "archived": false
+        },
+        "error": null
+      },
+      "releases": {
+        "ok": true,
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
+        "value": [],
+        "error": null
+      },
+      "issues": {
+        "ok": true,
+        "checked_at": "2026-12-12T05:51:09.339448Z",
+        "observed_at": "2026-12-12T05:51:09.339448Z",
+        "value": [],
+        "error": null
+      },
+      "promotions": [],
+      "package_metrics": [],
+      "distribution_status": [
+        {
+          "key": "registry:npm",
+          "kind": "registry",
+          "channel": "npm",
+          "label": "npm",
+          "static": true,
+          "ok": true,
+          "checked_at": "2026-12-12T05:51:09.339448Z",
+          "observed_at": "2026-12-12T05:51:09.339448Z",
+          "error": null,
+          "value": {
+            "state": "planned",
+            "url": "https://www.npmjs.com/package/edgebudget",
+            "note": "待用户 2FA 授权首次 npm publish --access public（物料已备 operations/launch-kits/2026-12-12-edgebudget.md）"
           }
         }
       ]
@@ -1898,7 +2064,66 @@
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-11 首发当日全通道上线：npm actburn@0.1.0、GitHub Release v0.1.0 与 GitHub Marketplace Action 全部公网 HTTP 200 验真，npm OIDC Trusted Publishing 已绑定（Pending validation 窗口至 2026-12-13 07:15 UTC，拒绝水版本，若有实质 v0.1.1 则自动激活，否则下次实质发版前按需重绑）；后续按双渠道策略推进 HelloGitHub / 阮一峰周刊中文自荐与英文社区分发。"
+      "follow_up": "已被 v0.1.1 取代（见 2026-12-12 条目）：npm OIDC 已在 2026-12-13T07:15Z 截止前经实质 v0.1.1 发布永久激活（4/6）；新增 ligurio/awesome-ci#208 与 gregoire-costory/awesome-agentic-finops#47 两条合规外部 PR。"
+    },
+    {
+      "date": "2026-12-12",
+      "project": "actburn",
+      "version": "0.1.1",
+      "status": "published",
+      "problem": "GitHub Actions 静态扫描对 reusable workflow caller job（job-level uses:）误报 timeout-minutes 属真 YAML 语法 Bug，多行 flow on: 配平与 BOM/引号处理存在边界缺陷，且缺乏无过滤双触发检测、Matrix fail-fast 浪费归因、diff 基线对比与零 API 静态预检能力",
+      "new_explanation": "实质修复而非水版本：修复 reusable workflow caller job（job-level uses:）误报 timeout-minutes 的真 YAML 语法 Bug + 多行 flow on: 引号感知配平/BOM/引号 'jobs':；新增 push+pull_request 无过滤双触发检测、Matrix fail-fast: false & 10× macOS 浪费归因、actburn diff <before.json> <after.json> 与 Action baseline-path、--static-only 零 API 预检与安全 Mermaid Step Summary。",
+      "repo": "https://github.com/xudukongju/actburn",
+      "release": "https://github.com/xudukongju/actburn/releases/tag/v0.1.1",
+      "ci": "https://github.com/xudukongju/actburn/actions/runs/48935534235",
+      "evidence": "actburn/review/v0.1.1-independent-review.md",
+      "acceptance": "commit 3c451a7；独立二审首轮检出 F1（多行 flow map 截断）/ F2（Action 数值阈值非负校验），返修并补齐 28/28 单测后 focused recheck APPROVE；CI #48935534235 9/9 jobs success；Publish to npm OIDC #48935981840 success（dist.attestations.provenance.predicateType = https://slsa.dev/provenance/v1，OIDC 在 2026-12-13T07:15Z 截止前永久激活，达成 4/6 永久免指纹）；冷缓存 npx --yes actburn@0.1.1 --version 实测返回 0.1.1",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/actburn/releases/tag/v0.1.1",
+          "channel": "GitHub Release v0.1.1",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://www.npmjs.com/package/actburn",
+          "channel": "npm registry（actburn@0.1.1，OIDC Trusted Publishing 永久激活自动发布，SLSA provenance）",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://github.com/ligurio/awesome-ci/pull/208",
+          "channel": "ligurio/awesome-ci PR #208（4.2k⭐，含作者身份披露）",
+          "status": "submitted_pending_review"
+        },
+        {
+          "url": "https://github.com/gregoire-costory/awesome-agentic-finops/pull/47",
+          "channel": "gregoire-costory/awesome-agentic-finops PR #47（含作者身份披露）",
+          "status": "submitted_pending_review"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "2026-12-12 实态：npm actburn registry /latest HTTP 200（downloads API 仍 404 索引延迟）；GitHub 14d clones 0/0、0⭐/0 forks/0 人类 Issue；ligurio/awesome-ci#208 与 gregoire-costory/awesome-agentic-finops#47 均 OPEN/CLEAN 待审；后续推进 HelloGitHub / 阮一峰周刊中文自荐与英文社区首发。"
+    },
+    {
+      "date": "2026-12-12",
+      "project": "edgebudget",
+      "version": "0.1.0",
+      "status": "github_released_pending_npm",
+      "problem": "Cloudflare Workers / Edge 运行时的 Bundle 体积（Free 3 MiB / Paid 10 MiB gzip 硬上限）与冷启动成本在 CI 里缺乏精确门禁：团队依赖估算或启发式扫描，超限往往在部署失败或生产冷启动劣化后才被发现，且无法归因到具体 npm 依赖或 nodejs_compat 模块",
+      "new_explanation": "不做又一个估算器：站在真实 wrangler deploy --dry-run --outdir ... --metafile 产物与 .cpuprofile 之上，提供 level-9 Gzip 精确字节硬预算门禁、npm/nodejs_compat 归因、冷启动 Top-10 函数、EB001–EB005 五类边缘陷阱词法扫描、edgebudget diff PR 增幅表与本地依赖图 entry-graph 分析；纯 Node.js >=20 ESM 零依赖 CLI + action.yml（node24）+ 离线交互 HTML SVG Treemap。",
+      "repo": "https://github.com/xudukongju/edgebudget",
+      "release": null,
+      "ci": "https://github.com/xudukongju/edgebudget/actions/runs/48936051813",
+      "evidence": "edgebudget/review/v0.1.0-independent-review.md",
+      "acceptance": "commit 0eec158（23/25 七号旗舰，npm/GitHub 双库 0 撞车）；8 个 Topics（bundle-size, cli, cloudflare-workers, cold-start, github-actions, opennext, performance, wrangler）；38/38 单测全绿；独立二审首轮检出 F1（薄壳入口未跟本地 import 图）/ F2（词法状态机缺模板 ${} 与正则）/ F3（EB005 扫未去注释原文）及 M1–M3（metafile 路径穿越拦截、TOML 受控报错、跨平台 smoke 与扩展名路由），一次根治后 focused recheck APPROVE；实跑真实 open-source-observatory/worker（entry-graph 9.0 KiB 与本机真实 wrangler --dry-run 9.1 KiB 高度吻合零残留）；CI #48936051813 Ubuntu/macOS/Windows × Node 20/22/24 共 9/9 jobs success；docs/preview.png 2400×3140 已目视验收",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/edgebudget",
+          "channel": "GitHub Public Repo（commit 0eec158）+ 8 Topics + CI 9/9 矩阵全绿",
+          "status": "published_verified"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "GitHub 公开上线已完成；待用户一步 2FA 指纹授权执行首次 npm publish --access public + npm OIDC 绑定 + GitHub Release v0.1.0 / Marketplace Action 勾选（物料与命令块已备 operations/launch-kits/2026-12-12-edgebudget.md）；后续按双渠道策略推进 zhuima/awesome-cloudflare 单行 PR、掘金/双周刊自荐与英文社区首发，2026-12-26 仓库满 14 天后走官方模板提 hesreallyhim/awesome-claude-code。"
     }
   ],
   "followups": [
@@ -2246,13 +2471,13 @@
     {
       "id": "worktreeradar-v010-npm-openvsx-launch",
       "project": "worktreeradar",
-      "status": "watching",
-      "title": "worktreeradar v0.1.0：Open VSX 已公开上线（64 downloads）；仅剩 #17018 verified 认领审核与 VS Code Marketplace 推进",
+      "status": "done",
+      "title": "worktreeradar v0.1.0：Open VSX verified 转正，推进 VS Code Marketplace 首发",
       "owner": "Eclipse Foundation operations 团队（认领审核）/ 用户（可选 Security Key 2FA 操作）/ 运营助手（审核通过后核验与分发）",
       "due": "2026-12-18",
       "source": "https://github.com/xudukongju/worktreeradar/releases/tag/v0.1.0",
-      "note": "2026-12-10 公开首发 v0.1.0（五号旗舰，23/25 强 GO，GitHub / npm / Open VSX / VSMP 四库零撞车）：10 Topics，40 位 SHA pinned Actions + Dependabot；CI 48469147609 6/6 矩阵全绿（Ubuntu/macOS/Windows × Node 20/22）；独立对抗二审首审 REQUEST_CHANGES（C1/C2/H1/H2/M1/M2）全量根治后 focused recheck 终审 GO（本机 node@20.20.2 实测 34/34 与 4 组 git merge-tree oracle 一致）；Release 附 worktreeradar-0.1.0.vsix（50,712 B，SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df）与 SHA256SUMS.txt，独立临时目录下载实测 shasum -a 256 -c、unzip -t（10/10 OK）与 npm pack 全新目录安装 worktreeradar demo 全通。npm 已于 2026-12-10 正式发布并实测核验：https://www.npmjs.com/package/worktreeradar ，dist-tags.latest=0.1.0、bin bin/worktreeradar.mjs（npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）；冷缓存 npx --yes worktreeradar@0.1.0 --help 与 npx --yes worktreeradar@0.1.0 demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。Open VSX 门禁已全部打通并实际上传：Eclipse Foundation 账号 xudukongju 已激活并与 GitHub 关联、免费 Publisher Agreement 已签署、namespace xudukongju 已创建；原生 arm64 ovsx@1.4.0 执行 ovsx publish dist/worktreeradar-0.1.0.vsix 退出码 0（Published xudukongju.worktreeradar v0.1.0）；后台 user-settings/extensions 显示 WorktreeRadar 0.1.0 状态 Under review，namespace Not verified（Deactivated，公开页暂 404，待认领审核通过后自动公开激活）。官方命名空间认领 Issue 已提交 https://github.com/EclipseFdn/open-vsx.org/issues/17018 （标题 Claiming namespace xudukongju，标签 namespace、team:operations，state open，Option 3：建号 2023-09-25 满 3 年 + VS Code Marketplace 404 实测 + 与 GitHub ID 匹配）。npm OIDC Trusted Publishing（publish-npm.yml 五仓均已备妥）仍 0/5：保存时 WebAuthn challenge 超时（Security Key 2FA 写操作门禁且 Allow npm publish 默认未勾），非今日阻塞，5 个包本身已全部上 npm。首发物料包 operations/launch-kits/2026-12-10-worktreeradar.md，Open VSX 公开激活后冷装实测并推进 VS Code Marketplace / 生态目录与社区首发。 同日收口：我方可执行项已全部完成——源仓加固 70e14c3c（permissions: contents: read）与真实集成说明补全 7c3ebed5（npm test 34/34 绿）；hashgraph-online/awesome-ai-plugins#1757（### Tools & Integrations，OPEN/MERGEABLE，5/5 checks SUCCESS，plugin-scanner 81/100 通过）已提交。转入静默等待：待 Open VSX #17018 认领审核、#1757 审稿与可选 npm OIDC（Security Key 2FA）。 2026-12-11 进展：Open VSX 已公开上线 https://open-vsx.org/extension/xudukongju/worktreeradar （API HTTP 200，downloadable: true，downloadCount: 64，verified: false；冷下载 .vsix SHA-256 与 GitHub Release 逐字节一致）；hashgraph-online/awesome-ai-plugins#1757 已合入 HOL Registry。剩余仅跟踪 EclipseFdn/open-vsx.org#17018 命名空间 verified 审核，通过后推进 VS Code Marketplace 与社区首发。",
-      "updated_at": "2026-12-11T23:45:00+08:00"
+      "note": "2026-12-10 公开首发 v0.1.0（五号旗舰，23/25 强 GO，GitHub / npm / Open VSX / VSMP 四库零撞车）：10 Topics，40 位 SHA pinned Actions + Dependabot；CI 48469147609 6/6 矩阵全绿（Ubuntu/macOS/Windows × Node 20/22）；独立对抗二审首审 REQUEST_CHANGES（C1/C2/H1/H2/M1/M2）全量根治后 focused recheck 终审 GO（本机 node@20.20.2 实测 34/34 与 4 组 git merge-tree oracle 一致）；Release 附 worktreeradar-0.1.0.vsix（50,712 B，SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df）与 SHA256SUMS.txt，独立临时目录下载实测 shasum -a 256 -c、unzip -t（10/10 OK）与 npm pack 全新目录安装 worktreeradar demo 全通。npm 已于 2026-12-10 正式发布并实测核验：https://www.npmjs.com/package/worktreeradar ，dist-tags.latest=0.1.0、bin bin/worktreeradar.mjs（npm 11 分阶段发布先生成 0.0.0-stage stub，随后 0.1.0 成为 latest）；冷缓存 npx --yes worktreeradar@0.1.0 --help 与 npx --yes worktreeradar@0.1.0 demo 均 exit 0（demo 隔离 3-worktree 检出 1 line overlap · 1 same-file · 1 merge conflict pair · 2 .env drift）。Open VSX 门禁已全部打通并实际上传：Eclipse Foundation 账号 xudukongju 已激活并与 GitHub 关联、免费 Publisher Agreement 已签署、namespace xudukongju 已创建；原生 arm64 ovsx@1.4.0 执行 ovsx publish dist/worktreeradar-0.1.0.vsix 退出码 0（Published xudukongju.worktreeradar v0.1.0）；后台 user-settings/extensions 显示 WorktreeRadar 0.1.0 状态 Under review，namespace Not verified（Deactivated，公开页暂 404，待认领审核通过后自动公开激活）。官方命名空间认领 Issue 已提交 https://github.com/EclipseFdn/open-vsx.org/issues/17018 （标题 Claiming namespace xudukongju，标签 namespace、team:operations，state open，Option 3：建号 2023-09-25 满 3 年 + VS Code Marketplace 404 实测 + 与 GitHub ID 匹配）。npm OIDC Trusted Publishing（publish-npm.yml 五仓均已备妥）仍 0/5：保存时 WebAuthn challenge 超时（Security Key 2FA 写操作门禁且 Allow npm publish 默认未勾），非今日阻塞，5 个包本身已全部上 npm。首发物料包 operations/launch-kits/2026-12-10-worktreeradar.md，Open VSX 公开激活后冷装实测并推进 VS Code Marketplace / 生态目录与社区首发。 同日收口：我方可执行项已全部完成——源仓加固 70e14c3c（permissions: contents: read）与真实集成说明补全 7c3ebed5（npm test 34/34 绿）；hashgraph-online/awesome-ai-plugins#1757（### Tools & Integrations，OPEN/MERGEABLE，5/5 checks SUCCESS，plugin-scanner 81/100 通过）已提交。转入静默等待：待 Open VSX #17018 认领审核、#1757 审稿与可选 npm OIDC（Security Key 2FA）。 2026-12-11 进展：Open VSX 已公开上线 https://open-vsx.org/extension/xudukongju/worktreeradar （API HTTP 200，downloadable: true，downloadCount: 64，verified: false；冷下载 .vsix SHA-256 与 GitHub Release 逐字节一致）；hashgraph-online/awesome-ai-plugins#1757 已合入 HOL Registry。剩余仅跟踪 EclipseFdn/open-vsx.org#17018 命名空间 verified 审核，通过后推进 VS Code Marketplace 与社区首发。 2026-12-12 进展：EclipseFdn/open-vsx.org#17018 命名空间认领于 2026-12-11T23:14:18Z CLOSED (completed)，xudukongju/worktreeradar 已转 verified: true（API HTTP 200，downloadCount 90，较 12-11 的 64 增 +26）；CI run 48509721223（macos-latest 排队超时取消）重跑后已 6/6 success；npm 7d/30d downloads 首次出数 299；VS Code Marketplace 首发推进条件已全部达成。",
+      "updated_at": "2026-12-12T23:55:00+08:00"
     },
     {
       "id": "actburn-first-publish",
@@ -2264,6 +2489,17 @@
       "source": "https://github.com/xudukongju/actburn/releases/tag/v0.1.0",
       "note": "2026-12-11 已全部完成并公网验真：npm actburn@0.1.0 发布（冷缓存 npx --yes actburn@0.1.0 --version 返回 0.1.0）、npm OIDC Trusted Publishing 绑定（xudukongju/actburn + publish-npm.yml + Allow npm publish，Pending validation 至 2026-12-13T07:15Z）、GitHub Release v0.1.0（触发 publish-npm.yml #48734921791 幂等跳过全绿）与 GitHub Marketplace Action（https://github.com/marketplace/actions/actburn-github-actions-cost-cache-bleed-churn-auditor ，Continuous integration + Monitoring，HTTP 200）。后续按双渠道策略推进中文自荐与英文社区分发。",
       "updated_at": "2026-12-11T15:25:00+08:00"
+    },
+    {
+      "id": "edgebudget-first-publish",
+      "project": "edgebudget",
+      "status": "watching",
+      "title": "edgebudget v0.1.0：首次 npm publish（待用户 2FA）+ OIDC 绑定 + GitHub Release & Marketplace 上架",
+      "owner": "用户（2FA 授权）/ 运营助手（发布后核验与分发）",
+      "due": "2026-12-14",
+      "source": "https://github.com/xudukongju/edgebudget",
+      "note": "2026-12-12 GitHub 公开首发（七号旗舰，23/25，commit 0eec158，8 Topics，38/38 单测全绿，独立二审 APPROVE，CI 48936051813 9/9 矩阵全绿，实跑真实 open-source-observatory/worker entry-graph 9.0 KiB 与真实 wrangler --dry-run 9.1 KiB 高度吻合）；npm publish --access public、OIDC Trusted Publishing 绑定、GitHub Release v0.1.0 与 Marketplace Action 勾选均需用户交互式 2FA 授权，完整物料与命令块在 operations/launch-kits/2026-12-12-edgebudget.md。",
+      "updated_at": "2026-12-12T23:55:00+08:00"
     },
     {
       "id": "hellogithub-4879-tracking",
@@ -37728,6 +37964,1392 @@
     {
       "at": "2026-12-11T17:45:21.375Z",
       "project": "actburn",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T18:00:21.242Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T18:00:21.242Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T18:00:21.242Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-11T18:00:21.242Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-11T18:00:21.242Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-11T18:00:21.242Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-11T18:00:21.242Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-11T18:00:21.242Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-11T18:30:21.750Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T18:30:21.750Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T18:30:21.750Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-11T18:30:21.750Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-11T18:30:21.750Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-11T18:30:21.750Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-11T18:30:21.750Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-11T18:30:21.750Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-11T19:00:21.342Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T19:00:21.342Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T19:00:21.342Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T19:00:21.342Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T19:00:21.342Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T19:00:21.342Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T19:00:21.342Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T19:00:21.342Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T19:15:21.344Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T19:15:21.344Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T19:15:21.344Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-11T19:15:21.344Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-11T19:15:21.344Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-11T19:15:21.344Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-11T19:15:21.344Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-11T19:15:21.344Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-11T20:00:21.339Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T20:00:21.339Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T20:00:21.339Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-11T20:00:21.339Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-11T20:00:21.339Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-11T20:00:21.339Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-11T20:00:21.339Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-11T20:00:21.339Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-11T20:45:21.217Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T20:45:21.217Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T20:45:21.217Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T20:45:21.217Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T20:45:21.217Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T20:45:21.217Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T20:45:21.217Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T20:45:21.217Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T21:00:21.333Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T21:00:21.333Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T21:00:21.333Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-11T21:00:21.333Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-11T21:00:21.333Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-11T21:00:21.333Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-11T21:00:21.333Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-11T21:00:21.333Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-11T21:45:21.322Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T21:45:21.322Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T21:45:21.322Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-11T21:45:21.322Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-11T21:45:21.322Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-11T21:45:21.322Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-11T21:45:21.322Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-11T21:45:21.322Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-11T22:30:21.325Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T22:30:21.325Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T22:30:21.325Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-11T22:30:21.325Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-11T22:30:21.325Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-11T22:30:21.325Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-11T22:30:21.325Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-11T22:30:21.325Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-11T23:15:21.375Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T23:15:21.375Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-11T23:15:21.375Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-11T23:15:21.375Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-11T23:15:21.375Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-11T23:15:21.375Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-11T23:15:21.375Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-11T23:15:21.375Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-12T00:00:21.373Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T00:00:21.373Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T00:00:21.373Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-12T00:00:21.373Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-12T00:00:21.373Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-12T00:00:21.373Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-12T00:00:21.373Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-12T00:00:21.373Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-12T00:45:21.215Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T00:45:21.215Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T00:45:21.215Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T00:45:21.215Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T00:45:21.215Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T00:45:21.215Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T00:45:21.215Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T00:45:21.215Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T01:00:21.199Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T01:00:21.199Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T01:00:21.199Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-12T01:00:21.199Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-12T01:00:21.199Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-12T01:00:21.199Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-12T01:00:21.199Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-12T01:00:21.199Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-12T01:30:21.275Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T01:30:21.275Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T01:30:21.275Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-12T01:30:21.275Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-12T01:30:21.275Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-12T01:30:21.275Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-12T01:30:21.275Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-12T01:30:21.275Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-12T01:45:21.228Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T01:45:21.228Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T01:45:21.228Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T01:45:21.228Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T01:45:21.228Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T01:45:21.228Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T01:45:21.228Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T01:45:21.228Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T02:00:21.260Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T02:00:21.260Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T02:00:21.260Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-12T02:00:21.260Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-12T02:00:21.260Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-12T02:00:21.260Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-12T02:00:21.260Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-12T02:00:21.260Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-12T02:30:21.274Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T02:30:21.274Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T02:30:21.274Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-12T02:30:21.274Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-12T02:30:21.274Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-12T02:30:21.274Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-12T02:30:21.274Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-12T02:30:21.274Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-12T03:00:21.311Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T03:00:21.311Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T03:00:21.311Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-12T03:00:21.311Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-12T03:00:21.311Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-12T03:00:21.311Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-12T03:00:21.311Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-12T03:00:21.311Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-12T03:45:21.214Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T03:45:21.214Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T03:45:21.214Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-12T03:45:21.214Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-12T03:45:21.214Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-12T03:45:21.214Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-12T03:45:21.214Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-12T03:45:21.214Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-12T04:15:21.204Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T04:15:21.204Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T04:15:21.204Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T04:15:21.204Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T04:15:21.204Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T04:15:21.204Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T04:15:21.204Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T04:15:21.204Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T04:30:21.229Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T04:30:21.229Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T04:30:21.229Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-12T04:30:21.229Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-12T04:30:21.229Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-12T04:30:21.229Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-12T04:30:21.229Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-12T04:30:21.229Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-12T05:00:21.317Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T05:00:21.317Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T05:00:21.317Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-12T05:00:21.317Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-12T05:00:21.317Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-12T05:00:21.317Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-12T05:00:21.317Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-12T05:00:21.317Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-12T05:30:21.223Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T05:30:21.223Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T05:30:21.223Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-12T05:30:21.223Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-12T05:30:21.223Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-12T05:30:21.223Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-12T05:30:21.223Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-12T05:30:21.223Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-12T05:51:09.339448Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T05:51:09.339448Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-12T05:51:09.339448Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 532,
+      "npm_30d": 532
+    },
+    {
+      "at": "2026-12-12T05:51:09.339448Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 638,
+      "npm_30d": 638
+    },
+    {
+      "at": "2026-12-12T05:51:09.339448Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 345,
+      "npm_30d": 345
+    },
+    {
+      "at": "2026-12-12T05:51:09.339448Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 340,
+      "npm_30d": 340
+    },
+    {
+      "at": "2026-12-12T05:51:09.339448Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 299,
+      "npm_30d": 299
+    },
+    {
+      "at": "2026-12-12T05:51:09.339448Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 0,
+      "npm_30d": 0
+    },
+    {
+      "at": "2026-12-12T05:51:09.339448Z",
+      "project": "edgebudget",
       "stars": 0,
       "forks": 0
     }
