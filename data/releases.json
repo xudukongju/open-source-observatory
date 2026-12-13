@@ -505,6 +505,38 @@
       ],
       "external_adoption": null,
       "follow_up": "2026-12-12 下午实态：v0.1.1 全线上线——npm OIDC 永久激活（达成 5/7 旗舰免指纹）；Marketplace 校验已全绿（Everything looks good!），唯一待补为 GitHub 2FA sudo mode 下勾选 Publish this Action to the GitHub Marketplace（https://github.com/xudukongju/edgebudget/releases/edit/v0.1.1 ）；davidsonfellipe/awesome-wpo#368 待审；后续按双渠道策略推进掘金首发、zhuima/awesome-cloudflare 错峰 PR（12-22）与双周刊自荐，2026-12-26 仓库满 14 天后走官方模板提 hesreallyhim/awesome-claude-code。"
+    },
+    {
+      "date": "2026-12-13",
+      "project": "ctx-surgeon",
+      "version": "0.3.0",
+      "status": "published",
+      "problem": "Claude Code / Codex CLI / Kiki 长会话中，流式 chunk 重复计费与 1M 窗口动态扩展让 token 账单失真，子代理（Task/子会话）的成本与缓存命中率完全隐形，5m/1h 双档 TTL 静默降级无声漏钱，且跨会话维度没有任何舰队级审计入口",
+      "new_explanation": "子代理不是黑盒而是日志内可归组的确定性成本中心：M1 跨三适配器流式 chunk 去重 + 动态 1M 窗口 + Kiki 两层嵌套 session_<uuid>/agents/<agentDir>/wire.jsonl 身份与子代理识别；M2 Subagent Cost & Cache Tree + Hidden Subagent Tax % + SUBAGENT_MODEL_DRIFT/SUBAGENT_FANOUT_SPIKE/SUBAGENT_COLD_CACHE 三类告警；M3 Dual-TTL 5m/1h TTL_SILENT_DOWNGRADE_1H_TO_5M 预警 + 2026 公开参考价目（未知模型严格返回 null）；M4 脱敏 GitHub-Issue-ready Markdown（--format md）+ HTML 0.3.0 卡片；M5 跨会话 summary 舰队审计；M6 Web X-Ray 0.3.0（Subagents 页签、Dual-TTL 条、Copy Issue Markdown）。",
+      "repo": "https://github.com/xudukongju/ctx-surgeon",
+      "release": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.3.0",
+      "ci": "https://github.com/xudukongju/ctx-surgeon/actions/runs/49058577655",
+      "evidence": "operations/research/2026-12-13-sprint-decision-scout.md",
+      "acceptance": "commit 6b93c88（24 files changed, +4030/-477，零运行时依赖）；npm test 37/37 PASS；独立审查（rev_ctx_surgeon_v030）初审检出 P1（Kiki 两层目录身份碰撞）+ 2 项 P2 边界，返修根治后聚焦复核 APPROVE；本机真实 Kiki 30 天只读 summary 实测 18 会话 10/10 唯一 sessionId、归组 174 个真实子代理（Hidden Subagent Tax 46.8%）；CI #49058577655 绿；GitHub Release v0.3.0 已发布",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.3.0",
+          "channel": "GitHub Release v0.3.0",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://www.npmjs.com/package/ctx-surgeon",
+          "channel": "npm registry（ctx-surgeon 线上仍为 0.2.0：Publish to npm OIDC run #49058851506 因 48h 首推有效期过期返回 E404，待指纹重绑后重跑 workflow_dispatch 上架 0.3.0）",
+          "status": "pending_manual_gate"
+        },
+        {
+          "url": "https://github.com/521xueweihan/HelloGitHub/issues/4879",
+          "channel": "HelloGitHub 月刊自荐 Issue #4879（ctx-surgeon，2026-12-11 提交）",
+          "status": "submitted_pending_review"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "2026-12-13 实态：npm 0.2.0 7d downloads 261（543/mo），14d clones 146（unique 69）、0⭐/0 forks/0 issues。诚实阻塞：npm 0.3.0 待用户在 npmjs.com/package/ctx-surgeon/access 指纹重绑 OIDC 后重跑 workflow_dispatch；卡点 2026-12-18 17:17 CST hesreallyhim/awesome-claude-code（59,930★）14 天准入门槛，计划 2026-12-19 上午走官方 recommend-resource.yml 模板提交。"
     }
   ]
 }
