@@ -466,9 +466,9 @@
           "status": "submitted_pending_review"
         },
         {
-          "url": "https://juejin.cn/spost/7717946042181500964",
-          "channel": "稀土掘金实战首发文《GitHub Actions 成本排查：5个隐形坑与 actburn》（2,903 字 + 5 组 YAML 修复对照 + 2880×1800 实机瀑布图核验无裂图，2026-12-12 提交审核中）",
-          "status": "submitted_pending_review"
+          "url": "https://juejin.cn/post/7717946042181500964",
+          "channel": "稀土掘金实战首发文《GitHub Actions 成本排查：5个隐形坑与 actburn》（2,903 字 + 5 组 YAML 修复对照 + 2880×1800 实机瀑布图核验无裂图，2026-12-13 已过审公开转 /post/）",
+          "status": "published_verified"
         }
       ],
       "external_adoption": null,
@@ -498,13 +498,18 @@
           "status": "published_verified"
         },
         {
+          "url": "https://github.com/marketplace/actions/edgebudget-cloudflare-workers-budget-gate",
+          "channel": "GitHub Marketplace Action（Primary: Continuous integration，Secondary: Deployment，2026-12-13 勾选发布，公网 HTTP/2 200 上线）",
+          "status": "published_verified"
+        },
+        {
           "url": "https://github.com/davidsonfellipe/awesome-wpo/pull/368",
           "channel": "davidsonfellipe/awesome-wpo PR #368（9.2k⭐，## Bundle Analyzer，README.md:195，含作者身份披露）",
           "status": "submitted_pending_review"
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-12 下午实态：v0.1.1 全线上线——npm OIDC 永久激活（达成 5/7 旗舰免指纹）；Marketplace 校验已全绿（Everything looks good!），唯一待补为 GitHub 2FA sudo mode 下勾选 Publish this Action to the GitHub Marketplace（https://github.com/xudukongju/edgebudget/releases/edit/v0.1.1 ）；davidsonfellipe/awesome-wpo#368 待审；后续按双渠道策略推进掘金首发、zhuima/awesome-cloudflare 错峰 PR（12-22）与双周刊自荐，2026-12-26 仓库满 14 天后走官方模板提 hesreallyhim/awesome-claude-code。"
+      "follow_up": "2026-12-13 晚间收尾：GitHub Marketplace 已正式公开上线——用户 2FA sudo mode 勾选发布（Primary: Continuous integration，Secondary: Deployment），https://github.com/marketplace/actions/edgebudget-cloudflare-workers-budget-gate 实测 HTTP/2 200，Release v0.1.1 页已展示 Marketplace 链接，v0.1.1 全渠道（npm + Release + Marketplace Action + OIDC 永久激活）闭环；davidsonfellipe/awesome-wpo#368 待审；后续按双渠道策略推进掘金首发、zhuima/awesome-cloudflare 错峰 PR（12-22）与双周刊自荐，2026-12-26 仓库满 14 天后走官方模板提 hesreallyhim/awesome-claude-code。"
     },
     {
       "date": "2026-12-13",
@@ -517,7 +522,7 @@
       "release": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.3.0",
       "ci": "https://github.com/xudukongju/ctx-surgeon/actions/runs/49058577655",
       "evidence": "operations/research/2026-12-13-sprint-decision-scout.md",
-      "acceptance": "commit 6b93c88（24 files changed, +4030/-477，零运行时依赖）；npm test 37/37 PASS；独立审查（rev_ctx_surgeon_v030）初审检出 P1（Kiki 两层目录身份碰撞）+ 2 项 P2 边界，返修根治后聚焦复核 APPROVE；本机真实 Kiki 30 天只读 summary 实测 18 会话 10/10 唯一 sessionId、归组 174 个真实子代理（Hidden Subagent Tax 46.8%）；CI #49058577655 绿；GitHub Release v0.3.0 已发布",
+      "acceptance": "commit 6b93c88（24 files changed, +4030/-477，零运行时依赖）；npm test 37/37 PASS；独立审查（rev_ctx_surgeon_v030）初审检出 P1（Kiki 两层目录身份碰撞）+ 2 项 P2 边界，返修根治后聚焦复核 APPROVE；本机真实 Kiki 30 天只读 summary 实测 18 会话 10/10 唯一 sessionId、归组 174 个真实子代理（Hidden Subagent Tax 46.8%）；CI #49058577655 绿；GitHub Release v0.3.0 已发布；晚间收尾：npm OIDC 指纹重绑并启用 Allow npm publish（Status: Valid）后 Publish to npm (OIDC Trusted Publishing) run #49071735847 success，registry.npmjs.org/ctx-surgeon/latest 实测 0.3.0，dist.attestations.provenance.predicateType = https://slsa.dev/provenance/v1（Sigstore logIndex 4373039584），冷缓存 npx --yes ctx-surgeon@0.3.0 --version 实测输出 0.3.0，旗舰 npm OIDC 永久免指纹达成 6/7",
       "promotion": [
         {
           "url": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.3.0",
@@ -526,8 +531,8 @@
         },
         {
           "url": "https://www.npmjs.com/package/ctx-surgeon",
-          "channel": "npm registry（ctx-surgeon 线上仍为 0.2.0：Publish to npm OIDC run #49058851506 因 48h 首推有效期过期返回 E404，待指纹重绑后重跑 workflow_dispatch 上架 0.3.0）",
-          "status": "pending_manual_gate"
+          "channel": "npm registry（ctx-surgeon@0.3.0 已正式上线：OIDC 重绑 + Allow npm publish 后 publish run #49071735847 success，SLSA provenance v1，Sigstore logIndex 4373039584，冷缓存 npx 实测 0.3.0；npx ctx-surgeon）",
+          "status": "published_verified"
         },
         {
           "url": "https://github.com/521xueweihan/HelloGitHub/issues/4879",
@@ -536,7 +541,7 @@
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-13 实态：npm 0.2.0 7d downloads 261（543/mo），14d clones 146（unique 69）、0⭐/0 forks/0 issues。诚实阻塞：npm 0.3.0 待用户在 npmjs.com/package/ctx-surgeon/access 指纹重绑 OIDC 后重跑 workflow_dispatch；卡点 2026-12-18 17:17 CST hesreallyhim/awesome-claude-code（59,930★）14 天准入门槛，计划 2026-12-19 上午走官方 recommend-resource.yml 模板提交。"
+      "follow_up": "2026-12-13 实态：npm 7d downloads 261（543/mo，0.2.0 时代数据），14d clones 146（unique 69）、0⭐/0 forks/0 issues。晚间收尾闭环：npm ctx-surgeon@0.3.0 已正式上线（OIDC run #49071735847 success，SLSA provenance v1，Sigstore logIndex 4373039584，冷缓存 npx 实测 0.3.0，永久免指纹 6/7，仅剩 worktreeradar 待发 v0.2.0 时现绑现发）；卡点 2026-12-18 17:17 CST hesreallyhim/awesome-claude-code（59,930★）14 天准入门槛，计划 2026-12-19 上午走官方 recommend-resource.yml 模板提交。"
     }
   ]
 }

@@ -34,9 +34,9 @@
       "repo": "xudukongju/ctx-surgeon",
       "title": "ctx-surgeon",
       "summary": "100% 本地 AI Coding Agent（Claude Code / Codex CLI / Kiki）会话上下文 X-Ray 诊断、Prompt-Cache 断崖取证、Turn-0 静态税预检、外科级裁剪安全 Fork、匿名化 HTML 报告与去敏交接包导出。",
-      "stage": "v0.2",
+      "stage": "v0.3",
       "adoption": null,
-      "adoption_note": "2026-12-13 实态：v0.3.0 GitHub Release 已发布（commit 6b93c88，CI #49058577655 绿，npm test 37/37 PASS；npm 线上仍为 0.2.0——发布流水线返回 E404，正待恢复后自动上架）；npm 7d downloads 261（543/mo），0⭐/0 forks/0 open issues，14d clones 146（unique 69）；HelloGitHub 月刊自荐 #4879 与 rohitg00#1032 等 3 条目录 PR/Issue 仍 open 无新维护者回复；仓库 12-18 满 14 天后走官方模板提交 hesreallyhim/awesome-claude-code",
+      "adoption_note": "2026-12-13 实态：v0.3.0 GitHub Release 与 npm 双上线（commit 6b93c88，CI #49058577655 绿，npm test 37/37 PASS；npm ctx-surgeon@0.3.0 已正式上架，registry 实测 latest=0.3.0，SLSA provenance v1，冷缓存 npx 实测 0.3.0）；npm 7d downloads 261（543/mo），0⭐/0 forks/0 open issues，14d clones 146（unique 69）；HelloGitHub 月刊自荐 #4879 与 rohitg00#1032 等 3 条目录 PR/Issue 仍 open 无新维护者回复；仓库 12-18 满 14 天后走官方模板提交 hesreallyhim/awesome-claude-code",
       "packages": [
         {
           "ecosystem": "npm",
@@ -86,7 +86,8 @@
           "channel": "npm",
           "label": "npm",
           "status": "published",
-          "url": "https://www.npmjs.com/package/ctx-surgeon"
+          "url": "https://www.npmjs.com/package/ctx-surgeon",
+          "note": "ctx-surgeon@0.3.0 已正式上架（2026-12-13 publish run 成功，SLSA provenance v1，冷缓存 npx 实测 0.3.0）"
         },
         {
           "kind": "community",
@@ -444,7 +445,7 @@
           "label": "Marketplace Action",
           "status": "published",
           "url": "https://github.com/marketplace/actions/actburn-github-actions-cost-cache-bleed-churn-auditor",
-          "note": "v0.1.0 已随 GitHub Release 上架（Continuous integration + Monitoring，using: \"node24\"，公网 HTTP 200）"
+          "note": "v0.1.1 已随 GitHub Release 上架（Continuous integration + Monitoring，using: \"node24\"，公网 HTTP 200）"
         },
         {
           "kind": "community",
@@ -464,7 +465,7 @@
       "summary": "站在 wrangler deploy --dry-run --metafile 与 .cpuprofile 之上的 Cloudflare Workers 精确硬预算门禁：Free 3 MiB / Paid 10 MiB level-9 Gzip 字节核对、npm/nodejs_compat 归因、冷启动 Top-10、EB001–EB005 边缘陷阱扫描与 PR 增幅 diff；纯 Node.js >=20 ESM 零依赖 CLI + GitHub Action",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-13 实态：npm edgebudget@0.1.1 在线（发布约 27h，downloads API 暂 404 索引延迟），0⭐/0 forks，14d clones 0/0；npm OIDC 永久激活；GitHub Marketplace 校验全绿仅待人工勾选；新增 pajaydev/awesome-web-performance-budget#24（132★）与 toolleeo/awesome-cli-apps-in-a-csv#824（2,699★）两条合规 PR（OPEN，含作者披露），davidsonfellipe/awesome-wpo#368 仍 open 待审",
+      "adoption_note": "2026-12-13 实态：npm edgebudget@0.1.1 在线（发布约 27h，downloads API 暂 404 索引延迟），0⭐/0 forks，14d clones 0/0；npm OIDC 永久激活；GitHub Marketplace 已正式公开上线（2026-12-13 勾选发布，公网 HTTP/2 200）；新增 pajaydev/awesome-web-performance-budget#24（132★）与 toolleeo/awesome-cli-apps-in-a-csv#824（2,699★）两条合规 PR（OPEN，含作者披露），davidsonfellipe/awesome-wpo#368 仍 open 待审",
       "packages": [
         {
           "ecosystem": "npm",
@@ -492,9 +493,9 @@
           "kind": "registry",
           "channel": "GitHub Marketplace",
           "label": "Marketplace Action",
-          "status": "planned",
-          "url": "https://github.com/xudukongju/edgebudget/releases/edit/v0.1.1",
-          "note": "Marketplace 校验已全绿（Everything looks good!）；待 GitHub 2FA sudo mode 勾选 Publish this Action to the GitHub Marketplace"
+          "status": "published",
+          "url": "https://github.com/marketplace/actions/edgebudget-cloudflare-workers-budget-gate",
+          "note": "v0.1.1 已随 GitHub Release 上架（Primary: Continuous integration，Secondary: Deployment，2026-12-13 勾选发布，公网 HTTP/2 200）"
         },
         {
           "kind": "github_pr",
@@ -822,7 +823,7 @@
       "owner": "运营助手（分发与迭代）",
       "due": "2026-12-19",
       "source": "https://github.com/xudukongju/ctx-surgeon/releases/tag/v0.2.0",
-      "note": "v0.3.0 GitHub Release 已于 2026-12-13 发布（commit 6b93c88，CI 49058577655 绿）；npm 线上仍为 0.2.0（发布流水线返回 E404，正待恢复后自动上架）；2026-12-19 上午走官方模板提交 hesreallyhim/awesome-claude-code（12-18 17:17 满 14 天准入）",
+      "note": "v0.3.0 GitHub Release 已于 2026-12-13 发布（commit 6b93c88，CI 49058577655 绿）；npm ctx-surgeon@0.3.0 同日晚间正式上架（OIDC publish run 成功，SLSA provenance v1，冷缓存 npx 实测 0.3.0）；2026-12-19 上午走官方模板提交 hesreallyhim/awesome-claude-code（12-18 17:17 满 14 天准入）",
       "updated_at": "2026-12-11T23:45:00+08:00"
     },
     {
@@ -883,12 +884,12 @@
     {
       "id": "edgebudget-first-publish",
       "project": "edgebudget",
-      "status": "watching",
-      "title": "edgebudget v0.1.1：npm/OIDC/Release 已闭环，仅剩 Marketplace 勾选（待用户 2FA sudo）",
-      "owner": "用户（2FA sudo 授权）/ 运营助手（勾选后核验收录）",
+      "status": "done",
+      "title": "edgebudget v0.1.1：npm/OIDC/Release/Marketplace 全渠道闭环",
+      "owner": "用户（2FA sudo 授权）/ 运营助手（核验收录）",
       "due": "2026-12-14",
       "source": "https://github.com/xudukongju/edgebudget",
-      "note": "edgebudget v0.1.1 已发布（npm OIDC 永久激活，SLSA provenance）；GitHub Marketplace 校验全绿，仅剩人工勾选未完成，保持 watching",
+      "note": "edgebudget v0.1.1 全渠道闭环（npm OIDC 永久激活，SLSA provenance v1）；2026-12-13 用户 2FA sudo 勾选发布 GitHub Marketplace（Primary: Continuous integration，Secondary: Deployment），公开页 https://github.com/marketplace/actions/edgebudget-cloudflare-workers-budget-gate 实测 HTTP/2 200，Release v0.1.1 页已展示 Marketplace 链接",
       "updated_at": "2026-12-12T23:59:00+08:00"
     },
     {
