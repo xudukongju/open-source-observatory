@@ -241,7 +241,8 @@
         {
           "url": "https://addons.mozilla.org/en-US/firefox/addon/difftruth/",
           "channel": "Firefox Add-ons (AMO, difftruth@xudukongju.dev, v0.1.0 + source archive + light/dark screenshots)",
-          "status": "submitted_pending_review"
+          "status": "published_verified",
+          "note": "2026-12-12 06:15 UTC 经 AMO 批准转 public（Addon #3159272），AMO API 核验 status: public，当前 0 ADU 真实用户"
         },
         {
           "url": null,
@@ -250,7 +251,7 @@
         }
       ],
       "external_adoption": null,
-      "follow_up": "已被 v0.1.1 取代（见 2026-12-11 条目）。2026-12-11 实态：npm 7d/30d downloads 310；0⭐/0 forks/0 open issues；v0.1.1 已把 MV3 description 收紧至 123 字符解除 Chrome/Edge 132 字符硬阻塞并携双商店 zip 随 Release 上传；Firefox AMO 与 Microsoft Edge Add-ons 双商店仍在审（Edge 真实 API djgnbjgjphfaidnahhekdkciipgckhek 404、AMO 401 且 is_disabled_by_developer/mozilla 均 false），Gmail（since 2026-12-09）无新审核邮件；任一商店过审后立刻提 awesome-browser-extensions-for-github（3.3k⭐）与 Show HN。OIDC 按需重绑（拒绝水版本，待下次实质迭代）。"
+      "follow_up": "2026-12-14 实态：已被 v0.1.1 取代（见 2026-12-11 条目）；Firefox AMO v0.1.0 已批准转 public（Addon #3159272，2026-12-12 06:15 UTC，当前 0 ADU）；Edge Add-ons 仍审核中；npm 7d downloads 551。"
     },
     {
       "date": "2026-12-10",
@@ -289,10 +290,15 @@
           "url": "https://github.com/dictcp/awesome-git/pull/280",
           "channel": "dictcp/awesome-git PR #280（3.0k⭐，## Tools 分区，README.md:186，含作者身份披露，2026-12-12 提交）",
           "status": "submitted_pending_review"
+        },
+        {
+          "url": "https://juejin.cn/post/7718684472342544425",
+          "channel": "稀土掘金实战文第 5 篇（worktreeradar，2026-12-14 过审公开，curl 复核 HTTP 200；掘金实战文累计 5/7）",
+          "status": "published_verified"
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-11 实态：npm registry /latest HTTP 200 在线（downloads API 索引延迟仍 404）；GitHub 0⭐。🎉 Open VSX xudukongju/worktreeradar v0.1.0 已公开上线 https://open-vsx.org/extension/xudukongju/worktreeradar ：API HTTP 200，downloadable: true，downloadCount: 64，verified: false；冷下载 .vsix 实测 SHA-256 2c1a3637f54af491f2782d86924bbec64e3e7eddc3a2e3a5fe18b7150e17f0df 与 GitHub Release 逐字节一致；命名空间认领 Issue EclipseFdn/open-vsx.org#17018 仍 OPEN 审核中（verified 待审核通过）。hashgraph-online/awesome-ai-plugins#1757 已 MERGED 入 HOL Registry（mergedAt 2026-12-10T11:01:51Z）。OIDC Trusted Publishing 按需重绑（拒绝水版本，待下次实质迭代发版时自动激活）；后续按 operations/launch-kits/2026-12-10-worktreeradar.md 推进 VS Code Marketplace 与社区首发。"
+      "follow_up": "2026-12-14 实态：npm 7d downloads 332；0⭐/0 forks；14d clones 89（unique 32）；Open VSX verified: true，downloadCount 102（+3）；hashgraph#1757 已合入；dictcp/awesome-git#280 仍 open 待审；稀土掘金实战文上线（累计 5/7）；v0.2.0 实质迭代已开发完成推 main（commit 3e1035b5fd8f5d0bc3d308dbda15726bb8662e07，CI run #49195384865 6/6 全绿，本地 49/49，vsix 72,067B sha256 df7b8897…b66e）但尚未创建 GitHub Release（严守 OIDC 现绑现发规矩），线上 npm 与 Open VSX 仍为 v0.1.0；待用户一键绑定最后 1 个 npm OIDC 后即刻发版达成 7/7 永久免指纹。"
     },
     {
       "date": "2026-12-11",
@@ -326,10 +332,15 @@
           "url": "https://github.com/yzfly/Awesome-MCP-ZH/pull/1510",
           "channel": "yzfly/Awesome-MCP-ZH PR #1510（7.9k⭐，云平台与服务集成，README.md:807，含作者身份披露，2026-12-12 提交）",
           "status": "submitted_pending_review"
+        },
+        {
+          "url": "https://github.com/TensorBlock/awesome-mcp-servers/pull/9574",
+          "channel": "TensorBlock/awesome-mcp-servers PR #9574（1,338⭐，含作者身份披露，CI pass，2026-12-14 提交）",
+          "status": "submitted_pending_review"
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-11 实态：npm 7d/30d downloads 589（12-10 为 364）；GitHub 14d clones 86（unique 54）、0⭐；Glama 已评 A 级（tool definitions rated A，11 tools，maintenance rated B）；hashgraph-online/awesome-ai-plugins#1754 已 MERGED 入 HOL Registry（mergedAt 2026-12-10T12:04:54Z，https://hol.org/registry/plugins ）；punkpeye/awesome-mcp-servers#22173（mergeStateStatus=CLEAN）与 ai-for-developers/awesome-ai-coding-tools#1647 仍 open 待审。Show HN / r/CloudFlare / r/mcp 首发物料待英文养号达标后发布。"
+      "follow_up": "2026-12-14 实态：mcpservers.org 已批准上线（2026-12-14 00:13 UTC，公开页 https://mcpservers.org/servers/xudukongju/wrangler-local-mcp 实读渲染完整）；npm 7d downloads 922；0⭐/0 forks；14d clones 208（unique 109）；Glama A 级，官方 MCP Registry v0.1.2/v0.1.1 active；新增 TensorBlock/awesome-mcp-servers#9574（1,338⭐，CI pass）待审；punkpeye#22173 / ai-for-developers#1647 / zhuima#366 / yzfly#1510 / MobinX#1972 仍 open；Dependabot 5 个 PR 含 zod 4 / typescript 7 major 暂不盲合；掘金首发文在线。"
     },
     {
       "date": "2026-12-11",
@@ -361,7 +372,7 @@
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-11 实态：npm 7d/30d downloads 313；GitHub 14d clones 48（unique 20）、0⭐；hashgraph-online/awesome-ai-plugins#1756 已 MERGED 入 HOL Registry（mergedAt 2026-12-10T11:01:46Z）；稀土掘金实战首发文已公开 https://juejin.cn/post/7717445402463420435 ；ruanyf/weekly#14714 与 ai-for-developers/awesome-ai-coding-tools#1676 待审；12-22 仓库满 14 天后走官方模板推进 hesreallyhim/awesome-claude-code。"
+      "follow_up": "2026-12-14 实态：npm 7d downloads 501；0⭐/0 forks；14d clones 185（unique 81）；hashgraph#1756 已合入；掘金首发文公开；ruanyf/weekly#14714 与 ai-for-developers#1676 仍 open 待审；Dependabot 2 个 actions minor PR 待处理（排期 12-15）；12-22 仓库满 14 天后走官方模板提 hesreallyhim/awesome-claude-code。"
     },
     {
       "date": "2026-12-11",
@@ -389,16 +400,22 @@
         {
           "url": "https://addons.mozilla.org/en-US/firefox/addon/difftruth/",
           "channel": "Firefox Add-ons（AMO，v0.1.1 zip 已随 Release 备好，商店审核中）",
-          "status": "submitted_pending_review"
+          "status": "published_verified",
+          "note": "2026-12-12 06:15 UTC 经 AMO 批准转 public（Addon #3159272），AMO API 核验 status: public，当前 0 ADU 真实用户"
         },
         {
           "url": null,
           "channel": "Microsoft Edge Add-ons（Store ID 0RDCKFP3WN2X，CRX ID djgnbjgjphfaidnahhekdkciipgckhek，v0.1.1 合规包审核中）",
           "status": "submitted_pending_review"
+        },
+        {
+          "url": "https://github.com/stefanbuck/awesome-browser-extensions-for-github/issues/251",
+          "channel": "stefanbuck/awesome-browser-extensions-for-github Issue #251（3.3k⭐，按该仓 contributing.md 新扩展官方规范走 Issue 模板，含 Firefox AMO 链接与作者身份披露，2026-12-14 提交）",
+          "status": "submitted_pending_review"
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-11 实态：npm 7d/30d downloads 310；0⭐/0 forks/0 open issues；双商店仍在审——Edge 真实 API（djgnbjgjphfaidnahhekdkciipgckhek）404、Firefox AMO 401（is_disabled_by_developer=false，is_disabled_by_mozilla=false）；Gmail（since_date 2026-12-09）无新商店/npm/GitHub 审核邮件。任一商店过审拿到公开链接后立刻提交 awesome-browser-extensions-for-github（3.3k⭐）与 Show HN。OIDC 永久激活后后续实质版本发版零人工。"
+      "follow_up": "2026-12-14 实态：npm 7d downloads 551；0⭐/0 forks/0 open issues；14d clones 99（unique 47）；Firefox AMO v0.1.0 已批准转 public（Addon #3159272，2026-12-12 06:15 UTC，当前 0 ADU）；Microsoft Edge Add-ons 真实 API 仍 404 审核中；已按官方 Issue 模板提交 stefanbuck/awesome-browser-extensions-for-github#251（3.3k⭐）待审；difftruth 掘金实战文排期 2026-12-15 错峰发布。"
     },
     {
       "date": "2026-12-11",
@@ -472,7 +489,7 @@
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-12 下午实态：npm actburn registry /latest HTTP 200（downloads API 仍 404 索引延迟）；GitHub 14d clones 0/0、0⭐/0 forks/0 人类 Issue；ligurio/awesome-ci#208 与 gregoire-costory/awesome-agentic-finops#47 均 OPEN/CLEAN 待审；稀土掘金实战首发文已发布提交（审核中 https://juejin.cn/spost/7717946042181500964 ，本地稿源 operations/launch-kits/2026-12-12-actburn-juejin.md），2026-12-13 复核过审转 /post/；后续推进 HelloGitHub / 阮一峰周刊中文自荐与英文社区首发。"
+      "follow_up": "2026-12-14 实态：npm 7d downloads 535；0⭐/0 forks/0 人类 Issue；14d clones 50（unique 28）；GitHub Marketplace Action 在线；掘金首发文在线（阅读累积）；ligurio/awesome-ci#208 与 gregoire-costory/awesome-agentic-finops#47 仍 open 待审。"
     },
     {
       "date": "2026-12-12",
@@ -506,10 +523,15 @@
           "url": "https://github.com/davidsonfellipe/awesome-wpo/pull/368",
           "channel": "davidsonfellipe/awesome-wpo PR #368（9.2k⭐，## Bundle Analyzer，README.md:195，含作者身份披露）",
           "status": "submitted_pending_review"
+        },
+        {
+          "url": "https://github.com/opsre/awesome-ops/pull/116",
+          "channel": "opsre/awesome-ops PR #116（2,126⭐，含作者身份披露，无失败检查待维护者审批，2026-12-14 提交）",
+          "status": "submitted_pending_review"
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-13 晚间收尾：GitHub Marketplace 已正式公开上线——用户 2FA sudo mode 勾选发布（Primary: Continuous integration，Secondary: Deployment），https://github.com/marketplace/actions/edgebudget-cloudflare-workers-budget-gate 实测 HTTP/2 200，Release v0.1.1 页已展示 Marketplace 链接，v0.1.1 全渠道（npm + Release + Marketplace Action + OIDC 永久激活）闭环；davidsonfellipe/awesome-wpo#368 待审；后续按双渠道策略推进掘金首发、zhuima/awesome-cloudflare 错峰 PR（12-22）与双周刊自荐，2026-12-26 仓库满 14 天后走官方模板提 hesreallyhim/awesome-claude-code。"
+      "follow_up": "2026-12-14 实态：npm 7d downloads 473（发布约 2 天）；0⭐/0 forks；14d clones 0/0；GitHub Marketplace 已公开上线；新增 opsre/awesome-ops#116（2,126⭐）待审；davidsonfellipe/awesome-wpo#368 / pajaydev#24 / toolleeo#824 仍 open；Dependabot 2 个 actions minor PR 待处理；掘金实战文错峰排期 12-15 后。"
     },
     {
       "date": "2026-12-13",
@@ -541,7 +563,7 @@
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-13 实态：npm 7d downloads 261（543/mo，0.2.0 时代数据），14d clones 146（unique 69）、0⭐/0 forks/0 issues。晚间收尾闭环：npm ctx-surgeon@0.3.0 已正式上线（OIDC run #49071735847 success，SLSA provenance v1，Sigstore logIndex 4373039584，冷缓存 npx 实测 0.3.0，永久免指纹 6/7，仅剩 worktreeradar 待发 v0.2.0 时现绑现发）；卡点 2026-12-18 17:17 CST hesreallyhim/awesome-claude-code（59,930★）14 天准入门槛，计划 2026-12-19 上午走官方 recommend-resource.yml 模板提交。"
+      "follow_up": "2026-12-14 实态：npm 7d downloads 251（549/mo）；14d clones 146（unique 69）、0⭐/0 forks/0 issues；npm 0.3.0 OIDC 永久免指纹已激活（6/7，仅剩 worktreeradar 待 v0.2.0 现绑现发）；HelloGitHub#4879 与 rohitg00#1032 等仍 open 无维护者新回复；卡点 2026-12-18 17:17 CST hesreallyhim/awesome-claude-code（59.9k⭐）14 天准入门槛，计划 2026-12-19 上午走官方 recommend-resource.yml 模板提交。"
     }
   ]
 }

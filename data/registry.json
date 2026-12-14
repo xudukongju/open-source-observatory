@@ -36,7 +36,7 @@
       "summary": "100% 本地 AI Coding Agent（Claude Code / Codex CLI / Kiki）会话上下文 X-Ray 诊断、Prompt-Cache 断崖取证、Turn-0 静态税预检、外科级裁剪安全 Fork、匿名化 HTML 报告与去敏交接包导出。",
       "stage": "v0.3",
       "adoption": null,
-      "adoption_note": "2026-12-13 实态：v0.3.0 GitHub Release 与 npm 双上线（commit 6b93c88，CI #49058577655 绿，npm test 37/37 PASS；npm ctx-surgeon@0.3.0 已正式上架，registry 实测 latest=0.3.0，SLSA provenance v1，冷缓存 npx 实测 0.3.0）；npm 7d downloads 261（543/mo），0⭐/0 forks/0 open issues，14d clones 146（unique 69）；HelloGitHub 月刊自荐 #4879 与 rohitg00#1032 等 3 条目录 PR/Issue 仍 open 无新维护者回复；仓库 12-18 满 14 天后走官方模板提交 hesreallyhim/awesome-claude-code",
+      "adoption_note": "2026-12-14 实态：v0.3.0 GitHub Release 与 npm 双上线（OIDC 永久免指纹 6/7）；npm 7d downloads 251（549/mo），0⭐/0 forks/0 open issues，14d clones 146（unique 69）；HelloGitHub 月刊自荐 #4879 与 rohitg00#1032 等仍 open 无维护者新回复；卡点 2026-12-18 17:17 CST hesreallyhim/awesome-claude-code（59.9k⭐）14 天准入门槛，计划 2026-12-19 上午走官方模板提交",
       "packages": [
         {
           "ecosystem": "npm",
@@ -123,7 +123,7 @@
       "summary": "只读双模 Cloudflare Wrangler/Miniflare v3 本地状态 MCP Server 与诊断 CLI：离线直读 .wrangler/state/v3（D1/KV/R2/Durable Objects/Observability traces）+ preflight + snapshot/diff，零原生编译。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-13 实态：npm 7d downloads 886，0⭐/0 forks，14d clones 208（unique 109）；Glama A 级，MCP Registry v0.1.2 active；稀土掘金首发实战文已当日过审公开 https://juejin.cn/post/7718219697040949284 （累计第 4 篇公开掘金文）；mcpservers.org 已提交收录（审核最长 2 周）；新增 MobinX/awesome-mcp-list#1972（930★，OPEN，含作者披露）；punkpeye#22173 / ai-for-developers#1647 / zhuima#366 / yzfly#1510 仍 open 待审",
+      "adoption_note": "2026-12-14 实态：npm 7d downloads 922，0⭐/0 forks，14d clones 208（unique 109）；Glama A 级，MCP Registry v0.1.2 active；🎉 mcpservers.org 已批准收录上线（公开页 https://mcpservers.org/servers/xudukongju/wrangler-local-mcp ）；稀土掘金首发文在线；新增 TensorBlock/awesome-mcp-servers#9574（1,338★，CI pass）待审；punkpeye#22173 / ai-for-developers#1647 / zhuima#366 / yzfly#1510 / MobinX#1972 仍 open；Dependabot 5 个 PR 含 zod 4 / typescript 7 major 暂不盲合",
       "packages": [
         {
           "ecosystem": "npm",
@@ -219,9 +219,17 @@
           "kind": "directory",
           "channel": "mcpservers.org",
           "label": "mcpservers.org",
-          "status": "submitted",
-          "url": "https://mcpservers.org/zh-CN/submit",
-          "note": "2026-12-13 提交收录申请（官方审核最长 2 周）"
+          "status": "listed",
+          "url": "https://mcpservers.org/servers/xudukongju/wrangler-local-mcp",
+          "note": "mcpservers.org 已批准收录上线（2026-12-14 00:13 UTC 审核通过邮件确认，公开页实读渲染完整）"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "TensorBlock/awesome-mcp-servers",
+          "number": 9574,
+          "label": "awesome-mcp-servers#9574",
+          "url": "https://github.com/TensorBlock/awesome-mcp-servers/pull/9574",
+          "note": "1,338⭐ TensorBlock 目录合规 PR（2026-12-14 提交，CI pass，含明确作者披露）"
         }
       ],
       "discussions": []
@@ -233,7 +241,7 @@
       "summary": "跨 Agent（Claude Code / Codex CLI / Cursor）权限优先级溯源（git check-ignore -v 式 why）+ 12 条已知静默失效陷阱静态审计 + Hooks 真实 stdin JSON 干跑仿真器；纯 Node.js >=20 ESM 零运行时依赖、只读本地。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-13 实态：npm 7d downloads 482，0⭐/0 forks，14d clones 185（unique 81）；v0.1.1 npm OIDC 永久激活自动发布；hashgraph#1756 已合入；掘金首发文公开；ruanyf/weekly#14714 与 ai-for-developers#1676 仍 open 待审；12-22 仓库满 14 天后走官方模板提 hesreallyhim/awesome-claude-code",
+      "adoption_note": "2026-12-14 实态：npm 7d downloads 501，0⭐/0 forks，14d clones 185（unique 81）；v0.1.1 npm OIDC 永久激活自动发布；hashgraph#1756 已合入；掘金首发文公开；ruanyf/weekly#14714 与 ai-for-developers#1676 仍 open 待审；Dependabot 2 个 actions minor PR 待处理（排期 12-15）；12-22 仓库满 14 天后走官方模板提 hesreallyhim/awesome-claude-code",
       "packages": [
         {
           "ecosystem": "npm",
@@ -297,7 +305,7 @@
       "summary": "AI Coding Agent 生成的浏览器端代码审查与交互验证确定性差异核证扩展：GitHub PR 现场可视化差异核证与交互回归，Chrome MV3 与 Firefox 双端同码构建。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-13 实态：npm 7d downloads 534，0⭐/0 forks，14d clones 99（unique 47）；Firefox AMO difftruth 0.1.0 已转 public（0 ADU，真实用户采用仍为 0）；Edge Add-ons crxid 暂 404（待审/未公开），Gmail 无新审稿邮件；Edge 过审后立刻提交 awesome-browser-extensions-for-github（3.3k⭐）与 Show HN",
+      "adoption_note": "2026-12-14 实态：npm 7d downloads 551，0⭐/0 forks，14d clones 99（unique 47）；Firefox AMO difftruth 0.1.0 已批准转 public（Addon #3159272，0 ADU 真实用户采用仍为 0）；Edge Add-ons crxid 暂 404 审核中；已按官方 Issue 模板提交 stefanbuck/awesome-browser-extensions-for-github#251（3.3k⭐）待审；difftruth 掘金实战文排期 2026-12-15 错峰发布",
       "packages": [
         {
           "ecosystem": "npm",
@@ -318,7 +326,7 @@
           "label": "Firefox AMO",
           "status": "published",
           "url": "https://addons.mozilla.org/en-US/firefox/addon/difftruth/",
-          "note": "Firefox AMO difftruth 0.1.0 已转 public（2026-12-13 实测；当前 0 ADU 真实用户）"
+          "note": "Firefox AMO difftruth 0.1.0 已批准转 public（2026-12-12 06:15 UTC，Addon #3159272，AMO API 核验 status: public，当前 0 ADU 真实用户）"
         },
         {
           "kind": "store",
@@ -327,6 +335,14 @@
           "status": "submitted",
           "url": null,
           "note": "v0.1.0 已提审（In review，Store ID 0RDCKFP3WN2X，CRX ID djgnbjgjphfaidnahhekdkciipgckhek，过审后公布公开链接）"
+        },
+        {
+          "kind": "github_issue",
+          "repo": "stefanbuck/awesome-browser-extensions-for-github",
+          "number": 251,
+          "label": "awesome-browser-extensions-for-github#251",
+          "url": "https://github.com/stefanbuck/awesome-browser-extensions-for-github/issues/251",
+          "note": "3.3k⭐ 头部浏览器扩展目录，按该仓 contributing.md 新扩展官方规范走 Issue 模板（2026-12-14 提交，含 Firefox AMO 链接与明确作者披露）"
         }
       ],
       "discussions": []
@@ -338,7 +354,7 @@
       "summary": "VS Code / Cursor Git 多 worktree 可视化雷达：分支归属、落后/超前、确定性 git merge-tree 合并冲突预演与可安全清理陈旧工作区识别。",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-13 实态：npm 7d downloads 322，0⭐/0 forks，14d clones 89（unique 32）；Open VSX verified: true，downloadCount 99；hashgraph#1757 已合入（冻结轮询）；dictcp/awesome-git#280 仍 open 待审；次推队列 v0.2.0 实质迭代排期 2026-12-14",
+      "adoption_note": "2026-12-14 实态：npm 7d downloads 332，0⭐/0 forks，14d clones 89（unique 32）；Open VSX verified: true，downloadCount 102（+3）；hashgraph#1757 已合入（冻结轮询）；dictcp/awesome-git#280 仍 open 待审；掘金实战文上线（累计 5/7）；v0.2.0 实质迭代已开发完成推 main（commit 3e1035b，CI #49195384865 6/6 全绿）但尚未创建 GitHub Release，线上 npm/Open VSX 仍为 v0.1.0，待用户一键绑定 npm OIDC 现绑现发（达成 7/7 永久免指纹）；Dependabot 2 个 actions minor PR 待处理",
       "packages": [
         {
           "ecosystem": "npm",
@@ -396,6 +412,14 @@
           "label": "awesome-git#280",
           "url": "https://github.com/dictcp/awesome-git/pull/280",
           "note": "3.0k⭐ awesome-git 目录单行合规 PR（2026-12-12 提交，## Tools 分区，README.md:186，含明确作者披露）"
+        },
+        {
+          "kind": "community",
+          "channel": "稀土掘金",
+          "label": "掘金",
+          "status": "published",
+          "url": "https://juejin.cn/post/7718684472342544425",
+          "note": "worktreeradar 实战文 2026-12-14 过审公开（curl 复核 HTTP 200；掘金实战文累计 5/7，剩 difftruth / edgebudget）"
         }
       ],
       "discussions": []
@@ -407,7 +431,7 @@
       "summary": "Zero-backend GitHub Actions 关键路径 + 缓存失血 + 2026 官方 Runner 倍率/美元账单 & AI Agent-PR 浪费解剖仪：纯 Node.js >=20 ESM 零依赖 CLI + action.yml（using: \"node24\"）+ 幂等 YAML 扫描器 + 离线单文件浅色交互 HTML 瀑布图",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-13 实态：npm 7d downloads 316（首次出数），0⭐/0 forks，14d clones 50（unique 28）；GitHub Marketplace Action 在线（含 v0.1.1）；稀土掘金实战首发文已过审公开 https://juejin.cn/post/7717946042181500964 ；ligurio/awesome-ci#208 与 gregoire-costory/awesome-agentic-finops#47 仍 open 待审",
+      "adoption_note": "2026-12-14 实态：npm 7d downloads 535，0⭐/0 forks，14d clones 50（unique 28）；GitHub Marketplace Action 在线（含 v0.1.1）；稀土掘金实战首发文在线（阅读累积）；ligurio/awesome-ci#208 与 gregoire-costory/awesome-agentic-finops#47 仍 open 待审",
       "packages": [
         {
           "ecosystem": "npm",
@@ -465,7 +489,7 @@
       "summary": "站在 wrangler deploy --dry-run --metafile 与 .cpuprofile 之上的 Cloudflare Workers 精确硬预算门禁：Free 3 MiB / Paid 10 MiB level-9 Gzip 字节核对、npm/nodejs_compat 归因、冷启动 Top-10、EB001–EB005 边缘陷阱扫描与 PR 增幅 diff；纯 Node.js >=20 ESM 零依赖 CLI + GitHub Action",
       "stage": "v0.1",
       "adoption": null,
-      "adoption_note": "2026-12-13 实态：npm edgebudget@0.1.1 在线（发布约 27h，downloads API 暂 404 索引延迟），0⭐/0 forks，14d clones 0/0；npm OIDC 永久激活；GitHub Marketplace 已正式公开上线（2026-12-13 勾选发布，公网 HTTP/2 200）；新增 pajaydev/awesome-web-performance-budget#24（132★）与 toolleeo/awesome-cli-apps-in-a-csv#824（2,699★）两条合规 PR（OPEN，含作者披露），davidsonfellipe/awesome-wpo#368 仍 open 待审",
+      "adoption_note": "2026-12-14 实态：npm 7d downloads 473（首次出数），0⭐/0 forks，14d clones 0/0；npm OIDC 永久激活；GitHub Marketplace 已公开上线；新增 opsre/awesome-ops#116（2,126★）待审；davidsonfellipe/awesome-wpo#368 / pajaydev#24 / toolleeo#824 仍 open；Dependabot 2 个 actions minor PR 待处理；掘金实战文错峰排期 12-15 后",
       "packages": [
         {
           "ecosystem": "npm",
@@ -512,6 +536,14 @@
           "label": "awesome-cli-apps-in-a-csv#824",
           "url": "https://github.com/toolleeo/awesome-cli-apps-in-a-csv/pull/824",
           "note": "2,699⭐ 头部 CLI 目录合规 PR（2026-12-13 提交，含明确作者披露）"
+        },
+        {
+          "kind": "github_pr",
+          "repo": "opsre/awesome-ops",
+          "number": 116,
+          "label": "awesome-ops#116",
+          "url": "https://github.com/opsre/awesome-ops/pull/116",
+          "note": "2,126⭐ ops 目录合规 PR（2026-12-14 提交，无失败检查待维护者审批，含明确作者披露）"
         }
       ],
       "discussions": []
