@@ -88,3 +88,27 @@ class ArchiveTests(unittest.TestCase):
         with patch.object(c, 'cloud_snapshot', return_value=self.cloud), patch.object(c, 'api', side_effect=AssertionError('unexpected API')):
             self.assertEqual(c.collect(self.root, 'mock'), 0)
         self.assertEqual(self.result()['projects'][0]['package_metrics'][0]['value']['downloads_7d'], 495)
+
+    def test_cloud_with_matching_traffic_and_strategy_archives_cleanly_and_detects_drift(self):
+        strategy = {'updated_at': '2026-12-16', 'headline': 'GHALens'}
+        self.registry['strategy'] = strategy
+        (self.root / 'data/registry.json').write_text(json.dumps(self.registry))
+        traffic = {
+            'schema': 1, 'synced_at': '2026-12-16T02:00:00Z',
+            'repos': {'example/first': {'views_14d': 4, 'uniques_14d': 2, 'referrers_14d': [], 'external_referrers_14d': []}}
+        }
+        (self.root / 'data/traffic.json').write_text(json.dumps(traffic))
+        self.cloud['strategy'] = strategy
+        self.cloud['traffic_synced_at'] = traffic['synced_at']
+        self.cloud['projects'][0]['traffic'] = traffic['repos']['example/first']
+        self.cloud['projects'][1]['traffic'] = None
+        with patch.object(c, 'cloud_snapshot', return_value=self.cloud), patch.object(c, 'api', side_effect=AssertionError('unexpected API')):
+            self.assertEqual(c.collect(self.root, 'mock'), 0)
+        self.assertEqual(self.result()['traffic_synced_at'], traffic['synced_at'])
+        self.assertEqual(self.result()['strategy'], strategy)
+        # Updated local traffic.json triggers fresh collection instead of archiving stale cloud snapshot
+        traffic['synced_at'] = '2026-12-16T03:00:00Z'
+        (self.root / 'data/traffic.json').write_text(json.dumps(traffic))
+        with patch.object(c, 'cloud_snapshot', return_value=self.cloud), patch.object(c, 'api', side_effect=RuntimeError('offline')):
+            self.assertGreater(c.collect(self.root, 'mock'), 0)
+        self.assertEqual(self.result()['traffic_synced_at'], '2026-12-16T03:00:00Z')

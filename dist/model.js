@@ -18,6 +18,56 @@ export function sources(p){
 export function feedback(p){return [...(p.issues?.value||[]),...(p.promotions||[]).flatMap(s=>s.value?.comments||[])].map(f=>({...f,project:p.id}))}
 export function total(projects,key){const values=projects.map(p=>p.metrics?.value?.[key]);return values.some(v=>typeof v!=='number')?null:values.reduce((a,b)=>a+b,0)}
 export function downloads(p){return !p.releases?.value?null:p.releases.value.reduce((sum,r)=>sum+r.assets.reduce((a,b)=>a+b.downloads,0),0)}
+export function projectExternalIssues(p,account){
+  if(!Array.isArray(p?.issues?.value))return null;
+  return p.issues.value.filter(item=>item&&item.author&&item.author!==account).length;
+}
+export function externalIssuesSummary(projects,account){
+  const values=projects.map(p=>projectExternalIssues(p,account));
+  const hasMissing=values.some(v=>v===null);
+  return {count:hasMissing?null:values.reduce((a,b)=>a+b,0),hasMissing};
+}
+const INTERNAL_REFERRERS=new Set(['github.com','raw.githubusercontent.com']);
+export function projectTraffic(p){
+  const t=p?.traffic;
+  if(!t||typeof t!=='object')return null;
+  const views14d=typeof t.views_14d==='number'&&Number.isFinite(t.views_14d)?t.views_14d:null;
+  const uniques14d=typeof t.uniques_14d==='number'&&Number.isFinite(t.uniques_14d)?t.uniques_14d:null;
+  if(views14d===null&&uniques14d===null)return null;
+  const referrers14d=Array.isArray(t.referrers_14d)?t.referrers_14d:[];
+  const externalReferrers14d=Array.isArray(t.external_referrers_14d)
+    ?t.external_referrers_14d
+    :referrers14d.filter(r=>r&&typeof r.referrer==='string'&&!INTERNAL_REFERRERS.has(r.referrer.trim().toLowerCase()));
+  return {views14d,uniques14d,referrers14d,externalReferrers14d};
+}
+export function trafficSummary(projects){
+  if(!projects.length){
+    return {views14d:0,uniques14d:0,externalReferrerDomains:0,externalReferrerUniques:0,externalReferrerList:[],syncedCount:0,missingCount:0};
+  }
+  let viewsSum=0,uniquesSum=0,syncedCount=0,missingCount=0;
+  const domainMap=new Map();
+  for(const p of projects){
+    const t=projectTraffic(p);
+    if(!t||t.views14d===null||t.uniques14d===null){missingCount+=1;continue;}
+    syncedCount+=1;
+    viewsSum+=t.views14d;
+    uniquesSum+=t.uniques14d;
+    for(const r of t.externalReferrers14d){
+      if(!r||typeof r.referrer!=='string'||!r.referrer.trim())continue;
+      const key=r.referrer.trim().toLowerCase();
+      const prev=domainMap.get(key)||{referrer:r.referrer.trim(),count:0,uniques:0};
+      prev.count+=typeof r.count==='number'&&Number.isFinite(r.count)?r.count:0;
+      prev.uniques+=typeof r.uniques==='number'&&Number.isFinite(r.uniques)?r.uniques:0;
+      domainMap.set(key,prev);
+    }
+  }
+  const externalReferrerList=[...domainMap.values()].sort((a,b)=>b.uniques-a.uniques||b.count-a.count||a.referrer.localeCompare(b.referrer));
+  const externalReferrerUniques=externalReferrerList.reduce((sum,r)=>sum+r.uniques,0);
+  if(missingCount>0){
+    return {views14d:null,uniques14d:null,externalReferrerDomains:null,externalReferrerUniques:null,externalReferrerList,syncedCount,missingCount};
+  }
+  return {views14d:viewsSum,uniques14d:uniquesSum,externalReferrerDomains:externalReferrerList.length,externalReferrerUniques,externalReferrerList,syncedCount,missingCount:0};
+}
 export function projectNpm(p){
   const list=(p.package_metrics||[]).filter(s=>s.ecosystem==='npm');
   if(!list.length)return null;

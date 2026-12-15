@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs && python3 -m unittest discover -s tests -v",
+    "sync:traffic": "node scripts/sync-traffic.mjs",
     "sync:snapshot": "node -e \"require('node:fs').copyFileSync('data/snapshot.json','dist/snapshot.json')\"",
     "preview": "npm run sync:snapshot && python3 -m http.server 8841 --directory dist"
   }

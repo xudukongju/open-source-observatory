@@ -2,6 +2,18 @@
   "schema": 1,
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
+  "strategy": {
+    "updated_at": "2026-12-16",
+    "mode": "single_flagship_sprint",
+    "headline": "单点冲刺旗舰：GHALens（xudukongju/ghalens，孵化中未建仓）",
+    "focus": {
+      "name": "GHALens",
+      "repo": "xudukongju/ghalens",
+      "status": "incubating"
+    },
+    "north_star": "30 天 ≥ 50★ · 单次首发 ≥ 300 独立访客 · ≥ 5 外部反馈",
+    "legacy_policy": "存量项目冻结留守（含近 7 个主力包/扩展），停止刷版与掘金/低活跃列表海投，仅响应外部真实 Issue/PR。"
+  },
   "projects": [
     {
       "id": "skill-artifact-check",
@@ -9,6 +21,7 @@
       "title": "Skill Artifact Check",
       "summary": "核对实际发布包和安装副本，发现旧文件、漏打包与内容漂移。",
       "stage": "alpha",
+      "maintenance": "frozen",
       "adoption": null,
       "adoption_note": "尚无经确认的外部使用证据",
       "discussions": [
@@ -25,6 +38,7 @@
       "title": "Calendar Occurrence Audit",
       "summary": "离线展开重复日程，核对交接前后具体日程实例与真实时刻。",
       "stage": "alpha",
+      "maintenance": "frozen",
       "adoption": null,
       "adoption_note": "未确认外部采用；作者发行包验证下载不计用户",
       "discussions": []
@@ -35,6 +49,7 @@
       "title": "ctx-surgeon",
       "summary": "100% 本地 AI Coding Agent（Claude Code / Codex CLI / Kiki）会话上下文 X-Ray 诊断、Prompt-Cache 断崖取证、Turn-0 静态税预检、外科级裁剪安全 Fork、匿名化 HTML 报告与去敏交接包导出。",
       "stage": "v0.3",
+      "maintenance": "frozen",
       "adoption": null,
       "adoption_note": "2026-12-15 实态：npm 7d downloads 436（745/mo），0⭐/0 forks/0 pure issues，14d clones 188（unique 86）；HelloGitHub#4879 与 rohitg00#1032 等仍 open 无维护者新回复；卡点 2026-12-18 17:17 CST hesreallyhim/awesome-claude-code（60,042★）14 天准入门槛，计划 2026-12-19 上午走官方 recommend-resource.yml 模板提交（按该仓一次限提 1 条铁律，须待其结案后再接力提 policywhy）",
       "packages": [
@@ -122,6 +137,7 @@
       "title": "wrangler-local-mcp",
       "summary": "只读双模 Cloudflare Wrangler/Miniflare v3 本地状态 MCP Server 与诊断 CLI：离线直读 .wrangler/state/v3（D1/KV/R2/Durable Objects/Observability traces）+ preflight + snapshot/diff，零原生编译。",
       "stage": "v0.1",
+      "maintenance": "frozen",
       "adoption": null,
       "adoption_note": "2026-12-15 实态：npm 7d downloads 934（全组合第一），0⭐/0 forks/0 pure issues，14d clones 230（unique 121）；Glama A 级，MCP Registry v0.1.2 active，mcpservers.org 已收录；🎉 TensorBlock/awesome-mcp-servers#9574（1,338★）已由维护者 wilsonccccc 合入并设 freeze: true；今日严选新提 toolsdk-ai/toolsdk-mcp-registry#2123（627★，2/2 CI 绿 OPEN/CLEAN）与 Sagargupta16/awesome-mcp-servers#1137（539★，5/5 CI 全绿）；punkpeye#22173 / ai-for-developers#1647 / zhuima#366 / yzfly#1510 / MobinX#1972 仍 open；5 个 Dependabot PR 实查全为 major 跨代升级（@types/node 22→26、zod 3→4、typescript 5→7 且 ts 7 CI 失败、actions/checkout 4→7、actions/setup-node 4→7），按红线全部跳过（0 合入）",
       "packages": [
@@ -263,6 +279,7 @@
       "title": "policywhy",
       "summary": "跨 Agent（Claude Code / Codex CLI / Cursor）权限优先级溯源（git check-ignore -v 式 why）+ 23 条静默失效陷阱静态审计（含 2026 H2 新增 5 规则 CC-011/CC-012/CC-013/CDX-005/MCP-001）+ 声明式 hook-suite（默认安全仿真 + 可选 --run 沙盒）+ 只读 migrate/baseline + GitHub Composite Action 与 --format md；纯 Node.js >=20 ESM 零运行时依赖。",
       "stage": "v0.2",
+      "maintenance": "frozen",
       "adoption": null,
       "adoption_note": "2026-12-15 实态：今日主线交付 v0.2.0 全链路发版上线（commit 717f90e，36/36 单测，CI #49444618135 6/6 全绿，npm OIDC #49444906635 自动发版，Sigstore logIndex 4410894867）；升级前基线 npm 7d downloads 503，0⭐/0 forks/0 pure issues，14d clones 196（unique 88）；hashgraph#1756 已合入、掘金首发文公开；今日新增 jamesmurdza/awesome-ai-devtools#1725（4,007★，OPEN/CLEAN）；ruanyf/weekly#14714 与 ai-for-developers#1676 仍 open 待审；2 个 Dependabot PR 实查为 actions/checkout 4.4.0→7.0.1 与 actions/setup-node 4.4.0→7.2.0 major 跨代升级，按红线跳过（0 合入）；hesreallyhim/awesome-claude-code（60,042★）严格限一次提 1 条，须待 ctx-surgeon 12-19 提交结案后再接力提 policywhy",
       "packages": [
@@ -336,6 +353,7 @@
       "title": "difftruth",
       "summary": "AI Coding Agent 生成的浏览器端代码审查与交互验证确定性差异核证扩展：GitHub PR 现场可视化差异核证与交互回归，Chrome MV3 与 Firefox 双端同码构建。",
       "stage": "v0.1",
+      "maintenance": "frozen",
       "adoption": null,
       "adoption_note": "2026-12-15 实态：npm 7d downloads 553，0⭐/0 forks/0 pure issues，14d clones 112（unique 55）；🎉 Microsoft Edge Add-ons 正式批准公开上线（Gmail 1a272f96850e1b51，storeProductId 0RDCKFP3WN2X，v0.1.0，activeInstallCount 0）+ Firefox AMO 同步 HTTP 200（status: public，0 ADU）；🎉 稀土掘金第 6 篇实战文过审公开 https://juejin.cn/post/7719046676644069419 ；已在 stefanbuck/awesome-browser-extensions-for-github#251 补评登记 Edge 链接（确认该仓自 2024-08-18 起停更超 2 年转静默观察）",
       "packages": [
@@ -393,6 +411,7 @@
       "title": "worktreeradar",
       "summary": "VS Code / Cursor Git 多 worktree 可视化雷达：分支归属、落后/超前、确定性 git merge-tree 合并冲突预演与可安全清理陈旧工作区识别。",
       "stage": "v0.1",
+      "maintenance": "frozen",
       "adoption": null,
       "adoption_note": "2026-12-15 实态：npm 7d downloads 343，0⭐/0 forks/0 pure issues，14d clones 102（unique 40）；Open VSX verified: true，downloadCount 109（+7）；hashgraph#1757 已合入（冻结轮询）；dictcp/awesome-git#280 仍 open 待审；掘金实战文在线；2 个 Dependabot PR 实查为 actions/checkout 4.4.0→7.0.1 与 actions/setup-node 4.4.0→7.2.0 major 跨代升级（且 macOS/Windows CI 失败），按红线跳过（0 合入）；v0.2.0 代码已推 main（commit 3e1035b，CI #49195384865 6/6 全绿）但尚未创建 GitHub Release，线上 npm/Open VSX 仍为 v0.1.0，待用户一键绑定 npm OIDC 现绑现发（达成 7/7 永久免指纹）",
       "packages": [
@@ -470,6 +489,7 @@
       "title": "actburn",
       "summary": "Zero-backend GitHub Actions 关键路径 + 缓存失血 + 2026 官方 Runner 倍率/美元账单 & AI Agent-PR 浪费解剖仪：纯 Node.js >=20 ESM 零依赖 CLI + action.yml（using: \"node24\"）+ 幂等 YAML 扫描器 + 离线单文件浅色交互 HTML 瀑布图",
       "stage": "v0.1",
+      "maintenance": "frozen",
       "adoption": null,
       "adoption_note": "2026-12-15 实态：npm 7d downloads 547，0⭐/0 forks/0 pure issues，14d clones 82（unique 43）；GitHub Marketplace Action 在线（含 v0.1.1）；稀土掘金实战首发文在线；🎉 gregoire-costory/awesome-agentic-finops#47 已由维护者 gregoire-costory 合入（2026-12-14T07:55Z，归入 Multi-cloud platforms & scanners）并设 freeze: true；ligurio/awesome-ci#208 仍 open 待审",
       "packages": [
@@ -535,6 +555,7 @@
       "title": "edgebudget",
       "summary": "站在 wrangler deploy --dry-run --metafile 与 .cpuprofile 之上的 Cloudflare Workers 精确硬预算门禁：Free 3 MiB / Paid 10 MiB level-9 Gzip 字节核对、npm/nodejs_compat 归因、冷启动 Top-10、EB001–EB005 边缘陷阱扫描与 PR 增幅 diff；纯 Node.js >=20 ESM 零依赖 CLI + GitHub Action",
       "stage": "v0.1",
+      "maintenance": "frozen",
       "adoption": null,
       "adoption_note": "2026-12-15 实态：npm 7d downloads 502，0⭐/0 forks/0 pure issues，14d clones 103（unique 44）；npm OIDC 永久激活；GitHub Marketplace 已公开上线；opsre/awesome-ops#116、davidsonfellipe/awesome-wpo#368、pajaydev#24、toolleeo#824 仍 open；2 个 Dependabot PR 实查为 actions/checkout 4.4.0→7.0.1 与 actions/setup-node 4.4.0→7.2.0 major 跨代升级，按红线跳过（0 合入）；掘金第 7 篇实战文排期 2026-12-16",
       "packages": [

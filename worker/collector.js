@@ -3,6 +3,7 @@ export const ROOT = 'https://raw.githubusercontent.com/xudukongju/open-source-ob
 export const SNAPSHOT_MAX_REUSE_MS = 30 * 60 * 1000;
 const LIMIT = 100;
 const NPM_PKG_RE = /^(?:@[a-z0-9-~][a-z0-9-._~]*\/)?[a-z0-9-~][a-z0-9-._~]*$/;
+const INTERNAL_REFERRERS = new Set(['github.com', 'raw.githubusercontent.com']);
 const repoName = name => {
   if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(name)) throw Error('Invalid repository');
   return name;
@@ -411,18 +412,45 @@ function stripSourceTimestamps(s) {
   const {checked_at, observed_at, ...rest} = s;
   return rest;
 }
+function normalizeTrafficReferrers(list) {
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter(item => item && typeof item.referrer === 'string' && item.referrer.trim())
+    .map(item => ({
+      referrer: item.referrer.trim(),
+      count: typeof item.count === 'number' && Number.isFinite(item.count) ? item.count : 0,
+      uniques: typeof item.uniques === 'number' && Number.isFinite(item.uniques) ? item.uniques : 0
+    }));
+}
+export function resolveRepoTraffic(trafficData, repo) {
+  if (!trafficData || typeof trafficData !== 'object') return null;
+  const map = trafficData.repos && typeof trafficData.repos === 'object' ? trafficData.repos : trafficData;
+  const row = map[repo];
+  if (!row || typeof row !== 'object') return null;
+  const views_14d = typeof row.views_14d === 'number' && Number.isFinite(row.views_14d) ? row.views_14d : null;
+  const uniques_14d = typeof row.uniques_14d === 'number' && Number.isFinite(row.uniques_14d) ? row.uniques_14d : null;
+  if (views_14d === null && uniques_14d === null) return null;
+  const referrers_14d = normalizeTrafficReferrers(row.referrers_14d);
+  const external_referrers_14d = Array.isArray(row.external_referrers_14d)
+    ? normalizeTrafficReferrers(row.external_referrers_14d)
+    : referrers_14d.filter(item => !INTERNAL_REFERRERS.has(item.referrer.toLowerCase()));
+  return {views_14d, uniques_14d, referrers_14d, external_referrers_14d};
+}
 export function snapshotSubstance(snapshot) {
   if (!snapshot || typeof snapshot !== 'object') return null;
   return {
     schema: snapshot.schema,
     account: snapshot.account,
     timezone: snapshot.timezone,
+    strategy: snapshot.strategy ?? null,
+    traffic_synced_at: snapshot.traffic_synced_at ?? null,
     releases: snapshot.releases || [],
     followups: snapshot.followups || [],
     projects: (snapshot.projects || []).map(p => {
-      const {metrics, releases, issues, promotions, package_metrics, distribution_status, ...config} = p;
+      const {metrics, releases, issues, promotions, package_metrics, distribution_status, traffic, ...config} = p;
       return {
         ...config,
+        traffic: traffic ?? null,
         metrics: stripSourceTimestamps(metrics),
         releases: stripSourceTimestamps(releases),
         issues: stripSourceTimestamps(issues),
@@ -457,7 +485,7 @@ function distributionKey(item) {
   if (item.kind === 'github_pr' || item.kind === 'github_issue') return item.repo + '#' + item.number;
   return item.kind + ':' + (item.channel || item.label || 'unknown');
 }
-export async function collect(registry, ledger, previous, api, checked = new Date().toISOString(), fetcher = (...args) => fetch(...args)) {
+export async function collect(registry, ledger, previous, api, checked = new Date().toISOString(), fetcher = (...args) => fetch(...args), trafficData = null) {
   if (registry.account !== 'xudukongju' || !Array.isArray(registry.projects) || !Array.isArray(ledger.entries)) throw Error('Invalid registry');
   const npmPromise = prefetchNpm(registry, fetcher);
   const batchPromise = batchRepoMetrics(api, registry.projects.map(p => p.repo)).catch(() => null);
@@ -576,6 +604,7 @@ export async function collect(registry, ledger, previous, api, checked = new Dat
     p.promotions = promotions;
     p.package_metrics = packageMetrics;
     p.distribution_status = distributionStatus;
+    p.traffic = resolveRepoTraffic(trafficData, repo);
     return p;
   }));
   const cutoff = new Date(Date.parse(checked) - 90 * 86400000).toISOString();
@@ -593,7 +622,10 @@ export async function collect(registry, ledger, previous, api, checked = new Dat
   });
   return {
     schema: 1, generated_at: checked, account: registry.account, timezone: registry.timezone,
-    collection_interval_minutes: 15, collector: 'cloudflare-cron', projects, releases: ledger.entries,
+    collection_interval_minutes: 15, collector: 'cloudflare-cron',
+    strategy: registry.strategy && typeof registry.strategy === 'object' ? registry.strategy : null,
+    traffic_synced_at: typeof trafficData?.synced_at === 'string' ? trafficData.synced_at : null,
+    projects, releases: ledger.entries,
     followups: registry.followups || [], history: mergeHistory(previous.history || [], added).filter(h => h.at >= cutoff)
   };
 }
@@ -633,6 +665,34 @@ async function publicJSON(name, fetcher, retryDelayMs = 250) {
     return r.json();
   }
 }
+async function optionalPublicJSON(name, fetcher, retryDelayMs = 250) {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let r;
+    try {
+      r = await fetcher(ROOT + name, {signal: AbortSignal.timeout(15000), redirect: 'manual', headers: {'Cache-Control': 'no-cache'}, cf: {cacheTtl: 0}});
+    } catch {
+      if (attempt === 0) {
+        await delay(retryDelayMs);
+        continue;
+      }
+      return null;
+    }
+    if (r.status === 404) return null;
+    if (!r.ok) {
+      if (attempt === 0 && (r.status === 429 || r.status >= 500)) {
+        await delay(retryDelayMs);
+        continue;
+      }
+      return null;
+    }
+    try {
+      return await r.json();
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
 export async function scheduledRun(event, env, fetcher = (...args) => fetch(...args), options = {}) {
   const attempted = options.now ?? new Date().toISOString();
   const retryDelayMs = options.retryDelayMs ?? 250;
@@ -641,16 +701,17 @@ export async function scheduledRun(event, env, fetcher = (...args) => fetch(...a
   try {
     if (!env.GITHUB_READ_TOKEN) throw Error('missing_read_token');
     stage = 'configuration';
-    const [registry, ledger, archived, cached] = await Promise.all([
+    const [registry, ledger, archived, traffic, cached] = await Promise.all([
       publicJSON('registry.json', fetcher, retryDelayMs),
       publicJSON('releases.json', fetcher, retryDelayMs),
       publicJSON('snapshot.json', fetcher, retryDelayMs),
+      optionalPublicJSON('traffic.json', fetcher, retryDelayMs),
       env.OBSERVATORY.get('snapshot', 'json')
     ]);
     const previous = cached && Date.parse(cached.generated_at) >= Date.parse(archived.generated_at) ? cached : archived;
     previous.history = mergeHistory(archived.history || [], cached?.history || []);
     stage = 'collection';
-    const snapshot = await collect(registry, ledger, previous, githubClient(env.GITHUB_READ_TOKEN, fetcher), attempted, fetcher);
+    const snapshot = await collect(registry, ledger, previous, githubClient(env.GITHUB_READ_TOKEN, fetcher), attempted, fetcher, traffic);
     stage = 'persist_snapshot';
     const cachedAgeMs = cached ? Date.parse(attempted) - Date.parse(cached.generated_at) : Infinity;
     const canSkipWrite = Boolean(

@@ -336,6 +336,53 @@ class CollectorTests(unittest.TestCase):
             self.assertFalse(dist['ok'])
             self.assertIn('限流', dist['error'])
 
+    def test_traffic_and_strategy_merged_or_gracefully_null(self):
+        def fake_api(path, query=None):
+            if path == 'graphql' and query and 'stargazerCount' in query:
+                return {'data': {
+                    'r0': {'isPrivate': False, 'isArchived': False, 'pushedAt': '2026-12-16T00:00:00Z', 'stargazerCount': 0, 'forkCount': 0, 'watchers': {'totalCount': 0}},
+                }}
+            return []
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            (root / 'data').mkdir()
+            strategy = {'updated_at': '2026-12-16', 'headline': 'GHALens sprint', 'north_star': '50 stars'}
+            (root / 'data/registry.json').write_text(json.dumps({
+                'schema': 1, 'account': 'xudukongju', 'timezone': 'Asia/Shanghai',
+                'strategy': strategy,
+                'projects': [{'id': 'ctx', 'repo': 'xudukongju/ctx', 'discussions': []}],
+                'followups': []
+            }))
+            (root / 'data/releases.json').write_text(json.dumps({'entries': []}))
+            with patch.object(c, 'api', side_effect=fake_api):
+                failures = c.collect(root)
+            snap_no_traffic = json.loads((root / 'data/snapshot.json').read_text())
+            self.assertEqual(failures, 0)
+            self.assertIsNone(snap_no_traffic['traffic_synced_at'])
+            self.assertIsNone(snap_no_traffic['projects'][0]['traffic'])
+            self.assertEqual(snap_no_traffic['strategy'], strategy)
+
+            (root / 'data/traffic.json').write_text(json.dumps({
+                'schema': 1,
+                'synced_at': '2026-12-16T01:00:00Z',
+                'repos': {
+                    'xudukongju/ctx': {
+                        'views_14d': 5,
+                        'uniques_14d': 3,
+                        'referrers_14d': [{'referrer': 'github.com', 'count': 2, 'uniques': 1}, {'referrer': 'hn.algolia.com', 'count': 3, 'uniques': 2}],
+                        'external_referrers_14d': [{'referrer': 'hn.algolia.com', 'count': 3, 'uniques': 2}],
+                    }
+                }
+            }))
+            with patch.object(c, 'api', side_effect=fake_api):
+                failures2 = c.collect(root)
+            snap_with_traffic = json.loads((root / 'data/snapshot.json').read_text())
+            self.assertEqual(failures2, 0)
+            self.assertEqual(snap_with_traffic['traffic_synced_at'], '2026-12-16T01:00:00Z')
+            self.assertEqual(snap_with_traffic['projects'][0]['traffic']['uniques_14d'], 3)
+            self.assertEqual(snap_with_traffic['projects'][0]['traffic']['external_referrers_14d'], [{'referrer': 'hn.algolia.com', 'count': 3, 'uniques': 2}])
+
 
 if __name__ == '__main__':
     unittest.main()

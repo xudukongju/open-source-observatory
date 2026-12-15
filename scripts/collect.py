@@ -21,7 +21,8 @@ LIMIT = 100
 USER_AGENT = 'xudukongju-open-source-observatory/1.0 (+https://github.com/xudukongju/open-source-observatory)'
 _REPO_RE = re.compile(r'^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$')
 _NPM_PKG_RE = re.compile(r'^(?:@[a-z0-9-~][a-z0-9-._~]*/)?[a-z0-9-~][a-z0-9-._~]*$')
-_OBSERVED_PROJECT_FIELDS = ('metrics', 'releases', 'issues', 'promotions', 'package_metrics', 'distribution_status')
+_OBSERVED_PROJECT_FIELDS = ('metrics', 'releases', 'issues', 'promotions', 'package_metrics', 'distribution_status', 'traffic')
+_INTERNAL_REFERRERS = frozenset({'github.com', 'raw.githubusercontent.com'})
 
 
 class _NoRedirect(urllib.request.HTTPRedirectHandler):
@@ -538,9 +539,69 @@ def source_failures(data):
     )
 
 
+def load_traffic(root=ROOT):
+    traffic_path = root / 'data/traffic.json'
+    if not traffic_path.exists():
+        return None
+    try:
+        data = json.loads(traffic_path.read_text())
+        return data if isinstance(data, dict) else None
+    except Exception:
+        return None
+
+
+def _normalize_traffic_referrers(raw):
+    if not isinstance(raw, list):
+        return []
+    result = []
+    for item in raw:
+        if not isinstance(item, dict):
+            continue
+        referrer = item.get('referrer')
+        if not isinstance(referrer, str) or not referrer.strip():
+            continue
+        count = item.get('count')
+        uniques = item.get('uniques')
+        result.append({
+            'referrer': referrer.strip(),
+            'count': int(count) if isinstance(count, (int, float)) and not isinstance(count, bool) else 0,
+            'uniques': int(uniques) if isinstance(uniques, (int, float)) and not isinstance(uniques, bool) else 0,
+        })
+    return result
+
+
+def resolve_repo_traffic(traffic_data, repo):
+    if not isinstance(traffic_data, dict):
+        return None
+    repo_map = traffic_data.get('repos') if isinstance(traffic_data.get('repos'), dict) else traffic_data
+    row = repo_map.get(repo)
+    if not isinstance(row, dict):
+        return None
+    views = row.get('views_14d')
+    uniques = row.get('uniques_14d')
+    views_14d = int(views) if isinstance(views, (int, float)) and not isinstance(views, bool) else None
+    uniques_14d = int(uniques) if isinstance(uniques, (int, float)) and not isinstance(uniques, bool) else None
+    if views_14d is None and uniques_14d is None:
+        return None
+    referrers_14d = _normalize_traffic_referrers(row.get('referrers_14d'))
+    if isinstance(row.get('external_referrers_14d'), list):
+        external_referrers_14d = _normalize_traffic_referrers(row.get('external_referrers_14d'))
+    else:
+        external_referrers_14d = [r for r in referrers_14d if r['referrer'].lower() not in _INTERNAL_REFERRERS]
+    return {
+        'views_14d': views_14d,
+        'uniques_14d': uniques_14d,
+        'referrers_14d': referrers_14d,
+        'external_referrers_14d': external_referrers_14d,
+    }
+
+
 def collect(root=ROOT, cloud_url=None):
     registry = json.loads((root / 'data/registry.json').read_text())
     ledger = json.loads((root / 'data/releases.json').read_text())
+    traffic_data = load_traffic(root)
+    traffic_synced_at = traffic_data.get('synced_at') if isinstance(traffic_data, dict) and isinstance(traffic_data.get('synced_at'), str) else None
+    strategy = registry.get('strategy') if isinstance(registry.get('strategy'), dict) else None
     path = root / 'data/snapshot.json'
     old = json.loads(path.read_text()) if path.exists() else {}
     if cloud_url:
@@ -552,6 +613,8 @@ def collect(root=ROOT, cloud_url=None):
             if (dt.timedelta(0) <= age <= dt.timedelta(minutes=45)
                     and configs == registry['projects'] and cloud['releases'] == ledger['entries']
                     and cloud['followups'] == registry.get('followups', [])
+                    and cloud.get('strategy') == strategy
+                    and cloud.get('traffic_synced_at') == traffic_synced_at
                     and cloud['generated_at'] >= old.get('generated_at', '')):
                 cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=90)).isoformat().replace('+00:00', 'Z')
                 cloud['history'] = [h for h in cloud['history'] if h['at'] >= cutoff]
@@ -707,6 +770,7 @@ def collect(root=ROOT, cloud_url=None):
                     'static': True, 'ok': True, 'checked_at': checked, 'observed_at': checked, 'error': None,
                     'value': val,
                 })
+        p['traffic'] = resolve_repo_traffic(traffic_data, repo)
         projects.append(p)
     history = old.get('history', [])
     for p in projects:
@@ -722,7 +786,8 @@ def collect(root=ROOT, cloud_url=None):
     cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=90)).isoformat().replace('+00:00', 'Z')
     history = [h for h in history if h['at'] >= cutoff]
     result = {'schema': 1, 'generated_at': checked, 'account': registry['account'], 'timezone': registry['timezone'],
-              'collection_interval_minutes': 15, 'projects': projects, 'releases': ledger['entries'],
+              'collection_interval_minutes': 15, 'strategy': strategy, 'traffic_synced_at': traffic_synced_at,
+              'projects': projects, 'releases': ledger['entries'],
               'followups': registry.get('followups', []), 'history': history}
     path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n')
     errors = source_failures(result)

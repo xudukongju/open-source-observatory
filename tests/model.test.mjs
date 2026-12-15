@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {states,total,downloads,sources,projectNpm,npmSummary,projectDistributions,distributionSummary,chartScale,freshness,formatAge,slimSnapshotForCache,nextPollDelay,feedback,safeUrl,escapeHtml,validate} from '../dist/model.js';
+import {states,total,downloads,sources,projectExternalIssues,externalIssuesSummary,projectTraffic,trafficSummary,projectNpm,npmSummary,projectDistributions,distributionSummary,chartScale,freshness,formatAge,slimSnapshotForCache,nextPollDelay,feedback,safeUrl,escapeHtml,validate} from '../dist/model.js';
+import {filterExternalReferrers,normalizeRepoTraffic,syncTraffic} from '../scripts/sync-traffic.mjs';
+import os from 'node:os';
+import path from 'node:path';
 const p={metrics:{ok:true,value:{stargazers_count:0}},releases:{ok:true,value:[]},issues:{ok:true,value:[]},promotions:[]};
 test('zero is data; absent metrics are unknown',()=>{assert.equal(total([p],'stargazers_count'),0);assert.equal(total([p,{}],'stargazers_count'),null);assert.equal(downloads(p),0);assert.equal(downloads({}),null)});
 test('stale and partial failures remain visible',()=>{let d={generated_at:'2026-01-01T00:00:00Z',projects:[p]};assert.equal(freshness(d,Date.parse('2026-01-01T00:46:00Z')).stale,true);assert.equal(freshness(d,Date.parse('2026-01-01T00:30:00Z')).stale,false);d.projects=[{...p,issues:{ok:false,value:[]}}];assert.equal(freshness(d).failed.length,1)});
@@ -84,10 +87,100 @@ test('chartScale never produces duplicate Y-axis ticks across zero, small, and l
     assert.ok(mid>minVal&&mid<maxVal,`ticks must be strictly distinct for peak=${peak}: 0 < ${mid} < ${maxVal}`);
   }
 });
-test('dist/app.js uses chartScale and unambiguous distribution PR card copy',()=>{
+test('dist/app.js uses chartScale, honest metric defaults, and unambiguous copy',()=>{
   const appSrc=fs.readFileSync(new URL('../dist/app.js',import.meta.url),'utf8');
+  const htmlSrc=fs.readFileSync(new URL('../dist/index.html',import.meta.url),'utf8');
   assert.ok(appSrc.includes('chartScale('),'dist/app.js must compute Y-axis via chartScale');
   assert.ok(!appSrc.includes('Math.max(1,'),'dist/app.js must not clamp chart maxVal to 1');
   assert.ok(appSrc.includes('上游已合入 / 已提交待审'),'PR metric card subtitle must be unambiguous');
   assert.ok(!appSrc.includes('已合入 / 待审中'),'ambiguous PR card subtitle must be removed');
+  assert.ok(appSrc.includes('含发版与镜像脉冲，非独立用户'),'demoted npm secondary line must include honest caveat');
+  assert.ok(appSrc.includes("chartMetric='stars'"),'trend chart must default to honest GitHub Stars metric');
+  assert.ok(htmlSrc.includes('id="strategy-banner"'),'index.html must include strategy banner mount point');
+  assert.ok(htmlSrc.includes('id="npm-secondary-strip"'),'index.html must include demoted npm secondary strip');
+});
+test('externalIssues and traffic helpers strictly distinguish 0 from unknown (null)',()=>{
+  const pZero={
+    ...p,id:'a',
+    issues:{ok:true,value:[{author:'xudukongju',title:'self note'}]},
+    traffic:{views_14d:0,uniques_14d:0,referrers_14d:[],external_referrers_14d:[]}
+  };
+  const pWithExt={
+    ...p,id:'b',
+    issues:{ok:true,value:[{author:'visitor1',title:'bug'},{author:'xudukongju',title:'plan'},{author:'visitor2',title:'feat'}]},
+    traffic:{
+      views_14d:12,uniques_14d:8,
+      referrers_14d:[
+        {referrer:'github.com',count:4,uniques:3},
+        {referrer:'news.ycombinator.com',count:5,uniques:4},
+        {referrer:'lobste.rs',count:2,uniques:2}
+      ],
+      external_referrers_14d:[
+        {referrer:'news.ycombinator.com',count:5,uniques:4},
+        {referrer:'lobste.rs',count:2,uniques:2}
+      ]
+    }
+  };
+  const pUnknown={...p,id:'c',issues:{ok:false,value:null},traffic:null};
+  assert.equal(projectExternalIssues(pZero,'xudukongju'),0);
+  assert.equal(projectExternalIssues(pWithExt,'xudukongju'),2);
+  assert.equal(projectExternalIssues(pUnknown,'xudukongju'),null);
+  assert.deepEqual(externalIssuesSummary([pZero,pWithExt],'xudukongju'),{count:2,hasMissing:false});
+  assert.deepEqual(externalIssuesSummary([pZero,pUnknown],'xudukongju'),{count:null,hasMissing:true});
+
+  assert.equal(projectTraffic(pUnknown),null);
+  const sumKnown=trafficSummary([pZero,pWithExt]);
+  assert.equal(sumKnown.views14d,12);
+  assert.equal(sumKnown.uniques14d,8);
+  assert.equal(sumKnown.externalReferrerDomains,2);
+  assert.equal(sumKnown.externalReferrerUniques,6);
+  assert.equal(sumKnown.externalReferrerList[0].referrer,'news.ycombinator.com');
+  const sumPartial=trafficSummary([pZero,pUnknown]);
+  assert.equal(sumPartial.views14d,null);
+  assert.equal(sumPartial.uniques14d,null);
+  assert.equal(sumPartial.externalReferrerDomains,null);
+  assert.equal(sumPartial.syncedCount,1);
+  assert.equal(sumPartial.missingCount,1);
+});
+test('sync-traffic filters github.com and raw.githubusercontent.com and writes data/traffic.json',()=>{
+  const filtered=filterExternalReferrers([
+    {referrer:'github.com',count:10,uniques:5},
+    {referrer:'RAW.GITHUBUSERCONTENT.COM',count:2,uniques:1},
+    {referrer:'news.ycombinator.com',count:30,uniques:25}
+  ]);
+  assert.deepEqual(filtered,[{referrer:'news.ycombinator.com',count:30,uniques:25}]);
+  const norm=normalizeRepoTraffic({count:7,uniques:4},[
+    {referrer:'github.com',count:2,uniques:2},
+    {referrer:'reddit.com',count:5,uniques:3}
+  ]);
+  assert.equal(norm.views_14d,7);
+  assert.equal(norm.uniques_14d,4);
+  assert.equal(norm.referrers_14d.length,2);
+  assert.deepEqual(norm.external_referrers_14d,[{referrer:'reddit.com',count:5,uniques:3}]);
+
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'obs-traffic-'));
+  try{
+    fs.mkdirSync(path.join(tmp,'data'));
+    fs.writeFileSync(path.join(tmp,'data','registry.json'),JSON.stringify({
+      schema:1,account:'xudukongju',timezone:'Asia/Shanghai',
+      projects:[{id:'p1',repo:'xudukongju/p1'}]
+    }));
+    const payload=syncTraffic({
+      root:tmp,
+      now:'2026-12-16T01:00:00.000Z',
+      api:p=>{
+        if(p==='repos/xudukongju/p1/traffic/views')return {count:4,uniques:2,views:[]};
+        if(p==='repos/xudukongju/p1/traffic/popular/referrers')return [{referrer:'github.com',count:1,uniques:1},{referrer:'juejin.cn',count:3,uniques:2}];
+        throw Error('unexpected '+p);
+      }
+    });
+    const written=JSON.parse(fs.readFileSync(path.join(tmp,'data','traffic.json'),'utf8'));
+    assert.deepEqual(written,payload);
+    assert.equal(written.synced_at,'2026-12-16T01:00:00.000Z');
+    assert.equal(written.repos['xudukongju/p1'].views_14d,4);
+    assert.equal(written.repos['xudukongju/p1'].uniques_14d,2);
+    assert.deepEqual(written.repos['xudukongju/p1'].external_referrers_14d,[{referrer:'juejin.cn',count:3,uniques:2}]);
+  }finally{
+    fs.rmSync(tmp,{recursive:true,force:true});
+  }
 });

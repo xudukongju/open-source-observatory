@@ -1,14 +1,17 @@
 import {
   states,distributionStates,distributionKinds,sources,feedback,total,downloads,
+  projectExternalIssues,externalIssuesSummary,projectTraffic,trafficSummary,
   projectNpm,npmSummary,projectDistributions,distributionSummary,chartScale,
   freshness,formatAge,slimSnapshotForCache,nextPollDelay,matches,escapeHtml as e,safeUrl,validate
 } from './model.js';
 const endpoint='/api/snapshot';
 const $=id=>document.getElementById(id), num=x=>x==null?'—':new Intl.NumberFormat('zh-CN').format(x);
+const knownValueHtml=x=>x==null?'<span class="value-unknown">未知</span>':e(num(x));
+const knownStatHtml=x=>x==null?'<b class="stat-unknown">未知</b>':`<b>${e(num(x))}</b>`;
 const date=(s,full=false)=>s?new Intl.DateTimeFormat('zh-CN',{timeZone:'Asia/Shanghai',month:'2-digit',day:'2-digit',...(full?{year:'numeric',hour:'2-digit',minute:'2-digit'}:{})}).format(new Date(s)):'尚无成功采集';
 const link=(url,text,cls='')=>`<a class="${cls}" href="${e(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${e(text)} ↗</a>`;
 const empty=(title,text='')=>`<div class="empty"><strong>${e(title)}</strong>${e(text)}</div>`;
-let data=null, transport='loading', requestBusy=false, failCount=0, pollTimer=null, chartMetric='npm_7d', userPickedMetric=false, userPickedChartProject=false;
+let data=null, transport='loading', requestBusy=false, failCount=0, pollTimer=null, chartMetric='stars', userPickedMetric=false, userPickedChartProject=false;
 const selection=()=>({query:$('search').value,project:$('project').value});
 function selected(){const {query,project}=selection();return data.projects.filter(p=>(project==='all'||p.id===project)&&matches([p.title,p.summary,p.repo,p.packages,p.distributions],query))}
 function releaseSelected(){const {query,project}=selection();return data.releases.filter(r=>(project==='all'||r.project===project)&&matches(r,query))}
@@ -18,6 +21,7 @@ function status(){
   const f=freshness(data), ageText=formatAge(f.age);
   $('sync-status').className='sync-status'+(f.stale||f.failed.length||transport!=='remote'?' warning':'');
   let text=`数据采集于 ${date(data.generated_at,true)}（北京时间） · 计划每 15 分钟采集`;
+  if(data.traffic_synced_at)text+=` · Traffic 同步于 ${date(data.traffic_synced_at,true)}`;
   if(transport==='fallback')text=`当前无法读取云端快照，正在展示随站发布的兜底快照（距今约 ${ageText}）。`+text;
   else if(transport==='cache')text=`云端读取失败，保留本地最后成功快照（距今约 ${ageText}）。`+text;
   else if(transport==='retained')text='刷新失败，保留上次快照。'+text;
@@ -50,32 +54,52 @@ function adoptionHtml(p){
   if(note.length<=48)return `<div class="adoption">${label} · ${e(note)}</div>`;
   return `<details class="adoption adoption-details"><summary>${label} · 查看遥测与说明</summary><p>${e(note)}</p></details>`;
 }
+function renderStrategy(){
+  const banner=$('strategy-banner');
+  const s=data?.strategy;
+  if(!s||typeof s!=='object'||(!s.headline&&!s.north_star&&!s.legacy_policy)){
+    banner.hidden=true;
+    banner.innerHTML='';
+    return;
+  }
+  banner.hidden=false;
+  const focusRepo=s.focus?.repo?`<span class="strategy-repo">${e(s.focus.repo)}</span>`:'';
+  const updated=s.updated_at?`<span class="strategy-date">${e(s.updated_at)} 起执行</span>`:'';
+  banner.innerHTML=`<div class="strategy-main"><div class="strategy-top"><span class="strategy-tag">当前聚焦策略</span>${focusRepo}${updated}</div>${s.headline?`<strong>${e(s.headline)}</strong>`:''}${s.legacy_policy?`<p>${e(s.legacy_policy)}</p>`:''}</div>${s.north_star?`<div class="strategy-goal"><span class="eyebrow">NORTH STAR</span><span>${e(s.north_star)}</span></div>`:''}`;
+}
 function projectCardHtml(p){
   const npm=projectNpm(p);
+  const traffic=projectTraffic(p);
+  const extIssues=projectExternalIssues(p,data.account);
   const dists=projectDistributions(p);
+  const frozenBadge=p.maintenance==='frozen'?'<span class="badge badge-frozen">冻结留守</span>':'';
   const npmBadge=npm
     ?(npm.published&&npm.latestVersion
-      ?`<span class="badge npm-live">npm v${e(npm.latestVersion)}</span>`
+      ?`<span class="badge npm-pending">npm v${e(npm.latestVersion)}</span>`
       :(!npm.published&&npm.downloads7d!==null?'<span class="badge npm-pending">npm 待发布</span>':''))
     :'';
-  const statsHtml=npm
-    ?`<div class="project-stats has-npm">
-        <div>${npm.published?`<b>${num(npm.downloads7d)}</b>`:(npm.downloads7d===null?'<b>—</b>':'<b class="stat-muted">待发布</b>')}<span>npm 7d${npm.published&&npm.latestVersion?` · v${e(npm.latestVersion)}`:''}</span></div>
-        <div>${npm.published?`<b>${num(npm.downloads30d)}</b>`:'<b class="stat-muted">—</b>'}<span>npm 30d</span></div>
-        <div><b>${num(p.metrics.value?.stargazers_count)}</b><span>Stars</span></div>
-        <div><b>${num(p.metrics.value?.forks_count)}</b><span>Forks</span></div>
-        <div class="stat-sub">发行资产下载 ${num(downloads(p))} · 含自测</div>
-        ${adoptionHtml(p)}
-      </div>`
-    :`<div class="project-stats">
-        <div><b>${num(p.metrics.value?.stargazers_count)}</b><span>Stars</span></div>
-        <div><b>${num(p.metrics.value?.forks_count)}</b><span>Forks</span></div>
-        <div><b>${num(downloads(p))}</b><span>资产下载 · 含自测</span></div>
-        ${adoptionHtml(p)}
-      </div>`;
+  const referrersText=!traffic
+    ?'外部引流域名：未知（未同步 Owner Traffic）'
+    :(traffic.externalReferrers14d.length
+      ?`外部引流域名：${traffic.externalReferrers14d.map(r=>`${r.referrer}（${num(r.uniques)} 独立 / ${num(r.count)} 次）`).join(' · ')}`
+      :'外部引流域名：0（已排除 github.com / raw.githubusercontent.com）');
+  const trafficSyncNote=data.traffic_synced_at?` · 同步 ${date(data.traffic_synced_at,true)}`:'';
+  const assetDl=downloads(p);
+  const secondaryLine=npm
+    ?`次级参考 · npm 7d ${npm.published?num(npm.downloads7d):(npm.downloads7d===null?'未知':'待发布')} / 30d ${npm.published?num(npm.downloads30d):(npm.downloads30d===null?'未知':'—')}（含发版与镜像脉冲，非独立用户） · 发行资产下载 ${assetDl==null?'未知':num(assetDl)}`
+    :`次级参考 · 发行资产下载 ${assetDl==null?'未知':num(assetDl)}（含自测，非独立用户）`;
+  const statsHtml=`<div class="project-stats honest-grid">
+      <div>${knownStatHtml(p.metrics?.value?.stargazers_count)}<span>Stars</span></div>
+      <div>${knownStatHtml(p.metrics?.value?.forks_count)}<span>Forks</span></div>
+      <div>${knownStatHtml(extIssues)}<span>外部 Issues</span></div>
+      <div>${knownStatHtml(traffic?.uniques14d)}<span>14d 独立访客${traffic?` · ${e(num(traffic.views14d))} 浏览`:''}</span></div>
+      <div class="stat-referrers">${e(referrersText + (traffic?trafficSyncNote:''))}</div>
+      <div class="stat-secondary">${e(secondaryLine)}</div>
+      ${adoptionHtml(p)}
+    </div>`;
   return `<article class="project-card">
     <div>
-      <div class="project-header"><h3>${e(p.title)}</h3><span class="badge">${e(p.stage)}</span>${npmBadge}</div>
+      <div class="project-header"><h3>${e(p.title)}</h3><span class="badge">${e(p.stage)}</span>${frozenBadge}${npmBadge}</div>
       <p>${e(p.summary)}</p>
       <div class="project-links">${link('https://github.com/'+p.repo,'查看仓库')}${link('https://github.com/'+p.repo+'/issues','Issues')}${npm?.published&&npm.url?link(npm.url,'npm'):''}<a href="#feedback">反馈与跟进 ↗</a></div>
       ${dists.length?`<div class="dist-strip" aria-label="生态与分发状态">${dists.map(distPillHtml).join('')}</div>`:''}
@@ -121,7 +145,7 @@ function syncChartToggle(){
   document.querySelectorAll('#chart-metric button').forEach(btn=>{
     btn.setAttribute('aria-pressed',btn.dataset.metric===chartMetric?'true':'false');
   });
-  $('chart-legend').innerHTML=`<span class="legend-line"></span>${chartMetric==='npm_7d'?'npm 近 7 天下载 · 实测快照':'GitHub Stars · 实测快照'}`;
+  $('chart-legend').innerHTML=`<span class="legend-line"></span>${chartMetric==='npm_7d'?'npm 近 7 天下载 · 含发版与镜像脉冲，非独立用户':'GitHub Stars · 实测快照'}`;
 }
 function renderChart(){
   if(!data)return;
@@ -165,6 +189,7 @@ function renderChart(){
 function render(){
   if(!data)return;
   status();
+  renderStrategy();
   const ps=selected(),rs=releaseSelected().filter(r=>r.status==='published').sort((a,b)=>b.date.localeCompare(a.date)),ts=followSelected();
   const {project,query}=selection();
   const scopedProjects=data.projects.filter(p=>project==='all'||p.id===project);
@@ -173,21 +198,38 @@ function render(){
   const incomplete=ps.some(p=>!p.issues?.ok||p.promotions.some(s=>!s.ok));
   const npmSum=npmSummary(ps);
   const distSum=distributionSummary(ps);
-  const npmNote=npmSum.totalCount
-    ?`30 天累计 ${num(npmSum.downloads30d)} · 已发 ${npmSum.publishedCount}/${npmSum.totalCount} 包${npmSum.hasFailure?' · 部分源异常':''}`
-    :'所选项目暂无 npm 包登记';
+  const tSum=trafficSummary(ps);
+  const extIssues=externalIssuesSummary(ps,data.account);
+  const starsTotal=total(ps,'stargazers_count');
+  const forksTotal=total(ps,'forks_count');
+  const trafficNote=tSum.uniques14d!==null
+    ?`14 天浏览 ${num(tSum.views14d)} · 同步于 ${data.traffic_synced_at?date(data.traffic_synced_at,true):'时间未知'}`
+    :(tSum.syncedCount>0?`已同步 ${tSum.syncedCount}/${ps.length} 仓（缺 ${tSum.missingCount} 仓） · 0 与未知不混计`:'尚未同步 Owner Traffic（需本机 gh 同步）');
+  const refNote=tSum.externalReferrerDomains===null
+    ?'尚未同步外部引流域名（排除 github.com）'
+    :(tSum.externalReferrerDomains===0
+      ?'近 14 天无外部站引流（已排除 github.com）'
+      :`${tSum.externalReferrerList.slice(0,3).map(r=>r.referrer).join(' · ')}（共 ${num(tSum.externalReferrerUniques)} 独立访客）`);
   const distValueHtml=`${e(num(distSum.merged))}<span class="metric-slash">/</span>${e(num(distSum.open))}`;
   const distNote=distSum.total
     ?`上游已合入 / 已提交待审${distSum.closed?` · ${distSum.closed} 已关闭`:''}${distSum.hasFailure?' · 部分源异常':''}`
     :'所选项目暂无外部 PR';
   const cards=[
-    ['维护项目',e(num(ps.length)),'已登记的交付项目','◫'],
-    ['npm 近 7 天下载',e(num(npmSum.downloads7d)),npmNote,'↓'],
-    ['生态分发 PR',distValueHtml,distNote,'⇄'],
-    ['GitHub Stars',e(num(total(ps,'stargazers_count'))),'关注信号，不代表真实使用','☆'],
-    ['待处理',e(num(pending+openTasks)),`${pending} 条待回复 · ${openTasks} 项跟进${incomplete?' · 部分来源异常':''}`,'↳']
+    ['GitHub Stars',knownValueHtml(starsTotal),`Forks ${forksTotal==null?'未知':num(forksTotal)} · 维护 ${ps.length} 个项目`,'☆'],
+    ['14 天独立访客',knownValueHtml(tSum.uniques14d),trafficNote,'◎'],
+    ['外部引流域名',knownValueHtml(tSum.externalReferrerDomains),refNote,'↗'],
+    ['外部 Issues',knownValueHtml(extIssues.count),`${pending} 条待回复 · ${openTasks} 项待跟进${incomplete?' · 部分来源异常':''}`,'↳'],
+    ['生态分发 PR',distValueHtml,distNote,'⇄']
   ];
   $('metrics').innerHTML=cards.map(([label,valueHtml,note,icon])=>`<div class="metric"><div class="metric-label">${e(label)}<span class="metric-icon">${icon}</span></div><div class="metric-value">${valueHtml}</div><div class="metric-note">${e(note)}</div></div>`).join('');
+  const npmStrip=$('npm-secondary-strip');
+  if(npmSum.totalCount){
+    npmStrip.hidden=false;
+    npmStrip.innerHTML=`<span class="secondary-tag">次级参考</span><span>npm 累计下载（已发 ${npmSum.publishedCount}/${npmSum.totalCount} 包）：近 7 天 <b>${npmSum.downloads7d==null?'未知':e(num(npmSum.downloads7d))}</b> · 近 30 天 <b>${npmSum.downloads30d==null?'未知':e(num(npmSum.downloads30d))}</b></span><span class="secondary-caveat">含发版与镜像脉冲，非独立用户${npmSum.hasFailure?' · 部分源异常':''}</span>`;
+  }else{
+    npmStrip.hidden=true;
+    npmStrip.innerHTML='';
+  }
   $('next-actions').innerHTML=ts.filter(t=>t.status!=='done').slice(0,3).map(t=>taskHtml(t,true)).join('')||empty('当前没有待跟进事项','新增反馈会显示在反馈页。');
   $('project-count').textContent=`${ps.length} 个项目`;
   $('projects').innerHTML=ps.map(projectCardHtml).join('')||empty('没有匹配的项目','试试清空搜索或切换项目。');
@@ -226,7 +268,8 @@ function render(){
   $('promotions').innerHTML=scopedProjects.flatMap(p=>p.promotions.map(s=>({...s,project:p.id}))).filter(s=>matches(s,query)).map(s=>s.value?`<article class="promotion"><span class="eyebrow">${e(s.value.channel)}</span><h3>${link(s.value.url,s.value.title)}</h3><p>${e(s.project)} · 已核验发布 · ${e(date(s.observed_at,true))} 采集${!s.ok?' · 来源异常，显示旧快照':''}</p><div class="numbers"><span><b>${num(s.value.upvotes)}</b>点赞 · 可能含作者</span><span><b>${num(s.value.comment_count)}</b>评论与回复</span></div></article>`:`<div class="empty">${e(s.key)} 采集失败，暂无成功数据</div>`).join('')||empty('暂无匹配的推广记录');
   $('nav-releases').textContent=data.releases.filter(r=>r.status==='published').length;
   $('nav-feedback').textContent=data.projects.flatMap(feedback).filter(f=>f.state==='needs_reply').length+data.followups.filter(t=>t.status!=='done').length;
-  $('source-details').innerHTML=data.projects.flatMap(p=>sources(p).map(s=>`<div class="source-row"><strong>${e(p.title)} · ${e(s.name)}</strong><span>${s.ok?'采集成功':'采集失败'} · 最后成功：${e(date(s.observed_at,true))}</span>${s.error?`<span class="error-label">${e(s.error)}</span>`:''}</div>`)).join('');
+  const trafficSourceRow=`<div class="source-row"><strong>GitHub 14 天 Traffic · Owner 同步</strong><span>${data.traffic_synced_at?`已同步 · 同步时间：${e(date(data.traffic_synced_at,true))}`:'尚未同步 · 页面显示为“未知”'}</span></div>`;
+  $('source-details').innerHTML=trafficSourceRow+data.projects.flatMap(p=>sources(p).map(s=>`<div class="source-row"><strong>${e(p.title)} · ${e(s.name)}</strong><span>${s.ok?'采集成功':'采集失败'} · 最后成功：${e(date(s.observed_at,true))}</span>${s.error?`<span class="error-label">${e(s.error)}</span>`:''}</div>`)).join('');
   renderChart();
 }
 function install(next){
@@ -237,10 +280,8 @@ function install(next){
   $('project').innerHTML='<option value="all">全部项目</option>'+data.projects.map(p=>`<option value="${e(p.id)}">${e(p.title)}</option>`).join('');
   $('chart-project').innerHTML=data.projects.map(p=>`<option value="${e(p.id)}">${e(p.title)}</option>`).join('');
   $('project').value=data.projects.some(p=>p.id===old)?old:'all';
-  const preferredNpm=data.projects.find(p=>projectNpm(p)?.published)||data.projects.find(p=>projectNpm(p));
-  if(!userPickedMetric)chartMetric=preferredNpm?'npm_7d':'stars';
+  if(!userPickedMetric)chartMetric='stars';
   if(userPickedChartProject&&data.projects.some(p=>p.id===chart))$('chart-project').value=chart;
-  else if(preferredNpm)$('chart-project').value=preferredNpm.id;
   else if(data.projects.some(p=>p.id===chart))$('chart-project').value=chart;
   render();
 }

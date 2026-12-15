@@ -23,6 +23,7 @@ function kv(initial={}){
  };
 }
 function fakeFetch(url){
+ if(url===ROOT+'traffic.json') return Promise.resolve(new Response('Not Found',{status:404}));
  if(url.startsWith(ROOT)) return Promise.resolve(Response.json({'registry.json':registry,'releases.json':ledger,'snapshot.json':empty}[url.slice(ROOT.length)]));
  return api(url.slice('https://api.github.com/'.length)).then(Response.json);
 }
@@ -415,16 +416,18 @@ test('batched GraphQL distributions rate limit does not amplify via REST fallbac
  assert.match(snap.projects[0].distribution_status[1].error,/限流/);
 });
 
-test('real data/registry.json fits well within Cloudflare Worker subrequest budget (<= 32 HTTP fetches, O(1) distribution scaling)',async()=>{
+test('real data/registry.json fits well within Cloudflare Worker subrequest budget (<= 34 HTTP fetches, O(1) distribution scaling) and merges traffic + strategy',async()=>{
  const realRegistry=JSON.parse(fs.readFileSync(new URL('../data/registry.json',import.meta.url),'utf8'));
  const realLedger=JSON.parse(fs.readFileSync(new URL('../data/releases.json',import.meta.url),'utf8'));
- function runBudget(reg){
+ const realTraffic=JSON.parse(fs.readFileSync(new URL('../data/traffic.json',import.meta.url),'utf8'));
+ function runBudget(reg,trafficResponse='ok'){
   let httpCalls=0;
   const mockFetch=async(url,opts)=>{
    httpCalls++;
    if(url===ROOT+'registry.json') return Response.json(reg);
    if(url===ROOT+'releases.json') return Response.json(realLedger);
    if(url===ROOT+'snapshot.json') return Response.json(empty);
+   if(url===ROOT+'traffic.json') return trafficResponse==='404'?new Response('Not Found',{status:404}):Response.json(realTraffic);
    if(url.startsWith('https://api.npmjs.org/downloads/point/')){
     return Response.json({'ctx-surgeon':{downloads:495,start:'2026-12-01',end:'2026-12-07'},'wrangler-local-mcp':{downloads:349,start:'2026-12-01',end:'2026-12-07'},policywhy:null,difftruth:null,worktreeradar:null});
    }
@@ -458,13 +461,25 @@ test('real data/registry.json fits well within Cloudflare Worker subrequest budg
   const env={OBSERVATORY:kv(),GITHUB_READ_TOKEN:'test-secret'};
   return scheduledRun({scheduledTime:Date.parse(checked)},env,mockFetch,{now:checked,retryDelayMs:0}).then(async()=>({
    httpCalls,
-   health:await env.OBSERVATORY.get('health')
+   health:await env.OBSERVATORY.get('health'),
+   snapshot:await env.OBSERVATORY.get('snapshot')
   }));
  }
- const baseline=await runBudget(realRegistry);
+ const baseline=await runBudget(realRegistry,'ok');
  assert.equal(baseline.health.status,'ok');
  assert.equal(baseline.health.source_failures,0);
- assert.equal(baseline.httpCalls,33,`expected 33 HTTP subrequests (9 projects incl. actburn and edgebudget npm package, well under the 50-subrequest Worker limit), got ${baseline.httpCalls}`);
+ assert.equal(baseline.httpCalls,34,`expected 34 HTTP subrequests (9 projects + traffic.json, well under the 50-subrequest Worker limit), got ${baseline.httpCalls}`);
+ assert.equal(baseline.snapshot.traffic_synced_at,realTraffic.synced_at);
+ assert.equal(baseline.snapshot.strategy?.focus?.repo,'xudukongju/ghalens');
+ assert.ok(baseline.snapshot.projects.every(p=>p.traffic&&typeof p.traffic.uniques_14d==='number'));
+ // Missing/404 traffic.json degrades gracefully to null without source_failures
+ const missingTraffic=await runBudget(realRegistry,'404');
+ assert.equal(missingTraffic.health.status,'ok');
+ assert.equal(missingTraffic.health.source_failures,0);
+ assert.equal(missingTraffic.snapshot.traffic_synced_at,null);
+ assert.ok(missingTraffic.snapshot.projects.every(p=>p.traffic===null));
+ // Substantive change detects traffic & strategy updates
+ assert.equal(hasSubstantiveChange(missingTraffic.snapshot,baseline.snapshot),true);
 
  // Adding 12 more unfrozen external PR/Issue entries must consume 0 extra HTTP subrequests
  const expanded=structuredClone(realRegistry);
@@ -478,7 +493,7 @@ test('real data/registry.json fits well within Cloudflare Worker subrequest budg
    url:`https://github.com/external/list-${i}/${i%2===0?'issues':'pull'}/${100+i}`
   });
  }
- const withTwelveMore=await runBudget(expanded);
+ const withTwelveMore=await runBudget(expanded,'ok');
  assert.equal(withTwelveMore.health.status,'ok');
  assert.equal(withTwelveMore.health.source_failures,0);
  assert.equal(withTwelveMore.httpCalls,baseline.httpCalls,'12 extra PR/Issues must add 0 subrequests');
