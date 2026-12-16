@@ -874,13 +874,13 @@
     {
       "id": "sqlite-utils-json-truncate-scalar",
       "project": "跨领域上游贡献",
-      "status": "watching",
+      "status": "done",
       "title": "sqlite-utils：快照刷新拒绝无效 JSON，同时允许有效空数组",
       "owner": "sqlite-utils维护者（审查）／运营助手（响应）",
       "due": "2026-12-17",
       "source": "https://github.com/simonw/sqlite-utils/pull/979",
-      "note": "4.2.2 会把空字符串当空集合清除数据。原生输入边界修复后拒绝标量、保留旧行/索引，合法空数组仍可清空、修正后刷新成功。真实固定源码下载110项通过，待上游审核。 12-04到期读回：仍开放，无新评论或审查，不重复催促。 12-10 到期读回（GitHub API 实测）：仍 open、0 新维护者回复；保持静默观察不催促，下次读回 2026-12-17。",
-      "updated_at": "2026-12-10T23:45:00+08:00"
+      "note": "4.2.2 会把空字符串当空集合清除数据。原生输入边界修复后拒绝标量、保留旧行/索引，合法空数组仍可清空、修正后刷新成功。真实固定源码下载110项通过，待上游审核。 12-04到期读回：仍开放，无新评论或审查，不重复催促。 12-10 到期读回（GitHub API 实测）：仍 open、0 新维护者回复；保持静默观察不催促，下次读回 2026-12-17。 12-16 静默巡检读回（GitHub API 实测）：PR 已于 2026-12-10T22:54:40Z 由上游合并（merged=true）。合并时间早于此前 12-10 到期读回记录，按实际 API 状态如实纠正为已合入；保持静默，不重复催促。",
+      "updated_at": "2026-12-16"
     },
     {
       "id": "dlt-orjson-bigint-handoff",
@@ -907,13 +907,13 @@
     {
       "id": "fastavro-union-int-precision",
       "project": "跨领域上游贡献",
-      "status": "watching",
+      "status": "done",
       "title": "fastavro：union 中 double/float 在前时对整数优先精确 int/long 分支",
       "owner": "fastavro 维护者（审查）/ 运营助手（响应）",
       "due": "2026-12-17",
       "source": "https://github.com/fastavro/fastavro/pull/930",
-      "note": "修复 #924：union 中 double/float 先于 long/int 时未加标签整数被静默舍入（2^53+1 变 9007199254740992.0）。在 _write_py.py 与 _write.pyx 对称优先范围内纯 int/long（排除 bool 与 date/timestamp 等 logicalType），保留 float->double 升级与显式 tuple 标签，并如实披露容器 reader 既有读侧 promotion。Cython/纯 Python 逐字节一致，800 passed/11 skipped 与固定下载复验通过；上游 CI 处 action_required 待审批，不计发行或采用。 12-10 到期读回（GitHub API 实测）：仍 open、0 新维护者回复；mergeable_state=unstable 经核对 check-runs 为等待维护者批准首次贡献者 CI / automerge skipped，并非代码报错；保持静默观察不催促，下次读回 2026-12-17。",
-      "updated_at": "2026-12-10T23:45:00+08:00"
+      "note": "修复 #924：union 中 double/float 先于 long/int 时未加标签整数被静默舍入（2^53+1 变 9007199254740992.0）。在 _write_py.py 与 _write.pyx 对称优先范围内纯 int/long（排除 bool 与 date/timestamp 等 logicalType），保留 float->double 升级与显式 tuple 标签，并如实披露容器 reader 既有读侧 promotion。Cython/纯 Python 逐字节一致，800 passed/11 skipped 与固定下载复验通过；上游 CI 处 action_required 待审批，不计发行或采用。 12-10 到期读回（GitHub API 实测）：仍 open、0 新维护者回复；mergeable_state=unstable 经核对 check-runs 为等待维护者批准首次贡献者 CI / automerge skipped，并非代码报错；保持静默观察不催促，下次读回 2026-12-17。 12-16 静默巡检读回（GitHub API 实测）：PR 已于 2026-12-10T15:26:18Z 由上游合并（merged=true）。合并时间早于此前 12-10 到期读回记录，按实际 API 状态如实纠正为已合入；保持静默，不重复催促。",
+      "updated_at": "2026-12-16"
     },
     {
       "id": "ctx-surgeon-v02-launch",
