@@ -619,6 +619,17 @@
   ],
   "followups": [
     {
+      "id": "wrangler-mcp-pr6-tensorblock-badge",
+      "project": "wrangler-local-mcp",
+      "title": "处置外部 PR #6：TensorBlock MCP Index badge 添加请求",
+      "status": "pending",
+      "owner": "xudukongju（需用户判断）",
+      "due": "2026-12-24",
+      "source": "https://github.com/xudukongju/wrangler-local-mcp/pull/6",
+      "note": "2026-12-17 巡检发现：TensorBlock/awesome-mcp-servers 维护者 wilsonccccc 于 2026-12-16 06:29Z 对 wrangler-local-mcp 提入站 PR #6（README badge 营销），同时产生本组合首个外部 fork。性质为 badge 推广而非实质代码贡献；按存量冻结仓库不外发/不代用户合并的规则保持 open 未动，留给用户决定接受、关闭或忽略。npm 侧 934 次/周下载无对应外部 adoption 证据新增。",
+      "updated_at": "2026-12-17T01:12:00Z"
+    },
+    {
       "id": "first-release-feedback",
       "project": "skill-artifact-check",
       "title": "回访首发讨论与安装反馈",

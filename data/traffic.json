@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "synced_at": "2026-12-16T01:10:09.978Z",
+  "synced_at": "2026-12-17T01:09:28.519Z",
   "repos": {
     "xudukongju/skill-artifact-check": {
       "views_14d": 0,
@@ -9,38 +9,55 @@
       "external_referrers_14d": []
     },
     "xudukongju/calendar-occurrence-audit": {
-      "views_14d": 0,
-      "uniques_14d": 0,
+      "views_14d": 1,
+      "uniques_14d": 1,
       "referrers_14d": [],
       "external_referrers_14d": []
     },
     "xudukongju/ctx-surgeon": {
-      "views_14d": 3,
-      "uniques_14d": 3,
+      "views_14d": 4,
+      "uniques_14d": 4,
       "referrers_14d": [],
       "external_referrers_14d": []
     },
     "xudukongju/wrangler-local-mcp": {
-      "views_14d": 4,
+      "views_14d": 5,
       "uniques_14d": 3,
       "referrers_14d": [],
       "external_referrers_14d": []
     },
     "xudukongju/policywhy": {
-      "views_14d": 2,
-      "uniques_14d": 2,
+      "views_14d": 4,
+      "uniques_14d": 4,
       "referrers_14d": [],
       "external_referrers_14d": []
     },
     "xudukongju/difftruth": {
-      "views_14d": 0,
-      "uniques_14d": 0,
-      "referrers_14d": [],
-      "external_referrers_14d": []
+      "views_14d": 2,
+      "uniques_14d": 2,
+      "referrers_14d": [
+        {
+          "referrer": "darsycertificationconsumer-wu2.azurewebsites.net",
+          "count": 1,
+          "uniques": 1
+        },
+        {
+          "referrer": "github.com",
+          "count": 1,
+          "uniques": 1
+        }
+      ],
+      "external_referrers_14d": [
+        {
+          "referrer": "darsycertificationconsumer-wu2.azurewebsites.net",
+          "count": 1,
+          "uniques": 1
+        }
+      ]
     },
     "xudukongju/worktreeradar": {
-      "views_14d": 1,
-      "uniques_14d": 1,
+      "views_14d": 3,
+      "uniques_14d": 2,
       "referrers_14d": [
         {
           "referrer": "github.com",
@@ -51,8 +68,8 @@
       "external_referrers_14d": []
     },
     "xudukongju/actburn": {
-      "views_14d": 5,
-      "uniques_14d": 2,
+      "views_14d": 6,
+      "uniques_14d": 3,
       "referrers_14d": [
         {
           "referrer": "github.com",
