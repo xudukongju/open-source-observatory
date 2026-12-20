@@ -617,6 +617,45 @@
       ],
       "external_adoption": null,
       "follow_up": "2026-12-15 实态：npm 7d downloads 503（升级前基线），14d clones 196（unique 88），0⭐/0 forks/0 pure issues；Dependabot 2 个 PR 实查为 actions/checkout 4.4.0→7.0.1 与 actions/setup-node 4.4.0→7.2.0 major 跨代升级，按红线跳过（0 合入）；hesreallyhim/awesome-claude-code（60,042★）严格限一次提 1 条，须待 ctx-surgeon（12-19 提交）结案后再接力提 policywhy。"
+    },
+    {
+      "date": "2026-12-20",
+      "project": "ghalens",
+      "version": "0.1.0",
+      "status": "published",
+      "problem": "GitHub Actions 官方日志页在超过 10,000 行时严重卡顿、折叠步骤下无法跨步正则搜索、ANSI 配色残缺、多 Matrix Job 需来回切页，且排查 CI 突然变红或变慢时缺乏与同分支上一绿灯运行的直接差异对比",
+      "new_explanation": "将完整 CI 日志诊断工作台直接嵌入 GitHub Actions Job 页内（Shadow DOM 隔离 + 最小权限仅 https://github.com/* + credentials: same-origin 直连日志存储），同时构建同源零安装 GitHub Pages Playground：支持 20 万行虚拟滚动与真彩 ANSI、跨步与多 Matrix 检索、多语言报错锚点抽屉、DOM 精确耗时瀑布与同分支严格早于当前运行的 Diff vs Last Green。",
+      "repo": "https://github.com/xudukongju/ghalens",
+      "release": "https://github.com/xudukongju/ghalens/releases/tag/v0.1.0",
+      "ci": "https://github.com/xudukongju/ghalens/actions/runs/50570283787",
+      "evidence": "operations/research/2026-12-15-flagship-gap-scout.md",
+      "acceptance": "本地与 CI（Run #50570283787，Node 22/24 双矩阵全绿）14 个测试文件 69/69 用例通过；登录态 Chrome 实机探测校准 GitHub Actions 日志与 React SSR embeddedData 协议；非作者独立对抗审查（gpt-6.3-astra）经两轮 Chrome ZIP 成品脚本复测关闭 B1-B4/B2-R1/S2-R1/S1-S13 后终审 APPROVE—READY；GitHub Pages Deploy #50570283704 全绿且 https://xudukongju.github.io/ghalens/ 实测 HTTP/2 200；Release v0.1.0 附 ghalens-0.1.0-chrome.zip（154,029 B，sha256 941cee61...）、ghalens-0.1.0-firefox.zip（154,090 B，sha256 dede9d01...）与 SHA256SUMS.txt；三端产物均随附 LICENSE 与 THIRD_PARTY_NOTICES.txt，权限严格仅 https://github.com/*；HEAD c4286dd，8 Topics；Firefox AMO 与 Microsoft Edge Add-ons 均已免费提交审核",
+      "promotion": [
+        {
+          "url": "https://github.com/xudukongju/ghalens/releases/tag/v0.1.0",
+          "channel": "GitHub Public Repo + Release v0.1.0（Chrome MV3 + Firefox MV2 zip + SHA256SUMS）+ 8 Topics",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://xudukongju.github.io/ghalens/",
+          "channel": "GitHub Pages Live Playground（零安装 20MB / 200k 行演示）",
+          "status": "published_verified"
+        },
+        {
+          "url": "https://addons.mozilla.org/en-US/firefox/addon/ghalens/",
+          "channel": "Firefox Add-ons (AMO, ghalens@xudukongju.dev, v0.1.0 + sources zip + 3x 1280x800 screenshots)",
+          "status": "submitted_pending_review",
+          "note": "2026-12-20 提交 On this site 公开上架审核（version id 6891607，状态 Awaiting Review）"
+        },
+        {
+          "url": "https://partner.microsoft.com/en-us/dashboard/microsoftedge/711c1411-c15d-4bab-9907-bd782a955e02/packages/dashboard",
+          "channel": "Microsoft Edge Add-ons (Store ID 0RDCKGR8Q7DJ, CRX ID gonkfadbbdnificdgehoaidlknnkifkg, v0.1.0)",
+          "status": "submitted_pending_review",
+          "note": "2026-12-20 免费提交公开上架审核（Product ID 711c1411-c15d-4bab-9907-bd782a955e02，状态 In review，预计 7 个工作日）"
+        }
+      ],
+      "external_adoption": null,
+      "follow_up": "2026-12-20 首发上线日：公开仓、CI/Pages 与 Release v0.1.0 已全部就绪，Firefox AMO 与 Microsoft Edge Add-ons 已提交免费审核；Linux.do / 知乎 / X 首发物料齐备于 operations/launch-kits/ghalens-v0.1.0/，待用户放行后启动社区首发并追踪 14d GitHub 独立访客与外部引流。"
     }
   ]
 }

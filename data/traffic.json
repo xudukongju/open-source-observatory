@@ -1,10 +1,16 @@
 {
   "schema": 1,
-  "synced_at": "2026-12-19T01:09:49.129Z",
+  "synced_at": "2026-12-20T03:25:24.223Z",
   "repos": {
-    "xudukongju/skill-artifact-check": {
+    "xudukongju/ghalens": {
       "views_14d": 0,
       "uniques_14d": 0,
+      "referrers_14d": [],
+      "external_referrers_14d": []
+    },
+    "xudukongju/skill-artifact-check": {
+      "views_14d": 1,
+      "uniques_14d": 1,
       "referrers_14d": [],
       "external_referrers_14d": []
     },
@@ -15,14 +21,14 @@
       "external_referrers_14d": []
     },
     "xudukongju/ctx-surgeon": {
-      "views_14d": 5,
-      "uniques_14d": 5,
+      "views_14d": 4,
+      "uniques_14d": 4,
       "referrers_14d": [],
       "external_referrers_14d": []
     },
     "xudukongju/wrangler-local-mcp": {
-      "views_14d": 8,
-      "uniques_14d": 6,
+      "views_14d": 9,
+      "uniques_14d": 7,
       "referrers_14d": [],
       "external_referrers_14d": []
     },
@@ -68,8 +74,8 @@
       "external_referrers_14d": []
     },
     "xudukongju/actburn": {
-      "views_14d": 6,
-      "uniques_14d": 3,
+      "views_14d": 7,
+      "uniques_14d": 4,
       "referrers_14d": [
         {
           "referrer": "github.com",

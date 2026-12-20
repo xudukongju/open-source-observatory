@@ -3,18 +3,56 @@
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "strategy": {
-    "updated_at": "2026-12-16",
+    "updated_at": "2026-12-20",
     "mode": "single_flagship_sprint",
-    "headline": "单点冲刺旗舰：GHALens（xudukongju/ghalens，孵化中未建仓）",
+    "headline": "单点冲刺旗舰：GHALens（xudukongju/ghalens，v0.1.0 已上线 · AMO & Edge 审核中）",
     "focus": {
       "name": "GHALens",
       "repo": "xudukongju/ghalens",
-      "status": "incubating"
+      "status": "released"
     },
     "north_star": "30 天 ≥ 50★ · 单次首发 ≥ 300 独立访客 · ≥ 5 外部反馈",
     "legacy_policy": "存量项目冻结留守（含近 7 个主力包/扩展），停止刷版与掘金/低活跃列表海投，仅响应外部真实 Issue/PR。"
   },
   "projects": [
+    {
+      "id": "ghalens",
+      "repo": "xudukongju/ghalens",
+      "title": "GHALens",
+      "summary": "100% 本地 GitHub Actions 页内日志可视化工作台与零安装 Playground：20 万行虚拟滚动与真彩 ANSI、跨步/Matrix 正则搜索、多框架报错锚点抽屉、耗时瀑布与 Diff vs Last Green，仅需 https://github.com/* 权限。",
+      "stage": "v0.1",
+      "maintenance": "active",
+      "adoption": null,
+      "adoption_note": "2026-12-20 首发上线：xudukongju/ghalens v0.1.0 公开建仓，CI #50570283787（Node 22/24）与 Pages #50570283704 双绿，Live Playground HTTP 200，Firefox AMO（version 6891607）与 Microsoft Edge Add-ons（Store ID 0RDCKGR8Q7DJ）均已提交免费审核；待用户放行 Linux.do / 知乎 / X 首发。",
+      "packages": [],
+      "distributions": [
+        {
+          "kind": "playground",
+          "channel": "GitHub Pages",
+          "label": "Live Playground",
+          "status": "published",
+          "url": "https://xudukongju.github.io/ghalens/",
+          "note": "免安装 20MB / 200k 行 Web Worker 实测演示页（2026-12-20 上线，HTTP 200）"
+        },
+        {
+          "kind": "store",
+          "channel": "Firefox AMO",
+          "label": "Firefox AMO",
+          "status": "submitted",
+          "url": "https://addons.mozilla.org/en-US/firefox/addon/ghalens/",
+          "note": "2026-12-20 已提交 v0.1.0 + sources zip 公开审核（version id 6891607，Awaiting Review）"
+        },
+        {
+          "kind": "store",
+          "channel": "Microsoft Edge Add-ons",
+          "label": "Edge Add-ons",
+          "status": "submitted",
+          "url": "https://partner.microsoft.com/en-us/dashboard/microsoftedge/711c1411-c15d-4bab-9907-bd782a955e02/packages/dashboard",
+          "note": "2026-12-20 已提交 v0.1.0 免费审核（Store ID 0RDCKGR8Q7DJ，CRX ID gonkfadbbdnificdgehoaidlknnkifkg，In review）"
+        }
+      ],
+      "discussions": []
+    },
     {
       "id": "skill-artifact-check",
       "repo": "xudukongju/skill-artifact-check",

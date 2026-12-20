@@ -416,7 +416,7 @@ test('batched GraphQL distributions rate limit does not amplify via REST fallbac
  assert.match(snap.projects[0].distribution_status[1].error,/限流/);
 });
 
-test('real data/registry.json fits well within Cloudflare Worker subrequest budget (<= 34 HTTP fetches, O(1) distribution scaling) and merges traffic + strategy',async()=>{
+test('real data/registry.json fits well within Cloudflare Worker subrequest budget (<= 36 HTTP fetches, O(1) distribution scaling) and merges traffic + strategy',async()=>{
  const realRegistry=JSON.parse(fs.readFileSync(new URL('../data/registry.json',import.meta.url),'utf8'));
  const realLedger=JSON.parse(fs.readFileSync(new URL('../data/releases.json',import.meta.url),'utf8'));
  const realTraffic=JSON.parse(fs.readFileSync(new URL('../data/traffic.json',import.meta.url),'utf8'));
@@ -468,7 +468,7 @@ test('real data/registry.json fits well within Cloudflare Worker subrequest budg
  const baseline=await runBudget(realRegistry,'ok');
  assert.equal(baseline.health.status,'ok');
  assert.equal(baseline.health.source_failures,0);
- assert.equal(baseline.httpCalls,34,`expected 34 HTTP subrequests (9 projects + traffic.json, well under the 50-subrequest Worker limit), got ${baseline.httpCalls}`);
+ assert.equal(baseline.httpCalls,36,`expected 36 HTTP subrequests (10 projects + traffic.json, well under the 50-subrequest Worker limit), got ${baseline.httpCalls}`);
  assert.equal(baseline.snapshot.traffic_synced_at,realTraffic.synced_at);
  assert.equal(baseline.snapshot.strategy?.focus?.repo,'xudukongju/ghalens');
  assert.ok(baseline.snapshot.projects.every(p=>p.traffic&&typeof p.traffic.uniques_14d==='number'));
