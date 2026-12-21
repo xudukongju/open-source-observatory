@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "synced_at": "2026-12-20T03:25:24.223Z",
+  "synced_at": "2026-12-21T01:05:46.043Z",
   "repos": {
     "xudukongju/ghalens": {
       "views_14d": 0,
@@ -21,14 +21,14 @@
       "external_referrers_14d": []
     },
     "xudukongju/ctx-surgeon": {
-      "views_14d": 4,
-      "uniques_14d": 4,
+      "views_14d": 3,
+      "uniques_14d": 3,
       "referrers_14d": [],
       "external_referrers_14d": []
     },
     "xudukongju/wrangler-local-mcp": {
-      "views_14d": 9,
-      "uniques_14d": 7,
+      "views_14d": 8,
+      "uniques_14d": 6,
       "referrers_14d": [],
       "external_referrers_14d": []
     },
@@ -74,8 +74,8 @@
       "external_referrers_14d": []
     },
     "xudukongju/actburn": {
-      "views_14d": 7,
-      "uniques_14d": 4,
+      "views_14d": 8,
+      "uniques_14d": 5,
       "referrers_14d": [
         {
           "referrer": "github.com",
@@ -86,8 +86,8 @@
       "external_referrers_14d": []
     },
     "xudukongju/edgebudget": {
-      "views_14d": 6,
-      "uniques_14d": 2,
+      "views_14d": 7,
+      "uniques_14d": 3,
       "referrers_14d": [
         {
           "referrer": "github.com",

@@ -3,9 +3,9 @@
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "strategy": {
-    "updated_at": "2026-12-20",
+    "updated_at": "2026-12-21",
     "mode": "single_flagship_sprint",
-    "headline": "单点冲刺旗舰：GHALens（xudukongju/ghalens，v0.1.0 已上线 · AMO & Edge 审核中）",
+    "headline": "单点冲刺旗舰：GHALens（xudukongju/ghalens，v0.1.0 已上线 · X/知乎双答/Linux.do 首发落地 · AMO & Edge 审核中）",
     "focus": {
       "name": "GHALens",
       "repo": "xudukongju/ghalens",
@@ -23,7 +23,7 @@
       "stage": "v0.1",
       "maintenance": "active",
       "adoption": null,
-      "adoption_note": "2026-12-20 首发上线：xudukongju/ghalens v0.1.0 公开建仓，CI #50570283787（Node 22/24）与 Pages #50570283704 双绿，Live Playground HTTP 200，Firefox AMO（version 6891607）与 Microsoft Edge Add-ons（Store ID 0RDCKGR8Q7DJ）均已提交免费审核；待用户放行 Linux.do / 知乎 / X 首发。",
+      "adoption_note": "2026-12-21（Day 7）：v0.1.0 公开上线，CI/Pages 双绿、Playground HTTP 200；Firefox AMO（6891607，Awaiting Review）与 Edge Add-ons（0RDCKGR8Q7DJ，In review）审核中；第一波社区首发已落地——X 英文主帖+GIF 公开上线、知乎零外链回答 1 首 18h 获 58 浏览 / 2 收藏、今日补发知乎零外链回答 2（437 关注 / 18.18 万浏览问题）、Linux.do #开源推广进入版主审批队列；GitHub 仍 0★/0 Fork/0 外部 Issue（新仓 Traffic API 统计滞后）。",
       "packages": [],
       "distributions": [
         {
@@ -32,7 +32,7 @@
           "label": "Live Playground",
           "status": "published",
           "url": "https://xudukongju.github.io/ghalens/",
-          "note": "免安装 20MB / 200k 行 Web Worker 实测演示页（2026-12-20 上线，HTTP 200）"
+          "note": "免安装 20MB / 200k 行 Web Worker 实测演示页（2026-12-20 上线，2026-12-21 复核 HTTP 200）"
         },
         {
           "kind": "store",
@@ -40,7 +40,7 @@
           "label": "Firefox AMO",
           "status": "submitted",
           "url": "https://addons.mozilla.org/en-US/firefox/addon/ghalens/",
-          "note": "2026-12-20 已提交 v0.1.0 + sources zip 公开审核（version id 6891607，Awaiting Review）"
+          "note": "2026-12-20 提交 v0.1.0 + sources zip 公开审核（version id 6891607，2026-12-21 复核仍 Awaiting Review，0 errors / 4 warnings）"
         },
         {
           "kind": "store",
@@ -48,7 +48,39 @@
           "label": "Edge Add-ons",
           "status": "submitted",
           "url": "https://partner.microsoft.com/en-us/dashboard/microsoftedge/711c1411-c15d-4bab-9907-bd782a955e02/packages/dashboard",
-          "note": "2026-12-20 已提交 v0.1.0 免费审核（Store ID 0RDCKGR8Q7DJ，CRX ID gonkfadbbdnificdgehoaidlknnkifkg，In review）"
+          "note": "2026-12-20 免费提交 v0.1.0（Store ID 0RDCKGR8Q7DJ，CRX ID gonkfadbbdnificdgehoaidlknnkifkg，2026-12-21 复核仍 In review，预计 7 个工作日）"
+        },
+        {
+          "kind": "community",
+          "channel": "X (@mkongyue)",
+          "label": "X 英文首发",
+          "status": "published",
+          "url": "https://x.com/mkongyue/status/2134522589645324455",
+          "note": "2026-12-20 公开发布英文主帖（1280×760 原生 GIF）+ 自评直链（status/2134522797338898531）"
+        },
+        {
+          "kind": "community",
+          "channel": "知乎",
+          "label": "知乎回答 1",
+          "status": "published",
+          "url": "https://www.zhihu.com/question/436876285/answer/2118009132020258311",
+          "note": "2026-12-20 15:45 零外链实战回答（问题 436876285，187 关注 / 118,634 浏览）；2026-12-21 实测 58 浏览 / 2 收藏，未折叠"
+        },
+        {
+          "kind": "community",
+          "channel": "知乎",
+          "label": "知乎回答 2",
+          "status": "published",
+          "url": "https://www.zhihu.com/question/9592632820/answer/2118278816539866607",
+          "note": "2026-12-21 09:37 零外链 Diff vs Last Green 回答（问题 9592632820，437 关注 / 181,832 浏览），刷新核验公开未折叠"
+        },
+        {
+          "kind": "community",
+          "channel": "Linux.do",
+          "label": "Linux.do #开源推广",
+          "status": "submitted",
+          "url": "https://linux.do/c/develop/4",
+          "note": "2026-12-20 TL1 账号按官方 5 项全「是」模板 + 3 图提交进入版主审批队列（放行后补公开 URL）"
         }
       ],
       "discussions": []

@@ -651,11 +651,35 @@
           "url": "https://partner.microsoft.com/en-us/dashboard/microsoftedge/711c1411-c15d-4bab-9907-bd782a955e02/packages/dashboard",
           "channel": "Microsoft Edge Add-ons (Store ID 0RDCKGR8Q7DJ, CRX ID gonkfadbbdnificdgehoaidlknnkifkg, v0.1.0)",
           "status": "submitted_pending_review",
-          "note": "2026-12-20 免费提交公开上架审核（Product ID 711c1411-c15d-4bab-9907-bd782a955e02，状态 In review，预计 7 个工作日）"
+          "note": "2026-12-20 免费提交公开上架审核（Product ID 711c1411-c15d-4bab-9907-bd782a955e02，2026-12-21 复核仍为 In review，预计 7 个工作日）"
+        },
+        {
+          "url": "https://x.com/mkongyue/status/2134522589645324455",
+          "channel": "X (@mkongyue) 英文首发主帖（1280×760 原生 GIF）+ 自评直链（2134522797338898531）",
+          "status": "published_verified",
+          "note": "2026-12-20 公开发布并刷新核验可见"
+        },
+        {
+          "url": "https://www.zhihu.com/question/436876285/answer/2118009132020258311",
+          "channel": "知乎零外链回答 1（O-A-I-G，问题 436876285：187 关注 / 118,634 浏览）",
+          "status": "published_verified",
+          "note": "2026-12-20 15:45 发布，正文 0 站外链接；2026-12-21 09:20 复核公开未折叠，18h 实测 58 浏览 / 2 收藏"
+        },
+        {
+          "url": "https://www.zhihu.com/question/9592632820/answer/2118278816539866607",
+          "channel": "知乎零外链回答 2（O-A-I-G，问题 9592632820：437 关注 / 181,832 浏览，Diff vs Last Green 实操）",
+          "status": "published_verified",
+          "note": "2026-12-21 09:37 发布，正文 0 站外链接，强制刷新与截图核验公开未折叠"
+        },
+        {
+          "url": "https://linux.do/c/develop/4",
+          "channel": "Linux.do 开发调优 #开源推广（mkongyue TL1，官方 5 项全「是」模板 + 3 图）",
+          "status": "submitted_pending_review",
+          "note": "2026-12-20 提交进入版主审批队列（暂无公开 URL）；2026-12-21 因本机代理关闭待后续复核放行状态"
         }
       ],
       "external_adoption": null,
-      "follow_up": "2026-12-20 首发上线日：公开仓、CI/Pages 与 Release v0.1.0 已全部就绪，Firefox AMO 与 Microsoft Edge Add-ons 已提交免费审核；Linux.do / 知乎 / X 首发物料齐备于 operations/launch-kits/ghalens-v0.1.0/，待用户放行后启动社区首发并追踪 14d GitHub 独立访客与外部引流。"
+      "follow_up": "2026-12-21（Day 7）实况：公开仓 0★ / 0 Fork / 0 外部 Issue（新仓 Traffic API 滞后 0/0），Playground HTTP 200；Firefox AMO（6891607，Awaiting Review）与 Edge Add-ons（0RDCKGR8Q7DJ，In review）审核中；知乎零外链回答 1 上线 18h 已有 58 浏览 / 2 收藏，今日补发零外链回答 2（9592632820，437 关注 / 18.18 万浏览）；ChromeDevTools/awesome-chrome-devtools 实查停更且拒收新仓已排除；待系统代理开启后复核 Linux.do 审批进展、X 首发数据并续跑 Reddit 养号。"
     }
   ]
 }
