@@ -1,12 +1,24 @@
 {
   "schema": 1,
-  "synced_at": "2026-12-22T01:07:58.603Z",
+  "synced_at": "2026-12-23T01:23:54.298Z",
   "repos": {
     "xudukongju/ghalens": {
-      "views_14d": 1,
-      "uniques_14d": 1,
-      "referrers_14d": [],
-      "external_referrers_14d": []
+      "views_14d": 3,
+      "uniques_14d": 3,
+      "referrers_14d": [
+        {
+          "referrer": "linux.do",
+          "count": 1,
+          "uniques": 1
+        }
+      ],
+      "external_referrers_14d": [
+        {
+          "referrer": "linux.do",
+          "count": 1,
+          "uniques": 1
+        }
+      ]
     },
     "xudukongju/skill-artifact-check": {
       "views_14d": 1,
@@ -27,10 +39,22 @@
       "external_referrers_14d": []
     },
     "xudukongju/wrangler-local-mcp": {
-      "views_14d": 7,
-      "uniques_14d": 6,
-      "referrers_14d": [],
-      "external_referrers_14d": []
+      "views_14d": 8,
+      "uniques_14d": 7,
+      "referrers_14d": [
+        {
+          "referrer": "Google",
+          "count": 1,
+          "uniques": 1
+        }
+      ],
+      "external_referrers_14d": [
+        {
+          "referrer": "Google",
+          "count": 1,
+          "uniques": 1
+        }
+      ]
     },
     "xudukongju/policywhy": {
       "views_14d": 21,
