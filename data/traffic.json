@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "synced_at": "2026-12-23T01:23:54.298Z",
+  "synced_at": "2026-12-24T01:12:16.981Z",
   "repos": {
     "xudukongju/ghalens": {
-      "views_14d": 3,
-      "uniques_14d": 3,
+      "views_14d": 5,
+      "uniques_14d": 5,
       "referrers_14d": [
         {
           "referrer": "linux.do",
@@ -21,8 +21,8 @@
       ]
     },
     "xudukongju/skill-artifact-check": {
-      "views_14d": 1,
-      "uniques_14d": 1,
+      "views_14d": 2,
+      "uniques_14d": 2,
       "referrers_14d": [],
       "external_referrers_14d": []
     },
@@ -98,8 +98,8 @@
       "external_referrers_14d": []
     },
     "xudukongju/actburn": {
-      "views_14d": 8,
-      "uniques_14d": 5,
+      "views_14d": 9,
+      "uniques_14d": 6,
       "referrers_14d": [
         {
           "referrer": "github.com",

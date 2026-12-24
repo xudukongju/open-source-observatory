@@ -3,9 +3,9 @@
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "strategy": {
-    "updated_at": "2026-12-23",
+    "updated_at": "2026-12-24",
     "mode": "single_flagship_sprint",
-    "headline": "单点冲刺旗舰：GHALens（xudukongju/ghalens，v0.1.0 已上线 · Linux.do 首录外域引流 · 知乎回答 1 破百阅 · AMO & Edge 审核中）",
+    "headline": "单点冲刺旗舰：GHALens（xudukongju/ghalens，v0.1.0 Firefox AMO 已过审上架 · 14d 访客 5v/5u · 知乎回答 1 达 130 阅 · Edge 审核中）",
     "focus": {
       "name": "GHALens",
       "repo": "xudukongju/ghalens",
@@ -23,7 +23,7 @@
       "stage": "v0.1",
       "maintenance": "active",
       "adoption": null,
-      "adoption_note": "2026-12-23（Day 9）：GitHub 14d Traffic 升至 3 views / 3 uniques（12-20: 1/1，12-21: 2/2）并首次录得外部引流域名 linux.do（1/1），clones 33/22；Linux.do #开源推广（topic/3400031）升至 55 浏览（+9）/ 2 点赞 / 3 外链点击（GitHub 2、Playground 1）/ 0 评论；知乎回答 1 未折叠增至 106 浏览（+40）/ 3 收藏，回答 2（15 浏览）仍折叠；X 英文主帖 3 Views / 0 外部互动；Firefox AMO（6891607，Awaiting Review）与 Edge Add-ons（0RDCKGR8Q7DJ，In review）仍在审；当前仍 0★ / 0 Fork / 0 外部 Issue。",
+      "adoption_note": "2026-12-24（Day 10）：Firefox AMO v0.1.0 已正式通过审核并公开上架（addons.mozilla.org/en-US/firefox/addon/ghalens/，0 reviews），双语 README 已同步直链；GitHub 14d Traffic 升至 5 views / 5 uniques（12-20: 1/1，12-21: 2/2，12-22: 2/2）并保留外部引流域名 linux.do（1/1），clones 33/22；知乎回答 1 未折叠升至 130 浏览（+24）/ 3 收藏，回答 2（15 浏览）仍折叠；Edge Add-ons（0RDCKGR8Q7DJ）仍 In review；因本机 Clash Verge 出口节点暂不可用（SSL_ERROR_SYSCALL），今日 Linux.do/X/Reddit 页面复核暂延至节点恢复后补齐；当前仍 0★ / 0 Fork / 0 外部 Issue。",
       "packages": [],
       "distributions": [
         {
@@ -32,15 +32,15 @@
           "label": "Live Playground",
           "status": "published",
           "url": "https://xudukongju.github.io/ghalens/",
-          "note": "免安装 20MB / 200k 行 Web Worker 实测演示页（2026-12-20 上线，2026-12-23 复核 HTTP 200）"
+          "note": "免安装 20MB / 200k 行 Web Worker 实测演示页（2026-12-20 上线，2026-12-24 复核 HTTP 200）"
         },
         {
           "kind": "store",
           "channel": "Firefox AMO",
           "label": "Firefox AMO",
-          "status": "submitted",
+          "status": "published",
           "url": "https://addons.mozilla.org/en-US/firefox/addon/ghalens/",
-          "note": "2026-12-20 提交 v0.1.0 + sources zip 公开审核（version id 6891607，2026-12-23 复核仍 Awaiting Review，0 errors / 4 warnings）"
+          "note": "2026-12-23 10:35 CST 通过 Mozilla 自动审查并公开上架（Addon#3175106，version id 6891607，Status: Approved，Visible，2026-12-24 实机截图核验公开可装）"
         },
         {
           "kind": "store",
@@ -48,7 +48,7 @@
           "label": "Edge Add-ons",
           "status": "submitted",
           "url": "https://partner.microsoft.com/en-us/dashboard/microsoftedge/711c1411-c15d-4bab-9907-bd782a955e02/packages/dashboard",
-          "note": "2026-12-20 免费提交 v0.1.0（Store ID 0RDCKGR8Q7DJ，CRX ID gonkfadbbdnificdgehoaidlknnkifkg，2026-12-23 复核仍 In review，预计 7 个工作日）"
+          "note": "2026-12-20 免费提交 v0.1.0（Store ID 0RDCKGR8Q7DJ，CRX ID gonkfadbbdnificdgehoaidlknnkifkg，2026-12-24 实机截图复核仍 In review，预计 7 个工作日）"
         },
         {
           "kind": "community",
@@ -56,7 +56,7 @@
           "label": "X 英文首发",
           "status": "published",
           "url": "https://x.com/mkongyue/status/2134522589645324455",
-          "note": "2026-12-20 公开发布英文主帖（1280×760 原生 GIF）+ 自评直链（status/2134522797338898531）；2026-12-23 复核公开可见，3 Views / 1 自评 / 0 赞 / 0 转发 / 0 收藏"
+          "note": "2026-12-20 公开发布英文主帖（1280×760 原生 GIF）+ 自评直链（status/2134522797338898531）；2026-12-23 实测 3 Views / 1 自评 / 0 外部互动（2026-12-24 因代理节点断连未刷新页面）"
         },
         {
           "kind": "community",
@@ -64,7 +64,7 @@
           "label": "知乎回答 1",
           "status": "published",
           "url": "https://www.zhihu.com/question/436876285/answer/2118009132020258311",
-          "note": "2026-12-20 15:45 零外链实战回答（问题 436876285）；2026-12-23 实测 106 浏览（+40）/ 3 收藏 / 0 赞 / 0 评论，未折叠"
+          "note": "2026-12-20 15:45 零外链实战回答（问题 436876285）；2026-12-24 实测 130 浏览（+24）/ 3 收藏 / 0 赞 / 0 评论，未折叠"
         },
         {
           "kind": "community",
@@ -72,7 +72,7 @@
           "label": "知乎回答 2",
           "status": "published",
           "url": "https://www.zhihu.com/question/9592632820/answer/2118278816539866607",
-          "note": "2026-12-21 09:37 零外链 Diff vs Last Green 回答（问题 9592632820）；2026-12-23 复核仍折叠（15 浏览），暂停知乎连续刷答"
+          "note": "2026-12-21 09:37 零外链 Diff vs Last Green 回答（问题 9592632820）；2026-12-24 复核仍折叠（15 浏览），继续暂停知乎连续刷答"
         },
         {
           "kind": "community",
@@ -80,7 +80,7 @@
           "label": "Linux.do #开源推广",
           "status": "published",
           "url": "https://linux.do/t/topic/3400031",
-          "note": "2026-12-21 13:56 全图合规重提（开发调优 / 软件开发+开源推广 / 官方 5 是模板 + 4 图/GIF）已过审公开上线；2026-12-23 实测 55 浏览（+9）/ 2 点赞 / 3 外链点击（GitHub 2、Playground 1）/ 0 评论，GitHub Traffic 已首次录得 linux.do（1/1）引流"
+          "note": "2026-12-21 13:56 全图合规重提已过审公开上线；2026-12-23 实测 55 浏览（+9）/ 2 点赞 / 3 外链点击 / 0 评论，GitHub Traffic 持续录得 linux.do（1/1）引流（2026-12-24 因代理节点断连未刷新页面）"
         }
       ],
       "discussions": []
