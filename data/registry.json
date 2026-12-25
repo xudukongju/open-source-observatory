@@ -40,7 +40,7 @@
           "label": "Firefox AMO",
           "status": "published",
           "url": "https://addons.mozilla.org/en-US/firefox/addon/ghalens/",
-          "note": "2026-12-23 10:35 CST 通过 Mozilla 自动审查并公开上架（Addon#3175106，version id 6891607，Status: Approved，Visible，2026-12-24 实机截图核验公开可装）"
+          "note": "2026-12-23 过审公开上架 v0.1.0；12-25 复核 0 活跃用户 / 0 评价"
         },
         {
           "kind": "store",
@@ -48,7 +48,7 @@
           "label": "Edge Add-ons",
           "status": "submitted",
           "url": "https://partner.microsoft.com/en-us/dashboard/microsoftedge/711c1411-c15d-4bab-9907-bd782a955e02/packages/dashboard",
-          "note": "2026-12-20 免费提交 v0.1.0（Store ID 0RDCKGR8Q7DJ，CRX ID gonkfadbbdnificdgehoaidlknnkifkg，2026-12-24 实机截图复核仍 In review，预计 7 个工作日）"
+          "note": "Store ID 0RDCKGR8Q7DJ；12-25 提审第 5 天仍 In review（12/20/2026）"
         },
         {
           "kind": "community",
@@ -56,7 +56,7 @@
           "label": "X 英文首发",
           "status": "published",
           "url": "https://x.com/mkongyue/status/2134522589645324455",
-          "note": "2026-12-20 公开发布英文主帖（1280×760 原生 GIF）+ 自评直链（status/2134522797338898531）；2026-12-23 实测 3 Views / 1 自评 / 0 外部互动（2026-12-24 因代理节点断连未刷新页面）"
+          "note": "12-25 复核主帖 3 Views / 1 自评 / 0 外部互动"
         },
         {
           "kind": "community",
@@ -64,7 +64,7 @@
           "label": "知乎回答 1",
           "status": "published",
           "url": "https://www.zhihu.com/question/436876285/answer/2118009132020258311",
-          "note": "2026-12-20 15:45 零外链实战回答（问题 436876285）；2026-12-24 实测 130 浏览（+24）/ 3 收藏 / 0 赞 / 0 评论，未折叠"
+          "note": "12-25 复核回答 1 增至 133 浏览 / 3 收藏未折叠，回答 2 仍折叠（15 浏览），暂停刷答"
         },
         {
           "kind": "community",
@@ -72,7 +72,7 @@
           "label": "知乎回答 2",
           "status": "published",
           "url": "https://www.zhihu.com/question/9592632820/answer/2118278816539866607",
-          "note": "2026-12-21 09:37 零外链 Diff vs Last Green 回答（问题 9592632820）；2026-12-24 复核仍折叠（15 浏览），继续暂停知乎连续刷答"
+          "note": "12-25 复核回答 2 仍折叠（15 浏览），暂停刷答"
         },
         {
           "kind": "community",
@@ -80,7 +80,7 @@
           "label": "Linux.do #开源推广",
           "status": "published",
           "url": "https://linux.do/t/topic/3400031",
-          "note": "2026-12-21 13:56 全图合规重提已过审公开上线；2026-12-23 实测 55 浏览（+9）/ 2 点赞 / 3 外链点击 / 0 评论，GitHub Traffic 持续录得 linux.do（1/1）引流（2026-12-24 因代理节点断连未刷新页面）"
+          "note": "12-25 复核 58 浏览 / 2 点赞 / 3 外链点击（GitHub 2、Playground 1）/ 0 评论"
         }
       ],
       "discussions": []
