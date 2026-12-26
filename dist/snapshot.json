@@ -1,9 +1,10 @@
 {
   "schema": 1,
-  "generated_at": "2026-12-26T03:05:56.290590Z",
+  "generated_at": "2026-12-26T07:30:21.222Z",
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "collection_interval_minutes": 15,
+  "collector": "cloudflare-cron",
   "strategy": {
     "updated_at": "2026-12-24",
     "mode": "single_flagship_sprint",
@@ -89,8 +90,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -102,8 +103,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -130,8 +131,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [],
         "error": null
       },
@@ -145,8 +146,8 @@
           "label": "Live Playground",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -161,8 +162,8 @@
           "label": "Firefox AMO",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -177,8 +178,8 @@
           "label": "Edge Add-ons",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "submitted",
@@ -193,8 +194,8 @@
           "label": "X 英文首发",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -209,8 +210,8 @@
           "label": "知乎回答 1",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -225,8 +226,8 @@
           "label": "知乎回答 2",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -241,8 +242,8 @@
           "label": "Linux.do #开源推广",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -288,8 +289,8 @@
       ],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -301,8 +302,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -325,16 +326,16 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [],
         "error": null
       },
       "promotions": [
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "url": "https://github.com/agentskills/agentskills/discussions/661",
             "title": "Skill Artifact Check: an offline check for stale Skill ZIPs and missing helpers",
@@ -382,8 +383,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -395,8 +396,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [
           {
             "tag": "v0.2.0a1",
@@ -435,8 +436,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [],
         "error": null
       },
@@ -539,8 +540,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -552,8 +553,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [
           {
             "tag": "v0.3.0",
@@ -588,8 +589,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [],
         "error": null
       },
@@ -597,22 +598,22 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "ecosystem": "npm",
             "name": "ctx-surgeon",
             "published": true,
             "latest_version": "0.3.0",
-            "downloads_7d": 27,
-            "downloads_30d": 834,
+            "downloads_7d": 24,
+            "downloads_30d": 838,
             "period_7d": {
-              "start": "2026-12-18",
-              "end": "2026-12-24"
+              "start": "2026-12-19",
+              "end": "2026-12-25"
             },
             "period_30d": {
-              "start": "2026-11-25",
-              "end": "2026-12-24"
+              "start": "2026-11-26",
+              "end": "2026-12-25"
             },
             "url": "https://www.npmjs.com/package/ctx-surgeon"
           },
@@ -625,8 +626,8 @@
       "distribution_status": [
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "merged",
             "title": "Add ctx-surgeon — local cache-cliff autopsy, Turn-0 tax preflight, and surgical session trimmer",
@@ -646,8 +647,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "Add ctx-surgeon to CLI Tools",
@@ -666,8 +667,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "[Submission] ctx-surgeon — local CLI + browser workbench for inspecting/forking Claude Code JSONL sessions (Tools & Utilities)",
@@ -690,17 +691,17 @@
           "number": 411,
           "frozen": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
           "observed_at": "2026-12-05T22:53:29Z",
           "error": null,
           "value": {
             "state": "closed",
             "title": "Add ctx-surgeon to Command Line Tools",
             "comments": 3,
-            "updated_at": "2026-12-05T22:53:29Z",
-            "url": "https://github.com/acvnace/awesome-vibe-coding-resources/pull/411",
             "review_comments": 0,
             "merged_at": null,
+            "updated_at": "2026-12-05T22:53:29Z",
+            "url": "https://github.com/acvnace/awesome-vibe-coding-resources/pull/411",
             "note": "已关闭归档"
           }
         },
@@ -711,8 +712,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -727,8 +728,8 @@
           "label": "掘金",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -743,8 +744,8 @@
           "label": "r/ClaudeCode",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "planned",
@@ -754,8 +755,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "[开源推荐] ctx-surgeon：离线诊断 Claude Code / Codex 会话上下文膨胀与缓存失效的本地 CLI",
@@ -922,8 +923,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 1,
@@ -935,8 +936,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [
           {
             "tag": "v0.1.2",
@@ -957,8 +958,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [],
         "error": null
       },
@@ -966,22 +967,22 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "ecosystem": "npm",
             "name": "wrangler-local-mcp",
             "published": true,
             "latest_version": "0.1.2",
-            "downloads_7d": 154,
-            "downloads_30d": 1214,
+            "downloads_7d": 149,
+            "downloads_30d": 1226,
             "period_7d": {
-              "start": "2026-12-18",
-              "end": "2026-12-24"
+              "start": "2026-12-19",
+              "end": "2026-12-25"
             },
             "period_30d": {
-              "start": "2026-11-25",
-              "end": "2026-12-24"
+              "start": "2026-11-26",
+              "end": "2026-12-25"
             },
             "url": "https://www.npmjs.com/package/wrangler-local-mcp"
           },
@@ -994,8 +995,8 @@
       "distribution_status": [
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "Add xudukongju/wrangler-local-mcp to Developer Tools",
@@ -1014,8 +1015,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "Add wrangler-local-mcp to MCP Servers and Directories",
@@ -1034,8 +1035,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "merged",
             "title": "Add wrangler-local-mcp",
@@ -1061,24 +1062,24 @@
           "number": 1754,
           "frozen": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
           "observed_at": "2026-12-10T12:05:09Z",
           "error": null,
           "value": {
             "state": "merged",
             "title": "Add wrangler-local-mcp to Development & Workflow",
             "comments": 3,
-            "updated_at": "2026-12-10T12:05:09Z",
-            "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1754",
             "review_comments": 0,
             "merged_at": "2026-12-10T12:04:54Z",
+            "updated_at": "2026-12-10T12:05:09Z",
+            "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1754",
             "note": "原生契合单行合规 PR；plugin-scanner 87/100 ≥75 Passes，5/5 自动检查 SUCCESS；已合入归档（HOL Registry），冻结实时轮询节省 subrequest 预算"
           }
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "Add wrangler-local-mcp to 云平台与服务集成",
@@ -1103,8 +1104,8 @@
           "label": "Glama",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "listed",
@@ -1119,8 +1120,8 @@
           "label": "MCP Registry",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -1135,8 +1136,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -1145,8 +1146,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "closed",
             "title": "Add xudukongju/wrangler-local-mcp to Cloud Platforms",
@@ -1171,8 +1172,8 @@
           "label": "稀土掘金首发实战文",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -1187,8 +1188,8 @@
           "label": "mcpservers.org",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "listed",
@@ -1204,24 +1205,24 @@
           "number": 9574,
           "frozen": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
           "observed_at": "2026-12-14T09:40:15Z",
           "error": null,
           "value": {
             "state": "merged",
             "title": "Add wrangler-local-mcp to Cloud Platforms & Services",
             "comments": 2,
-            "updated_at": "2026-12-14T09:40:15Z",
-            "url": "https://github.com/TensorBlock/awesome-mcp-servers/pull/9574",
             "review_comments": 0,
             "merged_at": "2026-12-14T09:11:27Z",
+            "updated_at": "2026-12-14T09:40:15Z",
+            "url": "https://github.com/TensorBlock/awesome-mcp-servers/pull/9574",
             "note": "1,338⭐ TensorBlock 目录合规 PR；2026-12-14T09:11Z 已合入 main，维护者 wilsonccccc 2026-12-14T09:40Z 回复确认；设 freeze: true 停止实时轮询"
           }
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "merged",
             "title": "Add wrangler-local-mcp to cloud-platforms",
@@ -1241,8 +1242,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "merged",
             "title": "Add wrangler-local-mcp to Cloud & Infrastructure",
@@ -1355,8 +1356,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -1368,8 +1369,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [
           {
             "tag": "v0.2.0",
@@ -1397,8 +1398,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [],
         "error": null
       },
@@ -1406,22 +1407,22 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "ecosystem": "npm",
             "name": "policywhy",
             "published": true,
             "latest_version": "0.2.0",
-            "downloads_7d": 50,
-            "downloads_30d": 817,
+            "downloads_7d": 39,
+            "downloads_30d": 827,
             "period_7d": {
-              "start": "2026-12-18",
-              "end": "2026-12-24"
+              "start": "2026-12-19",
+              "end": "2026-12-25"
             },
             "period_30d": {
-              "start": "2026-11-25",
-              "end": "2026-12-24"
+              "start": "2026-11-26",
+              "end": "2026-12-25"
             },
             "url": "https://www.npmjs.com/package/policywhy"
           },
@@ -1439,8 +1440,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -1450,8 +1451,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "Add policywhy to Configuration & Context Management",
@@ -1477,24 +1478,24 @@
           "number": 1756,
           "frozen": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
           "observed_at": "2026-12-10T11:02:30Z",
           "error": null,
           "value": {
             "state": "merged",
             "title": "Add policywhy to Tools & Integrations",
             "comments": 3,
-            "updated_at": "2026-12-10T11:02:30Z",
-            "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1756",
             "review_comments": 0,
             "merged_at": "2026-12-10T11:01:46Z",
+            "updated_at": "2026-12-10T11:02:30Z",
+            "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1756",
             "note": "### Tools & Integrations 单行合规 PR；上游 plugin-scanner 75/100 通过，5/5 checks SUCCESS；已合入归档（HOL Registry），冻结实时轮询节省 subrequest 预算"
           }
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "Add policywhy to Security",
@@ -1519,8 +1520,8 @@
           "label": "掘金",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -1530,8 +1531,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "【开源自荐】policywhy：离线体检 Claude Code / Codex / Cursor 权限配置，找出静默失效与跨工具绕过陷阱",
@@ -1614,8 +1615,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -1627,8 +1628,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [
           {
             "tag": "v0.1.1",
@@ -1667,8 +1668,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [],
         "error": null
       },
@@ -1676,22 +1677,22 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "ecosystem": "npm",
             "name": "difftruth",
             "published": true,
             "latest_version": "0.1.1",
-            "downloads_7d": 30,
-            "downloads_30d": 643,
+            "downloads_7d": 28,
+            "downloads_30d": 654,
             "period_7d": {
-              "start": "2026-12-18",
-              "end": "2026-12-24"
+              "start": "2026-12-19",
+              "end": "2026-12-25"
             },
             "period_30d": {
-              "start": "2026-11-25",
-              "end": "2026-12-24"
+              "start": "2026-11-26",
+              "end": "2026-12-25"
             },
             "url": "https://www.npmjs.com/package/difftruth"
           },
@@ -1709,8 +1710,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -1724,8 +1725,8 @@
           "label": "Firefox AMO",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -1740,8 +1741,8 @@
           "label": "Edge Add-ons",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -1751,8 +1752,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "Submit new extension: difftruth",
@@ -1775,8 +1776,8 @@
           "label": "掘金",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -1888,8 +1889,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -1901,8 +1902,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [
           {
             "tag": "v0.1.0",
@@ -1925,8 +1926,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [],
         "error": null
       },
@@ -1934,22 +1935,22 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "ecosystem": "npm",
             "name": "worktreeradar",
             "published": true,
             "latest_version": "0.1.0",
-            "downloads_7d": 13,
+            "downloads_7d": 9,
             "downloads_30d": 387,
             "period_7d": {
-              "start": "2026-12-18",
-              "end": "2026-12-24"
+              "start": "2026-12-19",
+              "end": "2026-12-25"
             },
             "period_30d": {
-              "start": "2026-11-25",
-              "end": "2026-12-24"
+              "start": "2026-11-26",
+              "end": "2026-12-25"
             },
             "url": "https://www.npmjs.com/package/worktreeradar"
           },
@@ -1967,8 +1968,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -1983,8 +1984,8 @@
           "label": "Open VSX",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -2000,7 +2001,7 @@
           "number": 17018,
           "frozen": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
           "observed_at": "2026-12-11T23:14:18Z",
           "error": null,
           "value": {
@@ -2020,24 +2021,24 @@
           "number": 1757,
           "frozen": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
           "observed_at": "2026-12-10T11:02:34Z",
           "error": null,
           "value": {
             "state": "merged",
             "title": "Add WorktreeRadar to Tools & Integrations",
             "comments": 3,
-            "updated_at": "2026-12-10T11:02:34Z",
-            "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1757",
             "review_comments": 0,
             "merged_at": "2026-12-10T11:01:51Z",
+            "updated_at": "2026-12-10T11:02:34Z",
+            "url": "https://github.com/hashgraph-online/awesome-ai-plugins/pull/1757",
             "note": "### Tools & Integrations 单行合规 PR；上游 plugin-scanner 81/100 通过，5/5 checks SUCCESS；已合入归档（HOL Registry），冻结实时轮询节省 subrequest 预算"
           }
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "Add worktreeradar to Tools",
@@ -2062,8 +2063,8 @@
           "label": "掘金",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -2152,8 +2153,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -2165,8 +2166,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [
           {
             "tag": "v0.1.1",
@@ -2187,8 +2188,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [],
         "error": null
       },
@@ -2196,22 +2197,22 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "ecosystem": "npm",
             "name": "actburn",
             "published": true,
             "latest_version": "0.1.1",
-            "downloads_7d": 21,
-            "downloads_30d": 620,
+            "downloads_7d": 16,
+            "downloads_30d": 623,
             "period_7d": {
-              "start": "2026-12-18",
-              "end": "2026-12-24"
+              "start": "2026-12-19",
+              "end": "2026-12-25"
             },
             "period_30d": {
-              "start": "2026-11-25",
-              "end": "2026-12-24"
+              "start": "2026-11-26",
+              "end": "2026-12-25"
             },
             "url": "https://www.npmjs.com/package/actburn"
           },
@@ -2229,8 +2230,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -2240,8 +2241,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "Add actburn",
@@ -2267,17 +2268,17 @@
           "number": 47,
           "frozen": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
           "observed_at": "2026-12-14T07:55:19Z",
           "error": null,
           "value": {
             "state": "merged",
             "title": "Add actburn",
             "comments": 1,
-            "updated_at": "2026-12-14T07:55:19Z",
-            "url": "https://github.com/gregoire-costory/awesome-agentic-finops/pull/47",
             "review_comments": 0,
             "merged_at": "2026-12-14T07:54:42Z",
+            "updated_at": "2026-12-14T07:55:19Z",
+            "url": "https://github.com/gregoire-costory/awesome-agentic-finops/pull/47",
             "note": "Agentic FinOps 目录单行合规 PR；2026-12-14T07:54Z 已合入，维护者 gregoire-costory 2026-12-14T07:55Z 回复并归入 Multi-cloud platforms & scanners；设 freeze: true 停止实时轮询"
           }
         },
@@ -2288,8 +2289,8 @@
           "label": "Marketplace Action",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -2304,8 +2305,8 @@
           "label": "掘金",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -2395,8 +2396,8 @@
       "discussions": [],
       "metrics": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": {
           "stargazers_count": 0,
           "forks_count": 0,
@@ -2408,8 +2409,8 @@
       },
       "releases": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [
           {
             "tag": "v0.1.1",
@@ -2423,8 +2424,8 @@
       },
       "issues": {
         "ok": true,
-        "checked_at": "2026-12-26T03:05:56.290590Z",
-        "observed_at": "2026-12-26T03:05:56.290590Z",
+        "checked_at": "2026-12-26T07:30:21.222Z",
+        "observed_at": "2026-12-26T07:30:21.222Z",
         "value": [],
         "error": null
       },
@@ -2432,22 +2433,22 @@
       "package_metrics": [
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "ecosystem": "npm",
             "name": "edgebudget",
             "published": true,
             "latest_version": "0.1.1",
-            "downloads_7d": 28,
+            "downloads_7d": 25,
             "downloads_30d": 591,
             "period_7d": {
-              "start": "2026-12-18",
-              "end": "2026-12-24"
+              "start": "2026-12-19",
+              "end": "2026-12-25"
             },
             "period_30d": {
-              "start": "2026-11-25",
-              "end": "2026-12-24"
+              "start": "2026-11-26",
+              "end": "2026-12-25"
             },
             "url": "https://www.npmjs.com/package/edgebudget"
           },
@@ -2465,8 +2466,8 @@
           "label": "npm",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -2476,8 +2477,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "Add edgebudget to Bundle Analyzer",
@@ -2502,8 +2503,8 @@
           "label": "Marketplace Action",
           "static": true,
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "error": null,
           "value": {
             "state": "published",
@@ -2513,8 +2514,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "Add edgebudget to Build and CI Tools",
@@ -2534,8 +2535,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "Add edgebudget (webdev category)",
@@ -2555,8 +2556,8 @@
         },
         {
           "ok": true,
-          "checked_at": "2026-12-26T03:05:56.290590Z",
-          "observed_at": "2026-12-26T03:05:56.290590Z",
+          "checked_at": "2026-12-26T07:30:21.222Z",
+          "observed_at": "2026-12-26T07:30:21.222Z",
           "value": {
             "state": "open",
             "title": "feat(Dev-Tools): 新增 edgebudget（Cloudflare Workers 体积/冷启动预算门禁）",
@@ -83248,6 +83249,838 @@
       "stars": 0,
       "forks": 0,
       "npm_7d": 28,
+      "npm_30d": 591
+    },
+    {
+      "at": "2026-12-26T03:15:21.221Z",
+      "project": "ghalens",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T03:15:21.221Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T03:15:21.221Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T03:15:21.221Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 27,
+      "npm_30d": 834
+    },
+    {
+      "at": "2026-12-26T03:15:21.221Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 1,
+      "npm_7d": 154,
+      "npm_30d": 1214
+    },
+    {
+      "at": "2026-12-26T03:15:21.221Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 50,
+      "npm_30d": 817
+    },
+    {
+      "at": "2026-12-26T03:15:21.221Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 30,
+      "npm_30d": 643
+    },
+    {
+      "at": "2026-12-26T03:15:21.221Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 13,
+      "npm_30d": 387
+    },
+    {
+      "at": "2026-12-26T03:15:21.221Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 21,
+      "npm_30d": 620
+    },
+    {
+      "at": "2026-12-26T03:15:21.221Z",
+      "project": "edgebudget",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 28,
+      "npm_30d": 591
+    },
+    {
+      "at": "2026-12-26T03:45:21.237Z",
+      "project": "ghalens",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T03:45:21.237Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T03:45:21.237Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T03:45:21.237Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 27,
+      "npm_30d": 834
+    },
+    {
+      "at": "2026-12-26T03:45:21.237Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 1,
+      "npm_7d": 154,
+      "npm_30d": 1214
+    },
+    {
+      "at": "2026-12-26T03:45:21.237Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 50,
+      "npm_30d": 817
+    },
+    {
+      "at": "2026-12-26T03:45:21.237Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 30,
+      "npm_30d": 643
+    },
+    {
+      "at": "2026-12-26T03:45:21.237Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 13,
+      "npm_30d": 387
+    },
+    {
+      "at": "2026-12-26T03:45:21.237Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 21,
+      "npm_30d": 620
+    },
+    {
+      "at": "2026-12-26T03:45:21.237Z",
+      "project": "edgebudget",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 28,
+      "npm_30d": 591
+    },
+    {
+      "at": "2026-12-26T04:30:21.557Z",
+      "project": "ghalens",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T04:30:21.557Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T04:30:21.557Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T04:30:21.557Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 27,
+      "npm_30d": 834
+    },
+    {
+      "at": "2026-12-26T04:30:21.557Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 1,
+      "npm_7d": 154,
+      "npm_30d": 1214
+    },
+    {
+      "at": "2026-12-26T04:30:21.557Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 50,
+      "npm_30d": 817
+    },
+    {
+      "at": "2026-12-26T04:30:21.557Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 30,
+      "npm_30d": 643
+    },
+    {
+      "at": "2026-12-26T04:30:21.557Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 13,
+      "npm_30d": 387
+    },
+    {
+      "at": "2026-12-26T04:30:21.557Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 21,
+      "npm_30d": 620
+    },
+    {
+      "at": "2026-12-26T04:30:21.557Z",
+      "project": "edgebudget",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 28,
+      "npm_30d": 591
+    },
+    {
+      "at": "2026-12-26T05:00:21.354Z",
+      "project": "ghalens",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:00:21.354Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:00:21.354Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:00:21.354Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:00:21.354Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 1
+    },
+    {
+      "at": "2026-12-26T05:00:21.354Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:00:21.354Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:00:21.354Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:00:21.354Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:00:21.354Z",
+      "project": "edgebudget",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:15:21.283Z",
+      "project": "ghalens",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:15:21.283Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:15:21.283Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:15:21.283Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 27,
+      "npm_30d": 834
+    },
+    {
+      "at": "2026-12-26T05:15:21.283Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 1,
+      "npm_7d": 154,
+      "npm_30d": 1214
+    },
+    {
+      "at": "2026-12-26T05:15:21.283Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 50,
+      "npm_30d": 817
+    },
+    {
+      "at": "2026-12-26T05:15:21.283Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 30,
+      "npm_30d": 643
+    },
+    {
+      "at": "2026-12-26T05:15:21.283Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 13,
+      "npm_30d": 387
+    },
+    {
+      "at": "2026-12-26T05:15:21.283Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 21,
+      "npm_30d": 620
+    },
+    {
+      "at": "2026-12-26T05:15:21.283Z",
+      "project": "edgebudget",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 28,
+      "npm_30d": 591
+    },
+    {
+      "at": "2026-12-26T05:30:21.353Z",
+      "project": "ghalens",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:30:21.353Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:30:21.353Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:30:21.353Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:30:21.353Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 1
+    },
+    {
+      "at": "2026-12-26T05:30:21.353Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:30:21.353Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:30:21.353Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:30:21.353Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:30:21.353Z",
+      "project": "edgebudget",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:45:21.360Z",
+      "project": "ghalens",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:45:21.360Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:45:21.360Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T05:45:21.360Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 27,
+      "npm_30d": 834
+    },
+    {
+      "at": "2026-12-26T05:45:21.360Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 1,
+      "npm_7d": 154,
+      "npm_30d": 1214
+    },
+    {
+      "at": "2026-12-26T05:45:21.360Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 50,
+      "npm_30d": 817
+    },
+    {
+      "at": "2026-12-26T05:45:21.360Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 30,
+      "npm_30d": 643
+    },
+    {
+      "at": "2026-12-26T05:45:21.360Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 13,
+      "npm_30d": 387
+    },
+    {
+      "at": "2026-12-26T05:45:21.360Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 21,
+      "npm_30d": 620
+    },
+    {
+      "at": "2026-12-26T05:45:21.360Z",
+      "project": "edgebudget",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 28,
+      "npm_30d": 591
+    },
+    {
+      "at": "2026-12-26T06:15:21.305Z",
+      "project": "ghalens",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T06:15:21.305Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T06:15:21.305Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T06:15:21.305Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T06:15:21.305Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 1
+    },
+    {
+      "at": "2026-12-26T06:15:21.305Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T06:15:21.305Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T06:15:21.305Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T06:15:21.305Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T06:15:21.305Z",
+      "project": "edgebudget",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T06:30:21.257Z",
+      "project": "ghalens",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T06:30:21.257Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T06:30:21.257Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T06:30:21.257Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 27,
+      "npm_30d": 834
+    },
+    {
+      "at": "2026-12-26T06:30:21.257Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 1,
+      "npm_7d": 154,
+      "npm_30d": 1214
+    },
+    {
+      "at": "2026-12-26T06:30:21.257Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 50,
+      "npm_30d": 817
+    },
+    {
+      "at": "2026-12-26T06:30:21.257Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 30,
+      "npm_30d": 643
+    },
+    {
+      "at": "2026-12-26T06:30:21.257Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 13,
+      "npm_30d": 387
+    },
+    {
+      "at": "2026-12-26T06:30:21.257Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 21,
+      "npm_30d": 620
+    },
+    {
+      "at": "2026-12-26T06:30:21.257Z",
+      "project": "edgebudget",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 28,
+      "npm_30d": 591
+    },
+    {
+      "at": "2026-12-26T07:00:21.302Z",
+      "project": "ghalens",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T07:00:21.302Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T07:00:21.302Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T07:00:21.302Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T07:00:21.302Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 1
+    },
+    {
+      "at": "2026-12-26T07:00:21.302Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T07:00:21.302Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T07:00:21.302Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T07:00:21.302Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T07:00:21.302Z",
+      "project": "edgebudget",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T07:15:21.257Z",
+      "project": "ghalens",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T07:15:21.257Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T07:15:21.257Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T07:15:21.257Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 27,
+      "npm_30d": 834
+    },
+    {
+      "at": "2026-12-26T07:15:21.257Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 1,
+      "npm_7d": 154,
+      "npm_30d": 1214
+    },
+    {
+      "at": "2026-12-26T07:15:21.257Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 50,
+      "npm_30d": 817
+    },
+    {
+      "at": "2026-12-26T07:15:21.257Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 30,
+      "npm_30d": 643
+    },
+    {
+      "at": "2026-12-26T07:15:21.257Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 13,
+      "npm_30d": 387
+    },
+    {
+      "at": "2026-12-26T07:15:21.257Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 21,
+      "npm_30d": 620
+    },
+    {
+      "at": "2026-12-26T07:15:21.257Z",
+      "project": "edgebudget",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 28,
+      "npm_30d": 591
+    },
+    {
+      "at": "2026-12-26T07:30:21.222Z",
+      "project": "ghalens",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T07:30:21.222Z",
+      "project": "skill-artifact-check",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T07:30:21.222Z",
+      "project": "calendar-occurrence-audit",
+      "stars": 0,
+      "forks": 0
+    },
+    {
+      "at": "2026-12-26T07:30:21.222Z",
+      "project": "ctx-surgeon",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 24,
+      "npm_30d": 838
+    },
+    {
+      "at": "2026-12-26T07:30:21.222Z",
+      "project": "wrangler-local-mcp",
+      "stars": 0,
+      "forks": 1,
+      "npm_7d": 149,
+      "npm_30d": 1226
+    },
+    {
+      "at": "2026-12-26T07:30:21.222Z",
+      "project": "policywhy",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 39,
+      "npm_30d": 827
+    },
+    {
+      "at": "2026-12-26T07:30:21.222Z",
+      "project": "difftruth",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 28,
+      "npm_30d": 654
+    },
+    {
+      "at": "2026-12-26T07:30:21.222Z",
+      "project": "worktreeradar",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 9,
+      "npm_30d": 387
+    },
+    {
+      "at": "2026-12-26T07:30:21.222Z",
+      "project": "actburn",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 16,
+      "npm_30d": 623
+    },
+    {
+      "at": "2026-12-26T07:30:21.222Z",
+      "project": "edgebudget",
+      "stars": 0,
+      "forks": 0,
+      "npm_7d": 25,
       "npm_30d": 591
     }
   ]
