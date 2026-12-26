@@ -32,7 +32,7 @@
           "label": "Live Playground",
           "status": "published",
           "url": "https://xudukongju.github.io/ghalens/",
-          "note": "免安装 20MB / 200k 行 Web Worker 实测演示页（2026-12-20 上线，2026-12-24 复核 HTTP 200）"
+          "note": "免安装 20MB / 200k 行 Web Worker 实测演示页（2026-12-20 上线，2026-12-26 复核 HTTP 200）"
         },
         {
           "kind": "store",
@@ -40,7 +40,7 @@
           "label": "Firefox AMO",
           "status": "published",
           "url": "https://addons.mozilla.org/en-US/firefox/addon/ghalens/",
-          "note": "2026-12-23 过审公开上架 v0.1.0；12-25 复核 0 活跃用户 / 0 评价"
+          "note": "2026-12-23 过审公开上架 v0.1.0；12-26 复核 0 活跃用户 / 0 评价"
         },
         {
           "kind": "store",
@@ -48,7 +48,7 @@
           "label": "Edge Add-ons",
           "status": "submitted",
           "url": "https://partner.microsoft.com/en-us/dashboard/microsoftedge/711c1411-c15d-4bab-9907-bd782a955e02/packages/dashboard",
-          "note": "Store ID 0RDCKGR8Q7DJ；12-25 提审第 5 天仍 In review（12/20/2026）"
+          "note": "Store ID 0RDCKGR8Q7DJ；12-26 提审第 6 天仍 In review（12/20/2026）"
         },
         {
           "kind": "community",
@@ -64,7 +64,7 @@
           "label": "知乎回答 1",
           "status": "published",
           "url": "https://www.zhihu.com/question/436876285/answer/2118009132020258311",
-          "note": "12-25 复核回答 1 增至 133 浏览 / 3 收藏未折叠，回答 2 仍折叠（15 浏览），暂停刷答"
+          "note": "12-25 复核回答 1 为 133 浏览；12-26 复核仍未折叠 / 3 收藏 / 0 赞 / 0 评，回答 2 仍折叠，暂停刷答"
         },
         {
           "kind": "community",
@@ -72,7 +72,7 @@
           "label": "知乎回答 2",
           "status": "published",
           "url": "https://www.zhihu.com/question/9592632820/answer/2118278816539866607",
-          "note": "12-25 复核回答 2 仍折叠（15 浏览），暂停刷答"
+          "note": "12-26 复核仍折叠（12-25 录得 15 浏览），暂停刷答"
         },
         {
           "kind": "community",
