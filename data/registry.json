@@ -3,9 +3,9 @@
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "strategy": {
-    "updated_at": "2026-12-24",
+    "updated_at": "2026-12-27",
     "mode": "single_flagship_sprint",
-    "headline": "单点冲刺旗舰：GHALens（xudukongju/ghalens，v0.1.0 Firefox AMO 已过审上架 · 14d 访客 5v/5u · 知乎回答 1 达 130 阅 · Edge 审核中）",
+    "headline": "单点冲刺旗舰：GHALens（xudukongju/ghalens，v0.1.0 Firefox AMO 已过审上架 · 14d 访客 5v/5u · Edge 审核第 7 天 · Reddit 持续养号）",
     "focus": {
       "name": "GHALens",
       "repo": "xudukongju/ghalens",
@@ -23,7 +23,7 @@
       "stage": "v0.1",
       "maintenance": "active",
       "adoption": null,
-      "adoption_note": "2026-12-24（Day 10）：Firefox AMO v0.1.0 已正式通过审核并公开上架（addons.mozilla.org/en-US/firefox/addon/ghalens/，0 reviews），双语 README 已同步直链；GitHub 14d Traffic 升至 5 views / 5 uniques（12-20: 1/1，12-21: 2/2，12-22: 2/2）并保留外部引流域名 linux.do（1/1），clones 33/22；知乎回答 1 未折叠升至 130 浏览（+24）/ 3 收藏，回答 2（15 浏览）仍折叠；Edge Add-ons（0RDCKGR8Q7DJ）仍 In review；因本机 Clash Verge 出口节点暂不可用（SSL_ERROR_SYSCALL），今日 Linux.do/X/Reddit 页面复核暂延至节点恢复后补齐；当前仍 0★ / 0 Fork / 0 外部 Issue。",
+      "adoption_note": "2026-12-27（Day 13）：Firefox AMO v0.1.0 公开上架（0 活跃用户 / 0 评价）；GitHub 14d Traffic 维持 5 views / 5 uniques（12-20: 1/1、12-21: 2/2、12-22: 2/2，外域引流 linux.do 1/1），clones 升至 61/39；Edge Add-ons（0RDCKGR8Q7DJ）提审第 7 天仍 In review（12/20/2026）；Linux.do 推广帖 3400031 维持 58 浏览 / 2 点赞 / 3 外链点击 / 0 评论（外置 Chrome 仍未登录）；知乎回答 1 未折叠 3 收藏、回答 2 仍折叠；X 主帖 3 Views / 1 自评 / 0 外部互动；Reddit u/mkongyue 维持 8 karma 并新增 1 条 r/devops 零外链技术评论；全 10 仓仍 0★ / 1 Fork / 0 人类外部 Issue。",
       "packages": [],
       "distributions": [
         {
@@ -32,7 +32,7 @@
           "label": "Live Playground",
           "status": "published",
           "url": "https://xudukongju.github.io/ghalens/",
-          "note": "免安装 20MB / 200k 行 Web Worker 实测演示页（2026-12-20 上线，2026-12-26 复核 HTTP 200）"
+          "note": "免安装 20MB / 200k 行 Web Worker 实测演示页（2026-12-20 上线，2026-12-27 复核 HTTP 200）"
         },
         {
           "kind": "store",
@@ -40,7 +40,7 @@
           "label": "Firefox AMO",
           "status": "published",
           "url": "https://addons.mozilla.org/en-US/firefox/addon/ghalens/",
-          "note": "2026-12-23 过审公开上架 v0.1.0；12-26 复核 0 活跃用户 / 0 评价"
+          "note": "2026-12-23 过审公开上架 v0.1.0；12-27 复核 0 活跃用户 / 0 评价"
         },
         {
           "kind": "store",
@@ -48,7 +48,7 @@
           "label": "Edge Add-ons",
           "status": "submitted",
           "url": "https://partner.microsoft.com/en-us/dashboard/microsoftedge/711c1411-c15d-4bab-9907-bd782a955e02/packages/dashboard",
-          "note": "Store ID 0RDCKGR8Q7DJ；12-26 提审第 6 天仍 In review（12/20/2026）"
+          "note": "Store ID 0RDCKGR8Q7DJ；12-27 提审第 7 天仍 In review（12/20/2026）"
         },
         {
           "kind": "community",
@@ -56,7 +56,7 @@
           "label": "X 英文首发",
           "status": "published",
           "url": "https://x.com/mkongyue/status/2134522589645324455",
-          "note": "12-25 复核主帖 3 Views / 1 自评 / 0 外部互动"
+          "note": "12-27 复核主帖 3 Views / 1 自评 / 0 外部互动"
         },
         {
           "kind": "community",
@@ -64,7 +64,7 @@
           "label": "知乎回答 1",
           "status": "published",
           "url": "https://www.zhihu.com/question/436876285/answer/2118009132020258311",
-          "note": "12-25 复核回答 1 为 133 浏览；12-26 复核仍未折叠 / 3 收藏 / 0 赞 / 0 评，回答 2 仍折叠，暂停刷答"
+          "note": "12-27 复核仍未折叠 / 3 收藏 / 0 赞 / 0 评（回答 2 仍折叠），暂停刷答"
         },
         {
           "kind": "community",
@@ -72,7 +72,7 @@
           "label": "知乎回答 2",
           "status": "published",
           "url": "https://www.zhihu.com/question/9592632820/answer/2118278816539866607",
-          "note": "12-26 复核仍折叠（12-25 录得 15 浏览），暂停刷答"
+          "note": "12-27 复核仍折叠，暂停刷答"
         },
         {
           "kind": "community",
@@ -80,7 +80,7 @@
           "label": "Linux.do #开源推广",
           "status": "published",
           "url": "https://linux.do/t/topic/3400031",
-          "note": "12-25 复核 58 浏览 / 2 点赞 / 3 外链点击（GitHub 2、Playground 1）/ 0 评论"
+          "note": "12-27 复核 58 浏览 / 2 点赞 / 3 外链点击（GitHub 2、Playground 1）/ 0 评论"
         }
       ],
       "discussions": []

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "synced_at": "2026-12-26T02:28:07Z",
+  "synced_at": "2026-12-27T08:36:48Z",
   "repos": {
     "xudukongju/ghalens": {
       "views_14d": 5,
@@ -33,8 +33,8 @@
       "external_referrers_14d": []
     },
     "xudukongju/ctx-surgeon": {
-      "views_14d": 6,
-      "uniques_14d": 6,
+      "views_14d": 7,
+      "uniques_14d": 7,
       "referrers_14d": [],
       "external_referrers_14d": []
     },
@@ -98,27 +98,15 @@
       "external_referrers_14d": []
     },
     "xudukongju/actburn": {
-      "views_14d": 9,
-      "uniques_14d": 6,
-      "referrers_14d": [
-        {
-          "referrer": "github.com",
-          "count": 1,
-          "uniques": 1
-        }
-      ],
+      "views_14d": 5,
+      "uniques_14d": 5,
+      "referrers_14d": [],
       "external_referrers_14d": []
     },
     "xudukongju/edgebudget": {
-      "views_14d": 7,
-      "uniques_14d": 3,
-      "referrers_14d": [
-        {
-          "referrer": "github.com",
-          "count": 1,
-          "uniques": 1
-        }
-      ],
+      "views_14d": 3,
+      "uniques_14d": 2,
+      "referrers_14d": [],
       "external_referrers_14d": []
     }
   }
