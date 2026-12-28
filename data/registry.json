@@ -3,9 +3,9 @@
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "strategy": {
-    "updated_at": "2026-12-27",
+    "updated_at": "2026-12-28",
     "mode": "single_flagship_sprint",
-    "headline": "单点冲刺旗舰：GHALens（xudukongju/ghalens，v0.1.0 Firefox AMO 已过审上架 · 14d 访客 5v/5u · Edge 审核第 7 天 · Reddit 持续养号）",
+    "headline": "Day 14（2026-12-28）：10 仓 14d 独立访客维持 40 人（58 views / 3 外域）；GHALens 保持 5v/5u 与 61/39 克隆，Firefox AMO 已公开（0 活跃用户 / 0 评），Edge Add-ons 第 8 天仍未公开上架（CRX API 404，Partner Center 会话过期）；本机锁屏且系统代理关闭暂缓翻墙站点操作；全 10 仓 0★ / 1 Fork / CI 10/10 绿。",
     "focus": {
       "name": "GHALens",
       "repo": "xudukongju/ghalens",
@@ -23,7 +23,7 @@
       "stage": "v0.1",
       "maintenance": "active",
       "adoption": null,
-      "adoption_note": "2026-12-27（Day 13）：Firefox AMO v0.1.0 公开上架（0 活跃用户 / 0 评价）；GitHub 14d Traffic 维持 5 views / 5 uniques（12-20: 1/1、12-21: 2/2、12-22: 2/2，外域引流 linux.do 1/1），clones 升至 61/39；Edge Add-ons（0RDCKGR8Q7DJ）提审第 7 天仍 In review（12/20/2026）；Linux.do 推广帖 3400031 维持 58 浏览 / 2 点赞 / 3 外链点击 / 0 评论（外置 Chrome 仍未登录）；知乎回答 1 未折叠 3 收藏、回答 2 仍折叠；X 主帖 3 Views / 1 自评 / 0 外部互动；Reddit u/mkongyue 维持 8 karma 并新增 1 条 r/devops 零外链技术评论；全 10 仓仍 0★ / 1 Fork / 0 人类外部 Issue。",
+      "adoption_note": "2026-12-28（Day 14）：Firefox AMO v0.1.0 保持公开上架（status=public，0 活跃用户 / 0 评价 / 平均评分 0）；GitHub 14d Traffic 维持 5 views / 5 uniques（外域引流 linux.do 1/1），14d clones 保持 61/39，Release 资产下载 chrome.zip 2、firefox.zip 2、SHA256SUMS.txt 1，Playground 复核 HTTP 200；全 10 仓 14d 合计 58 views / 40 独立访客（各仓 uniques 加总）/ 3 个外域来源（linux.do、Google、azurewebsites.net 各 1/1）。Edge Add-ons（Store ID 0RDCKGR8Q7DJ）提审第 8 天（12/20/2026 提审）仍未公开上架：公开详情页与官方 CRX 产品详情 API（getproductdetailsbycrxid）均返回 404；Partner Center 会话已过期（页面提示 “Sign in required — Your session has expired”），遵循不登录边界未点击登录，内部审核卡片状态未能读取。知乎回答 1 未折叠、3 收藏 / 0 赞 / 0 评（问题累计 118,783 阅），回答 2 仍折叠（问题 181,955 阅）。本机处于锁屏且 macOS 系统代理关闭状态，暂缓 Linux.do、X、Reddit 等翻墙站点页面操作（Linux.do 与 X 沿用 12-27 读数：Linux.do 帖 3400031 为 58 浏览 / 2 点赞 / 3 外链点击 / 0 评论；X 主帖 3 Views / 1 自评 / 0 外部互动）；HN 账号 karma 1、提交 12 条，3 条历史评论仍为 dead=true。Reddit 方面：Gmail 收到用户 u/jyotirawattech 对昨日（12-27）r/devops 养号技术评论的正面技术认同回复（属技术讨论互动，非 GHALens 安装采用证据）。全 10 仓仍 0★ / 1 Fork（wrangler-local-mcp 1）/ CI 10/10 全绿（latest_main_run 均 success）。",
       "packages": [],
       "distributions": [
         {
@@ -32,7 +32,7 @@
           "label": "Live Playground",
           "status": "published",
           "url": "https://xudukongju.github.io/ghalens/",
-          "note": "免安装 20MB / 200k 行 Web Worker 实测演示页（2026-12-20 上线，2026-12-27 复核 HTTP 200）"
+          "note": "免安装 20MB / 200k 行 Web Worker 实测演示页（2026-12-20 上线，2026-12-28 复核 HTTP 200）"
         },
         {
           "kind": "store",
@@ -40,7 +40,7 @@
           "label": "Firefox AMO",
           "status": "published",
           "url": "https://addons.mozilla.org/en-US/firefox/addon/ghalens/",
-          "note": "2026-12-23 过审公开上架 v0.1.0；12-27 复核 0 活跃用户 / 0 评价"
+          "note": "2026-12-23 过审公开上架 v0.1.0；12-28 复核 status=public、0 活跃用户 / 0 评价（平均评分 0）"
         },
         {
           "kind": "store",
@@ -48,7 +48,7 @@
           "label": "Edge Add-ons",
           "status": "submitted",
           "url": "https://partner.microsoft.com/en-us/dashboard/microsoftedge/711c1411-c15d-4bab-9907-bd782a955e02/packages/dashboard",
-          "note": "Store ID 0RDCKGR8Q7DJ；12-27 提审第 7 天仍 In review（12/20/2026）"
+          "note": "Store ID 0RDCKGR8Q7DJ；12-28 提审第 8 天仍未公开上架（公开详情页与 CRX 产品详情 API 均 404）；Partner Center 会话过期（Sign in required），未登录读取内部状态"
         },
         {
           "kind": "community",
@@ -56,7 +56,7 @@
           "label": "X 英文首发",
           "status": "published",
           "url": "https://x.com/mkongyue/status/2134522589645324455",
-          "note": "12-27 复核主帖 3 Views / 1 自评 / 0 外部互动"
+          "note": "12-28 本机锁屏且系统代理关闭，暂缓翻墙站点操作（未重新读取；沿用 12-27 复核：主帖 3 Views / 1 自评 / 0 外部互动）"
         },
         {
           "kind": "community",
@@ -64,7 +64,7 @@
           "label": "知乎回答 1",
           "status": "published",
           "url": "https://www.zhihu.com/question/436876285/answer/2118009132020258311",
-          "note": "12-27 复核仍未折叠 / 3 收藏 / 0 赞 / 0 评（回答 2 仍折叠），暂停刷答"
+          "note": "12-28 复核仍未折叠 / 3 收藏 / 0 赞 / 0 评（问题累计 118,783 阅；回答 2 仍折叠），暂停刷答"
         },
         {
           "kind": "community",
@@ -72,7 +72,7 @@
           "label": "知乎回答 2",
           "status": "published",
           "url": "https://www.zhihu.com/question/9592632820/answer/2118278816539866607",
-          "note": "12-27 复核仍折叠，暂停刷答"
+          "note": "12-28 复核仍折叠（问题累计 181,955 阅），暂停刷答"
         },
         {
           "kind": "community",
@@ -80,7 +80,7 @@
           "label": "Linux.do #开源推广",
           "status": "published",
           "url": "https://linux.do/t/topic/3400031",
-          "note": "12-27 复核 58 浏览 / 2 点赞 / 3 外链点击（GitHub 2、Playground 1）/ 0 评论"
+          "note": "12-28 本机锁屏且系统代理关闭，暂缓翻墙站点操作（未重新读取；沿用 12-27 复核：58 浏览 / 2 点赞 / 3 外链点击（GitHub 2、Playground 1）/ 0 评论）"
         }
       ],
       "discussions": []
