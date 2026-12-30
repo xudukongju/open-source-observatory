@@ -1,11 +1,16 @@
 {
   "schema": 1,
-  "synced_at": "2026-12-29T01:21:35Z",
+  "synced_at": "2026-12-30T01:15:36Z",
   "repos": {
     "xudukongju/ghalens": {
-      "views_14d": 6,
-      "uniques_14d": 6,
+      "views_14d": 8,
+      "uniques_14d": 7,
       "referrers_14d": [
+        {
+          "referrer": "darsycertificationconsumer-wu2.azurewebsites.net",
+          "count": 2,
+          "uniques": 1
+        },
         {
           "referrer": "linux.do",
           "count": 1,
@@ -13,6 +18,11 @@
         }
       ],
       "external_referrers_14d": [
+        {
+          "referrer": "darsycertificationconsumer-wu2.azurewebsites.net",
+          "count": 2,
+          "uniques": 1
+        },
         {
           "referrer": "linux.do",
           "count": 1,
@@ -39,7 +49,7 @@
       "external_referrers_14d": []
     },
     "xudukongju/wrangler-local-mcp": {
-      "views_14d": 7,
+      "views_14d": 8,
       "uniques_14d": 6,
       "referrers_14d": [
         {
@@ -63,37 +73,20 @@
       "external_referrers_14d": []
     },
     "xudukongju/difftruth": {
-      "views_14d": 2,
-      "uniques_14d": 2,
-      "referrers_14d": [
-        {
-          "referrer": "darsycertificationconsumer-wu2.azurewebsites.net",
-          "count": 1,
-          "uniques": 1
-        },
-        {
-          "referrer": "github.com",
-          "count": 1,
-          "uniques": 1
-        }
-      ],
-      "external_referrers_14d": [
-        {
-          "referrer": "darsycertificationconsumer-wu2.azurewebsites.net",
-          "count": 1,
-          "uniques": 1
-        }
-      ]
+      "views_14d": 0,
+      "uniques_14d": 0,
+      "referrers_14d": [],
+      "external_referrers_14d": []
     },
     "xudukongju/worktreeradar": {
-      "views_14d": 3,
-      "uniques_14d": 2,
+      "views_14d": 1,
+      "uniques_14d": 1,
       "referrers_14d": [],
       "external_referrers_14d": []
     },
     "xudukongju/actburn": {
-      "views_14d": 5,
-      "uniques_14d": 5,
+      "views_14d": 4,
+      "uniques_14d": 4,
       "referrers_14d": [],
       "external_referrers_14d": []
     },

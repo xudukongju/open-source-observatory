@@ -3,9 +3,9 @@
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "strategy": {
-    "updated_at": "2026-12-29",
+    "updated_at": "2026-12-30",
     "mode": "single_flagship_sprint",
-    "headline": "Day 15（2026-12-29）：10 仓 14d 38 独立访客（55 views / 3 外域）；GHALens 升至 6v/6u 与 62/40 克隆（12-27 新增 +1/+1），Firefox AMO 公开在架 0 活跃用户 / 0 评，Edge 第 9 天 Partner Center 登录有效仍 In review（CRX API GET 404）；本机系统代理关闭且桌面处于 Human Takeover 保护态，暂缓翻墙站点操作；全 10 仓 0★ / 1 Fork / CI 10/10 绿。",
+    "headline": "Day 16（2026-12-30）：10 仓 14d 35 独立访客（53 views / 3 外域）；GHALens 升至 8v/7u、clones 62/40 持平，Edge 12-29 因 Policy 1.5.2 退回后当日补上线独立 privacy.html 并重提回到 In review（预计 7 个工作日），Firefox AMO 0 活跃用户 / 0 评；本机锁屏且系统代理关闭，暂缓 Linux.do / Reddit / X；全 10 仓 0★ / 1 Fork / CI 10/10 绿。",
     "focus": {
       "name": "GHALens",
       "repo": "xudukongju/ghalens",
@@ -23,7 +23,7 @@
       "stage": "v0.1",
       "maintenance": "active",
       "adoption": null,
-      "adoption_note": "2026-12-29（Day 15）：Firefox AMO v0.1.0 保持公开在架（status=public，0 活跃用户 / 0 周下载 / 0 评价，平均评分 0）；GitHub 14d Traffic 升至 6 views / 6 uniques（外域引流 linux.do 1/1），14d clones 62/40（12-27 新增 1 次克隆 / 1 独立克隆），Release 资产下载 chrome.zip 2、firefox.zip 2、SHA256SUMS.txt 1，Playground 复核 HTTP 200；全 10 仓 14d 合计 55 views / 38 独立访客（各仓 uniques 加总）/ 3 个外域来源（linux.do、Google、darsycertificationconsumer-wu2.azurewebsites.net 各 1/1）。Edge Add-ons（Store ID 0RDCKGR8Q7DJ）提审第 9 天（12/20/2026 提审）：Partner Center `/packages/dashboard` 登录态恢复有效（isSignedIn=true，xudukongju@gmail.com），确认仍 `In review`（“Expect to hear back from us in 7 business days”），CRX 产品详情 API GET 仍 404，Gmail 无审核结果邮件。知乎回答 1 未折叠维持 3 收藏 / 0 赞 / 0 评（问题累计 118,789 阅），回答 2 仍折叠（问题 181,980 阅）。Linux.do / X / Reddit：2026-12-29 本机 macOS 系统代理关闭且桌面处于 Human Takeover 保护态，未动 CUA 或代理配置，暂缓外置 Chrome 翻墙复核与写操作（未重读，保留既有最近读数：Linux.do 沿用 12-27 的 58 浏览 / 2 点赞 / 3 外链点击 / 0 评论；X 沿用 12-27 的主帖 3 Views / 1 自评 / 0 外部互动；Reddit 沿用 12-28 Gmail 观察到的 u/jyotirawattech 对 r/devops 评论的技术认同回复，非安装采用证据）。HN：karma 1 / submitted 12，历史 3 评仍 dead:true。全 10 仓仍 0★ / 1 Fork（wrangler-local-mcp 1）/ CI 10/10 全绿。",
+      "adoption_note": "2026-12-30（Day 16）：Firefox AMO v0.1.0 保持公开在架（status=public，0 活跃用户 / 0 周下载 / 0 评价，平均评分 0）；GitHub 14d Traffic 升至 8 views / 7 uniques，外域引流 darsycertificationconsumer-wu2.azurewebsites.net 2/1（微软 Edge 认证审核域）与 linux.do 1/1，14d clones 62/40（无新增），Release 资产下载 ghalens-0.1.0-chrome.zip 2、ghalens-0.1.0-firefox.zip 2、SHA256SUMS.txt 1（均无新增），Playground 复核 HTTP 200；全 10 仓 14d 合计 53 views / 35 独立访客（各仓 uniques 加总）/ 3 个外域来源（darsycertificationconsumer-wu2.azurewebsites.net 2/1、linux.do 1/1、Google 1/1）。Edge Add-ons（Store ID 0RDCKGR8Q7DJ / CRX gonkfadbbdnificdgehoaidlknnkifkg）：12-29 认证以 Policy 1.5.2（Personal Information）退回 Review failed，唯一原因是原 Privacy URL 误指仓库 README 锚点 #privacy--permissions 而非独立隐私页，代码与包体 0 错误；12-30 已推送 ghalens commit 0c1812d 新增正式 PRIVACY.md 与 GitHub Pages 独立页 https://xudukongju.github.io/ghalens/privacy.html（CI 与 Pages 双绿、HTTP 200），并在 Partner Center 将 Privacy URL 更新为该独立页、补填 348 字符认证说明后重新 Publish，重载回读确认状态回到 In review（v0.1.0，预计 7 个工作日）。知乎回答 1 未折叠维持 3 收藏 / 0 赞 / 0 评（问题累计 118,794 阅），回答 2 仍折叠（问题 181,988 阅）。Linux.do / Reddit / X：2026-12-30 本机锁屏且系统代理关闭，未动 CUA 与代理配置，今日暂缓外置 Chrome 翻墙复核与写操作（未重读，保留既有最近读数：Linux.do 沿用 12-27 的 58 浏览 / 2 点赞 / 3 外链点击 / 0 评论；X 沿用 12-27 的主帖 3 Views / 1 自评 / 0 外部互动；Reddit 沿用 12-28 Gmail 观察到的 u/jyotirawattech 对 r/devops 评论的技术认同回复，非安装采用证据）。HN：karma 1 / submitted 12，历史 3 评仍 dead:true，暂停。全 10 仓仍 0★ / 1 Fork（wrangler-local-mcp 1）/ 人类外部 Issue 0 / 旧外部 PR 1（wrangler-local-mcp#6）/ CI 10/10 全绿。",
       "packages": [],
       "distributions": [
         {
@@ -32,7 +32,7 @@
           "label": "Live Playground",
           "status": "published",
           "url": "https://xudukongju.github.io/ghalens/",
-          "note": "免安装 20MB / 200k 行 Web Worker 实测演示页（2026-12-20 上线，2026-12-29 复核 HTTP 200）"
+          "note": "免安装 20MB / 200k 行 Web Worker 实测演示页（2026-12-20 上线，2026-12-30 复核 HTTP 200）"
         },
         {
           "kind": "store",
@@ -40,7 +40,7 @@
           "label": "Firefox AMO",
           "status": "published",
           "url": "https://addons.mozilla.org/en-US/firefox/addon/ghalens/",
-          "note": "2026-12-23 过审公开上架；12-29（Day 15）复核公开在架 v0.1.0（status=public），0 活跃用户 / 0 周下载 / 0 评价"
+          "note": "2026-12-23 过审公开上架；12-30（Day 16）复核公开在架 v0.1.0（status=public，165.31 KB，0 活跃用户 / 0 周下载 / 0 评价）"
         },
         {
           "kind": "store",
@@ -48,7 +48,7 @@
           "label": "Edge Add-ons",
           "status": "submitted",
           "url": "https://partner.microsoft.com/en-us/dashboard/microsoftedge/711c1411-c15d-4bab-9907-bd782a955e02/packages/dashboard",
-          "note": "Store ID 0RDCKGR8Q7DJ；12-29 提审第 9 天：Partner Center `/packages/dashboard` 登录态恢复有效确认仍 In review（Expect to hear back from us in 7 business days），CRX API GET 404，Gmail 无审核邮件"
+          "note": "Store ID 0RDCKGR8Q7DJ；12-29 认证因 Policy 1.5.2（Privacy URL 误指 README 锚点 #privacy--permissions）退回 Review failed（代码与包体 0 错误），12-30 已上线独立隐私页 https://xudukongju.github.io/ghalens/privacy.html 并在 Partner Center 更新 Privacy URL 后重新 Publish，回读状态 In review（v0.1.0，预计 7 个工作日）"
         },
         {
           "kind": "community",
@@ -56,7 +56,7 @@
           "label": "X 英文首发",
           "status": "published",
           "url": "https://x.com/mkongyue/status/2134522589645324455",
-          "note": "12-29 本机系统代理关闭且桌面处于 Human Takeover 保护态，未动 CUA 或代理配置，暂缓外置 Chrome 翻墙复核与写操作（未重读；保留最近读数（12-27 复核）：主帖 3 Views / 1 自评 / 0 外部互动）"
+          "note": "12-30 本机锁屏且系统代理关闭，未动 CUA 与代理配置，暂缓外置 Chrome 翻墙复核与写操作（未重读；保留最近读数（12-27 复核）：主帖 3 Views / 1 自评 / 0 外部互动）"
         },
         {
           "kind": "community",
@@ -64,7 +64,7 @@
           "label": "知乎回答 1",
           "status": "published",
           "url": "https://www.zhihu.com/question/436876285/answer/2118009132020258311",
-          "note": "12-29 复核仍未折叠，维持 3 收藏 / 0 赞 / 0 评（问题累计 118,789 阅），暂停刷答"
+          "note": "12-30 复核仍未折叠，维持 3 收藏 / 0 赞 / 0 评（问题累计 118,794 阅），暂停刷答"
         },
         {
           "kind": "community",
@@ -72,7 +72,7 @@
           "label": "知乎回答 2",
           "status": "published",
           "url": "https://www.zhihu.com/question/9592632820/answer/2118278816539866607",
-          "note": "12-29 复核仍折叠（该回答已被折叠；问题累计 181,980 阅），暂停刷答"
+          "note": "12-30 复核仍折叠（该回答已被折叠；问题累计 181,988 阅），暂停刷答"
         },
         {
           "kind": "community",
@@ -80,7 +80,7 @@
           "label": "Linux.do #开源推广",
           "status": "published",
           "url": "https://linux.do/t/topic/3400031",
-          "note": "12-29 本机系统代理关闭且桌面处于 Human Takeover 保护态，未动 CUA 或代理配置，暂缓外置 Chrome 翻墙复核与写操作（未重读；保留最近读数（12-27 复核）：58 浏览 / 2 点赞 / 3 外链点击（GitHub 2、Playground 1）/ 0 评论）"
+          "note": "12-30 本机锁屏且系统代理关闭，未动 CUA 与代理配置，暂缓外置 Chrome 翻墙复核与写操作（未重读；保留最近读数（12-27 复核）：58 浏览 / 2 点赞 / 3 外链点击（GitHub 2、Playground 1）/ 0 评论）"
         }
       ],
       "discussions": []
