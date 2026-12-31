@@ -1,15 +1,15 @@
 {
   "schema": 1,
-  "synced_at": "2026-12-30T01:15:36Z",
+  "synced_at": "2026-12-31T01:15:11Z",
   "repos": {
     "xudukongju/ghalens": {
-      "views_14d": 8,
-      "uniques_14d": 7,
+      "views_14d": 10,
+      "uniques_14d": 8,
       "referrers_14d": [
         {
           "referrer": "darsycertificationconsumer-wu2.azurewebsites.net",
-          "count": 2,
-          "uniques": 1
+          "count": 4,
+          "uniques": 2
         },
         {
           "referrer": "linux.do",
@@ -20,8 +20,8 @@
       "external_referrers_14d": [
         {
           "referrer": "darsycertificationconsumer-wu2.azurewebsites.net",
-          "count": 2,
-          "uniques": 1
+          "count": 4,
+          "uniques": 2
         },
         {
           "referrer": "linux.do",
@@ -37,14 +37,14 @@
       "external_referrers_14d": []
     },
     "xudukongju/calendar-occurrence-audit": {
-      "views_14d": 1,
-      "uniques_14d": 1,
+      "views_14d": 0,
+      "uniques_14d": 0,
       "referrers_14d": [],
       "external_referrers_14d": []
     },
     "xudukongju/ctx-surgeon": {
-      "views_14d": 7,
-      "uniques_14d": 7,
+      "views_14d": 6,
+      "uniques_14d": 6,
       "referrers_14d": [],
       "external_referrers_14d": []
     },
@@ -67,8 +67,8 @@
       ]
     },
     "xudukongju/policywhy": {
-      "views_14d": 20,
-      "uniques_14d": 5,
+      "views_14d": 19,
+      "uniques_14d": 4,
       "referrers_14d": [],
       "external_referrers_14d": []
     },
