@@ -3,9 +3,9 @@
   "account": "xudukongju",
   "timezone": "Asia/Shanghai",
   "strategy": {
-    "updated_at": "2027-01-01",
+    "updated_at": "2027-01-02",
     "mode": "single_flagship_sprint",
-    "headline": "Day 18（2027-01-01）：10 仓 14d 30 独立访客（37 views / 3 外域）；GHALens 维持 10v/8u、clones 升至 75/45（12-30 新增 13/8），Release v0.1.0 总下载 5，Edge Add-ons 与 Firefox AMO 双商店在架但 0 安装 / 0 评；Reddit u/mkongyue 升至 1 post / 9 comment karma（总 10），r/github 评论升至 3 分、r/devops 再发 1 条零外链排障评论；Linux.do 502 已恢复但未登录跳过保活，帖 3400031 维持 58 阅 / 2 赞 / 3 外链点击；全 10 仓 0★ / 1 Fork / CI 10/10 绿。",
+    "headline": "Day 19（2027-01-02）：10 仓 14d 29 独立访客（35 views / 3 外域，仅 wrangler-local-mcp 旧窗滑出 -2v/-1u）；GHALens 维持 10v/8u，clones 录得 232/57（12-31 单日 157 次/15 uniques，属同源批量克隆脉冲、非真人采用），Release v0.1.0 总下载 5，Edge Add-ons 与 Firefox AMO 双商店在架 0 安装 / 0 评；Reddit u/mkongyue 升至 1 post / 10 comment karma（总 11，28 天），昨 r/devops 评论升至 2 分、今于 r/github 1yxvtwl 再发 1 条零外链排障评论；Linux.do 仍未登录跳过保活（帖 3400031 维持 58 阅 / 0 外评）；全 10 仓 0★ / 1 Fork / 0 人类外部 Issue / 1 旧外部 PR（wrangler-local-mcp#6）/ CI 10/10 绿。",
     "focus": {
       "name": "GHALens",
       "repo": "xudukongju/ghalens",
@@ -23,7 +23,7 @@
       "stage": "v0.1",
       "maintenance": "active",
       "adoption": null,
-      "adoption_note": "2027-01-01（Day 18）：GitHub 14d Traffic 维持 10 views / 8 uniques，外域引流 darsycertificationconsumer-wu2.azurewebsites.net 4/2（微软 Edge 认证审核域）与 linux.do 1/1；14d clones 升至 75/45（12-30 单日新增 13/8）；Release v0.1.0 资产总下载 5（ghalens-0.1.0-chrome.zip 2、ghalens-0.1.0-firefox.zip 2、SHA256SUMS.txt 1，无新增）；0★ / 0 Fork / 0 外部 Issue（开放项均为 dependabot PR）。双官方商店均在架：Microsoft Edge Add-ons Partner Center Live / Public（v0.1.0，CRX 详情 API HTTP 200，0 活跃安装 / 0 评 / 平均分 0，商店公开页 HTTP 200）、Firefox AMO status=public（v0.1.0，v5 API 0 活跃用户 / 0 周下载 / 0 评）；Playground 与 privacy.html 复核均 HTTP 200。全 10 仓 14d 合计 37 views / 30 独立访客（各仓 uniques 加总）/ 3 个外域来源（darsycertificationconsumer-wu2.azurewebsites.net 4/2、linux.do 1/1、Google 1/1）。社区侧：Reddit u/mkongyue 升至 1 post / 9 comment karma（总 10 karma，27 天），昨日 r/github 评论 t1_19uxhda3dny75 升至 3 分，今日在 r/devops 1yy4yxq 再发 1 条 883 字符 / 6 句 / 0 外链 / 0 自我推广的排障评论（t1_19uz9eu2zhv40，登录态可见、未被移除或折叠，目标冲 20+ karma；匿名核查受 Reddit 403 限制）；知乎回答 1 未折叠维持 3 藏 / 0 赞 / 0 评（问题累计 118,800 阅），回答 2（Q9592632820）仍折叠（问题累计 181,997 阅）；X 主帖 3 Views / 1 自回 / 0 外部互动；Linux.do 源站 502 已恢复，但外置 Chrome 未登录（页头显示登录按钮、Discourse.User.current() 为 null），按规则跳过保活阅读与任何写操作，帖 3400031 维持 58 阅 / 2 赞 / 3 外链点击（GitHub 2、Playground 1）/ 0 外评；HN mkongyue 维持 karma 1 / 3 评全 dead:true。全 10 仓仍 0★ / 1 Fork（wrangler-local-mcp）/ 人类外部 Issue 0 / CI 10/10 全绿。",
+      "adoption_note": "2027-01-02（Day 19）：GitHub 14d Traffic 维持 10 views / 8 uniques，外域引流 darsycertificationconsumer-wu2.azurewebsites.net 4/2（微软 Edge 认证审核域）与 linux.do 1/1；14d clones 录得 232/57（12-31 单日激增 157 次 / 15 uniques，clone/uniques 比 10.5，判定为同源批量克隆如 CI/缓存/爬虫，不计真人采用）；Release v0.1.0 资产总下载维持 5（ghalens-0.1.0-chrome.zip 2、ghalens-0.1.0-firefox.zip 2、SHA256SUMS.txt 1）；0★ / 0 Fork / 0 外部 Issue / 0 开放外部 PR。双官方商店均在架：Microsoft Edge Add-ons 公开页与 CRX API 均 HTTP 200（v0.1.0，0 活跃安装 / 0 评 / 平均分 0），Firefox AMO status=public（v0.1.0，v5 API 0 活跃用户 / 0 周下载 / 0 评）；Playground（753 B）与 privacy.html（13,256 B）复核均 HTTP 200。全 10 仓 14d 合计 35 views / 29 独立访客（各仓 uniques 加总，仅 wrangler-local-mcp 旧窗滑出 -2v/-1u）/ 3 个外域来源（darsycertificationconsumer-wu2.azurewebsites.net 4/2、linux.do 1/1、Google 1/1）。社区侧：Reddit u/mkongyue 升至 1 post / 10 comment karma（总 11 karma，28 天，0 未读），昨日 r/devops 评论 t1_19uz9eu2zhv40 升至 2 分，今日于 r/github 1yxvtwl 发布 1,156 字符 / 6 句 / 0 外链 / 0 自推的 Actions 排障评论（t1_19v11ctqcvbsz，刷新 permalink 截图可见，目标冲 20+ karma）；知乎回答 1 目检仍未折叠、维持 3 收藏 / 0 赞 / 0 评（问题累计 118,807 阅 / 187 关注），回答 2（Q9592632820）仍折叠（问题累计 182,001 阅 / 439 关注）；X 主帖 3 Views / 1 自回 / 0 外部互动；Linux.do 外置 Chrome 仍未登录（右上角显示登录按钮），按规则跳过保活阅读与任何写操作（0 写），帖 3400031 维持 58 阅 / 0 外评（基线 2 赞 / 3 外链点击）；HN mkongyue 维持 karma 1 / 3 评全 dead:true。全 10 仓 0★ / 1 Fork（wrangler-local-mcp）/ 0 人类外部 Issue / 1 旧外部 PR（wrangler-local-mcp#6，12-16 创建无新增）/ 12 Dependabot PR / CI 10/10 全绿。",
       "packages": [],
       "distributions": [
         {
@@ -32,7 +32,7 @@
           "label": "Live Playground",
           "status": "published",
           "url": "https://xudukongju.github.io/ghalens/",
-          "note": "免安装 20MB / 200k 行 Web Worker 实测演示页（2026-12-20 上线，2027-01-01 复核 HTTP 200；独立隐私页 privacy.html HTTP 200）"
+          "note": "免安装 20MB / 200k 行 Web Worker 实测演示页（2026-12-20 上线，2027-01-02 复核 HTTP 200 / 753 B；独立隐私页 privacy.html HTTP 200 / 13,256 B）"
         },
         {
           "kind": "store",
@@ -40,7 +40,7 @@
           "label": "Firefox AMO",
           "status": "published",
           "url": "https://addons.mozilla.org/en-US/firefox/addon/ghalens/",
-          "note": "2026-12-23 过审公开上架；2027-01-01（Day 18）复核公开在架 v0.1.0（status=public，165.31 KB，0 活跃用户 / 0 周下载 / 0 评价；公开页与 v5 API addon/3175106 均正常）"
+          "note": "2026-12-23 过审公开上架；2027-01-02（Day 19）复核公开在架 v0.1.0（status=public，169,276 B，0 活跃用户 / 0 周下载 / 0 评价；公开页与 v5 API addon/3175106 均正常）"
         },
         {
           "kind": "store",
@@ -48,7 +48,7 @@
           "label": "Edge Add-ons",
           "status": "published",
           "url": "https://microsoftedge.microsoft.com/addons/detail/gonkfadbbdnificdgehoaidlknnkifkg",
-          "note": "Store ID 0RDCKGR8Q7DJ；2026-12-30T03:36Z 过审上架，Partner Center 状态 Live / Public（v0.1.0）；2027-01-01 CRX 详情 API HTTP 200（version 0.1.0，0 活跃安装 / 0 评 / 平均分 0），商店公开页 HTTP 200，privacyUrl 指向独立隐私页 https://xudukongju.github.io/ghalens/privacy.html"
+          "note": "Store ID 0RDCKGR8Q7DJ；2026-12-30T03:36Z 过审上架，Live / Public（v0.1.0）；2027-01-02 CRX 详情 API HTTP 200（version 0.1.0，0 活跃安装 / 0 评 / 平均分 0），商店公开页 HTTP 200（52,097 B），privacyUrl 指向独立隐私页 https://xudukongju.github.io/ghalens/privacy.html"
         },
         {
           "kind": "community",
@@ -56,7 +56,7 @@
           "label": "X 英文首发",
           "status": "published",
           "url": "https://x.com/mkongyue/status/2134522589645324455",
-          "note": "2027-01-01 复核：主帖维持 3 Views / 1 自回 / 0 外部互动 / 0 转赞藏，通知无新增"
+          "note": "2027-01-02 复核：主帖维持 3 Views / 1 自回 / 0 外部互动 / 0 转赞藏，通知无新增"
         },
         {
           "kind": "community",
@@ -64,7 +64,7 @@
           "label": "知乎回答 1",
           "status": "published",
           "url": "https://www.zhihu.com/question/436876285/answer/2118009132020258311",
-          "note": "2027-01-01 复核仍未折叠，维持 3 收藏 / 0 赞 / 0 评（问题累计 118,800 阅 / 187 关注），暂停刷答"
+          "note": "2027-01-02 目检仍未折叠，维持 3 收藏 / 0 赞 / 0 评（问题累计 118,807 阅 / 187 关注），暂停刷答"
         },
         {
           "kind": "community",
@@ -72,7 +72,7 @@
           "label": "知乎回答 2",
           "status": "published",
           "url": "https://www.zhihu.com/question/9592632820/answer/2118278816539866607",
-          "note": "2027-01-01 复核仍折叠（页面显示「该回答已被折叠」，问题 9592632820 累计 181,997 阅 / 439 关注），暂停刷答"
+          "note": "2027-01-02 目检仍折叠（页面显示「该回答已被折叠」，问题 9592632820 累计 182,001 阅 / 439 关注），暂停刷答"
         },
         {
           "kind": "community",
@@ -80,7 +80,7 @@
           "label": "Linux.do #开源推广",
           "status": "published",
           "url": "https://linux.do/t/topic/3400031",
-          "note": "2027-01-01 源站 502 已恢复：首页与 topic 3400031 均完整渲染（2 次探测），但外置 Chrome 未登录，按规则跳过保活阅读与任何写操作（0 写）；帖 3400031 维持 58 阅 / 2 赞 / 3 外链点击（GitHub 2、Playground 1）/ 0 外评"
+          "note": "2027-01-02 复核：源站正常但外置 Chrome 仍未登录（右上角显示登录），按规则跳过保活阅读与任何写操作（0 写）；帖 3400031 维持 58 阅 / 0 外评（基线 2 赞 / 3 外链点击）"
         }
       ],
       "discussions": []

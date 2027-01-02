@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "synced_at": "2027-01-01T01:16:39Z",
+  "synced_at": "2027-01-02T01:09:21Z",
   "repos": {
     "xudukongju/ghalens": {
       "views_14d": 10,
@@ -49,8 +49,8 @@
       "external_referrers_14d": []
     },
     "xudukongju/wrangler-local-mcp": {
-      "views_14d": 7,
-      "uniques_14d": 5,
+      "views_14d": 5,
+      "uniques_14d": 4,
       "referrers_14d": [
         {
           "referrer": "Google",
